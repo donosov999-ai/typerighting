@@ -47,9 +47,11 @@ elif [[ $platform == ios ]]; then
   # (Sign in with Apple) never reaches the app: export signs it with the bare
   # set. Re-sign the app with those entitlements merged in (the profile
   # «TypeFree App Store SIWA 20261111» allows them) and check before upload.
-  work=$(mktemp -d); unzip -q $ipa -d $work; app=$work/Payload/Runner.app
-  codesign -d --entitlements - --xml $app > $work/signed.plist
-  python3 - $work/signed.plist ios/Runner/Runner.entitlements <<'PY'
+  # Only the unpacked IPA goes into $work: Apple refuses any extra path in
+  # the archive (ITMS-90048, 2.60.107 carried signed.plist).
+  work=$(mktemp -d); ent=$(mktemp); unzip -q $ipa -d $work; app=$work/Payload/Runner.app
+  codesign -d --entitlements - --xml $app > $ent
+  python3 - $ent ios/Runner/Runner.entitlements <<'PY'
 import plistlib, sys
 signed = plistlib.load(open(sys.argv[1], 'rb'))
 signed.update(plistlib.load(open(sys.argv[2], 'rb')))
@@ -58,11 +60,13 @@ PY
   identity=$(security find-identity -v -p codesigning ~/Library/Keychains/sa-sign.keychain-db \
     | awk '/Apple Distribution/ {print $2; exit}')
   codesign --force --sign $identity --keychain ~/Library/Keychains/sa-sign.keychain-db \
-    --entitlements $work/signed.plist $app
+    --entitlements $ent $app
   codesign -d --entitlements - --xml $app | grep -q com.apple.developer.applesignin \
     || { echo 'IPA has no Sign in with Apple entitlement'; exit 1; }
   out=${ipa:A}; rm -f $out; (cd $work && zip -qry $out .)
-  rm -rf $work
+  rm -rf $work $ent
+  unzip -Z1 $out | grep -v -E '^(Payload|SwiftSupport|Symbols|BCSymbolMaps)/' \
+    && { echo 'IPA has extra paths'; exit 1; } || true
   key=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.sdt_secrets/apple_appstore.json')))['key_id'])")
   issuer=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.sdt_secrets/apple_appstore.json')))['issuer_id'])")
   xcrun altool --validate-app -f $ipa -t ios --apiKey $key --apiIssuer $issuer

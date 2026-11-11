@@ -35,6 +35,10 @@ class FakeAuth extends ChangeNotifier implements CoachAuth {
   @override
   Future<void> signInWithGoogle() async {}
   @override
+  bool get appleAvailable => true;
+  @override
+  Future<void> signInWithApple() async {}
+  @override
   Future<void> sendEmailLink(String email) async {}
   @override
   Future<void> signOut() async => signedIn = false;

@@ -21,6 +21,7 @@ import 'dart:async';
 
 import 'package:ecosystem_account/ecosystem_account.dart';
 import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -106,6 +107,9 @@ class TypeFreeCoach {
       account,
       openUrl: (u) => launchUrl(u, mode: LaunchMode.externalApplication),
       googleAvailable: true,
+      // Apple: iPhone/iPad (profile with Sign in with Apple). The macOS
+      // build for the site is ad-hoc signed, no entitlement — Google/e-mail.
+      appleAvailable: defaultTargetPlatform == TargetPlatform.iOS,
       onSignedIn: () async {
         await remember(true);
         unawaited(coach.refreshConsent());

@@ -10,7 +10,7 @@
   <key>signingCertificate</key><string>Apple Distribution</string>
   <key>provisioningProfiles</key>
   <dict>
-    <key>pro.typefree.app</key><string>TypeFree App Store</string>
+    <key>pro.typefree.app</key><string>TypeFree App Store SIWA 20261111</string>
   </dict>
 </dict>
 </plist>

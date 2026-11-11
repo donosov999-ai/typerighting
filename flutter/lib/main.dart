@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synapse_pet/synapse_pet.dart';
 
 import 'data/coach_bridge.dart';
+import 'data/coach_steps.dart';
 import 'data/content_selection.dart';
 import 'data/platform_store.dart';
 import 'data/local_repository.dart';
@@ -2886,6 +2887,45 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   ];
 
   /// Typing test with a preselected length (home quick launch: 1 minute).
+  /// Teacher cabinet v2: open a step of an assigned lesson in the trainer
+  /// (the shared package calls this from the student's assignment card).
+  Future<bool> openCoachStep(TypefreeStep step) async {
+    if (saving) return false;
+    switch (step.mode) {
+      case 'course':
+        setState(() {
+          courseStartLessonId = step.lessonId;
+          section = AppSection.course;
+        });
+      case 'exam':
+        openExam(step.minutes ?? 1);
+      case 'weak':
+        await startWeak();
+      case 'learn':
+        await showSection(AppSection.learn);
+      case 'practice' when step.ref == 'custom':
+        await showSection(AppSection.practice);
+        setState(() {
+          weakMode = false;
+          custom = step.text;
+          index = 0;
+          reset();
+        });
+      case 'practice':
+        final texts = widget.resources.content['catalog']?[language];
+        final hit = texts is List
+            ? texts.whereType<Map>().where((t) => t['id'] == step.ref)
+            : const <Map>[];
+        if (hit.isEmpty || hit.first['bank'] is! String) return false;
+        openBank(hit.first['bank'] as String);
+        final at = exercises.indexWhere((e) => e['id'] == step.ref);
+        if (at >= 0) setState(() => index = at);
+      default:
+        return false;
+    }
+    return true;
+  }
+
   void openExam(int minutes) {
     examMinutes = minutes;
     showSection(AppSection.exam);

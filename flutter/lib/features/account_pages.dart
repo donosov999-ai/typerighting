@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/artifact_export.dart';
+import '../data/coach_bridge.dart';
 import '../data/local_repository.dart';
 import '../design_system/templates.dart';
 import 'progress_page.dart' show exportHistory, progressCopy;
@@ -329,11 +330,19 @@ class DataPage extends StatefulWidget {
     this.exporter,
     this.clock,
     this.onTransfer,
+    this.coach,
+    this.kids = false,
   });
   final String language;
   final LocalRepository repository;
   final ArtifactExporter? exporter;
   final int Function()? clock;
+
+  /// Teacher cabinet (coach/2); null — this build has it switched off.
+  final TypeFreeCoach? coach;
+
+  /// Kids profile: the cabinet only through an adult profile (§1.6).
+  final bool kids;
 
   /// I5: opens «Переход на новую версию» (file from the previous version).
   final VoidCallback? onTransfer;
@@ -404,7 +413,7 @@ class _DataPageState extends State<DataPage> {
                 children: [
                   for (final (icon, key) in [
                     (Icons.cloud_sync_outlined, 'cloud'),
-                    (Icons.school_outlined, 'coach'),
+                    if (widget.coach == null) (Icons.school_outlined, 'coach'),
                   ])
                     _Line(
                       icon: icon,
@@ -412,6 +421,25 @@ class _DataPageState extends State<DataPage> {
                       subtitle: c('off'),
                       trailing: const Switch(value: false, onChanged: null),
                     ),
+                  if (widget.coach case final coach?)
+                    for (final (icon, key, open) in [
+                      (Icons.school_outlined, 'teacher', coach.openTeacher),
+                      (Icons.groups_outlined, 'mine', coach.openMyCoaches),
+                    ])
+                      InkWell(
+                        key: ValueKey('coach-$key'),
+                        onTap: widget.kids
+                            ? null
+                            : () => open(context, widget.language),
+                        child: _Line(
+                          icon: icon,
+                          title: coachLine(widget.language, key),
+                          subtitle: coachLine(
+                            widget.language,
+                            widget.kids ? 'kids' : '${key}Hint',
+                          ),
+                        ),
+                      ),
                 ],
               ),
             ),

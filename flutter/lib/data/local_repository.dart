@@ -124,7 +124,11 @@ class LocalRepository {
         (nameCopies is! List ||
             nameCopies.length > 20 ||
             !nameCopies.every((name) => name is String && name.isNotEmpty) ||
-            nameCopies.fold<int>(0, (sum, name) => sum + (name as String).length) > 1000000)) {
+            nameCopies.fold<int>(
+                  0,
+                  (sum, name) => sum + (name as String).length,
+                ) >
+                1000000)) {
       throw const FormatException('Invalid local certificate recovery data');
     }
     for (final profile in ['m', 'f', 'kids']) {
@@ -206,12 +210,31 @@ class LocalRepository {
     _data = doc;
   }
 
+  /// Called once per history row that a transaction added, after it is
+  /// saved (the teacher cabinet sends finished trainings from here). Errors
+  /// in the observer never touch the save.
+  void Function(Map<String, dynamic> session)? onNewSession;
+
   Future<void> transaction(void Function(Map<String, dynamic>) apply) {
     final operation = _tail.then((_) async {
       final copy = data;
+      final observer = onNewSession;
+      final before = observer == null
+          ? const <Object?>{}
+          : {for (final row in copy['sessions'] as List) (row as Map)['id']};
       apply(copy);
       await store.write(candidateDataKey, jsonEncode(copy));
       _data = copy;
+      if (observer == null) return;
+      for (final row in copy['sessions'] as List) {
+        if (row is Map && !before.contains(row['id'])) {
+          try {
+            observer(Map<String, dynamic>.from(row));
+          } on Object {
+            // The cabinet must never break a training save.
+          }
+        }
+      }
     });
     _tail = operation.then<void>((_) {}, onError: (Object _, StackTrace _) {});
     return operation;

@@ -69,11 +69,15 @@ Map<String, Object?>? coachProjection(
     if (row['medal'] is String) metrics['medal'] = row['medal'];
   }
   // coach/2: a separate flat object, symbol → count (keys ≤ 60).
-  final errors = <String, Object?>{
+  // At most 100 keys (CONTRACT.md): the most frequent symbols first.
+  final symbols = [
     if (scopes.contains('errors') && row['errKeys'] is Map)
       for (final e in (row['errKeys'] as Map).entries)
         if (e.key is String && (e.key as String).length <= 60 && e.value is num)
-          e.key as String: e.value as num,
+          MapEntry(e.key as String, e.value as num),
+  ]..sort((a, b) => b.value.compareTo(a.value));
+  final errors = <String, Object?>{
+    for (final e in symbols.take(100)) e.key: e.value,
   };
   final ref = row['exercise'];
   return {

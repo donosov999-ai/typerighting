@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synapse_pet/synapse_pet.dart';
 
+import 'data/coach_bridge.dart';
 import 'data/content_selection.dart';
 import 'data/platform_store.dart';
 import 'data/local_repository.dart';
@@ -144,6 +146,18 @@ Future<void> main() async {
     final resources = await Resources.load();
     final repo = LocalRepository(await openPlatformStore());
     await repo.load();
+    // Teacher cabinet (coach/2) — only in builds with TYPEFREE_COACH.
+    Map<dynamic, dynamic> prefsNow() => repo.data['prefs'] as Map;
+    final coach = TypeFreeCoach.fromEnvironment(
+      isKids: () => prefsNow()['profile'] == 'kids',
+      wasSignedIn: prefsNow()[TypeFreeCoach.signedInKey] == true,
+      remember: (on) => repo.transaction(
+        (d) => (d['prefs'] as Map)[TypeFreeCoach.signedInKey] = on,
+      ),
+    );
+    if (coach != null) {
+      repo.onNewSession = (row) => unawaited(coach.submitSession(row));
+    }
     Map<String, dynamic>? saved;
     final raw = await SharedPreferencesAsync().getString(appearanceKey);
     try {
@@ -168,6 +182,8 @@ Future<void> main() async {
         repository: repo,
         migrationPending: legacyWebview && needsWebviewMigration(repo.data),
         welcome: needsWelcome(repo.data),
+        coach: coach,
+        links: coach == null ? null : AppLinks().uriLinkStream,
         appearance: AppearanceController(
           resources.registry,
           PreferenceStore(),
@@ -266,6 +282,8 @@ class TypeFreeApp extends StatefulWidget {
     this.phone,
     this.deviceLanguage,
     this.migrationPending = false,
+    this.coach,
+    this.links,
   });
   final Resources resources;
   final LocalRepository repository;
@@ -287,11 +305,18 @@ class TypeFreeApp extends StatefulWidget {
   /// language if supported, else English (null keeps the old «ru» default).
   final String? deviceLanguage;
   final bool migrationPending;
+
+  /// Teacher cabinet (coach/2) and the app's incoming links; null — off.
+  final TypeFreeCoach? coach;
+  final Stream<Uri>? links;
   @override
   State<TypeFreeApp> createState() => TypeFreeAppState();
 }
 
 class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
+  /// Pushes the cabinet's invitation screen from an incoming link.
+  final navigatorKey = GlobalKey<NavigatorState>();
+  StreamSubscription<Uri>? coachLinks;
   late String language, profile, bank, layout;
   bool weakMode = false, showHeat = false, hardKeys = false;
   final learningKey = GlobalKey<LearningPageState>();
@@ -367,10 +392,10 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
           all.where((e) => e['bank'] == id).length,
           legacy['tr_progress_$id'] is String
               ? ((jsonDecode(legacy['tr_progress_$id'] as String)
-                            as Map)['done']
-                        as List? ??
-                    [])
-                .length
+                                as Map)['done']
+                            as List? ??
+                        [])
+                    .length
               : 0,
         ),
     ];
@@ -450,7 +475,9 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
           {
             'id': warmup ? 'warmup' : 'custom',
             'bank': warmup ? 'warmup' : 'custom',
-            'title': warmup ? speedCopy(language, 'warmup') : tr('custom.title'),
+            'title': warmup
+                ? speedCopy(language, 'warmup')
+                : tr('custom.title'),
             'lines': custom!.split('\n'),
           },
         ]
@@ -470,6 +497,14 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    if (widget.coach case final coach?) {
+      coachLinks = widget.links?.listen(
+        (uri) => unawaited(
+          coach.handleLink(navigatorKey.currentState, uri, language),
+        ),
+        onError: (Object _) {},
+      );
+    }
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     appForeground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     final prefs = widget.repository.data['prefs'] as Map;
@@ -647,6 +682,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    unawaited(coachLinks?.cancel());
     HardwareKeyboard.instance.removeHandler(hardwareKey);
     appSound.stopMetronome();
     timer?.cancel();
@@ -825,9 +861,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       });
     } catch (_) {
       if (mounted) {
-        setState(
-          () => error = commonCopy(language, 'settingsNotSaved'),
-        );
+        setState(() => error = commonCopy(language, 'settingsNotSaved'));
       }
     }
   }
@@ -938,9 +972,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       }
     } catch (_) {
       if (mounted) {
-        setState(
-          () => error = commonCopy(language, 'resultNotSaved'),
-        );
+        setState(() => error = commonCopy(language, 'resultNotSaved'));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -1046,7 +1078,9 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     }) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       child: Material(
-        color: selected ? scheme.primary.withValues(alpha: .18) : Colors.transparent,
+        color: selected
+            ? scheme.primary.withValues(alpha: .18)
+            : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           key: key,
@@ -1065,13 +1099,19 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                       label,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                         color: selected ? scheme.primary : null,
                       ),
                     ),
                   ),
                   if (locked)
-                    Icon(Icons.lock_outline, size: 16, color: tokens['mutedText']),
+                    Icon(
+                      Icons.lock_outline,
+                      size: 16,
+                      color: tokens['mutedText'],
+                    ),
                 ],
               ),
             ),
@@ -1097,61 +1137,101 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
               constraints: BoxConstraints(minHeight: box.maxHeight),
               child: IntrinsicHeight(
                 child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 16, 16, 20),
-              child: Text.rich(
-                TextSpan(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const TextSpan(text: 'Type'),
-                    TextSpan(
-                      text: 'Free',
-                      style: TextStyle(color: scheme.primary),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 16, 20),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            const TextSpan(text: 'Type'),
+                            TextSpan(
+                              text: 'Free',
+                              style: TextStyle(color: scheme.primary),
+                            ),
+                          ],
+                        ),
+                        style: const TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
+                    item(
+                      Icons.home_outlined,
+                      shellText(language, 'today'),
+                      section == AppSection.today,
+                      () => go(AppSection.today),
+                      key: const ValueKey('side-today'),
+                    ),
+                    item(
+                      Icons.keyboard_outlined,
+                      shellText(language, 'practice'),
+                      section == AppSection.practiceMenu ||
+                          section == AppSection.practice,
+                      () => go(AppSection.practiceMenu),
+                      key: const ValueKey('side-practice'),
+                    ),
+                    item(
+                      Icons.menu_book_outlined,
+                      tr('course.title'),
+                      section == AppSection.course,
+                      () {
+                        companionMode = false;
+                        setState(() {
+                          courseStartLessonId = null;
+                          section = AppSection.course;
+                        });
+                      },
+                      key: const ValueKey('side-course'),
+                    ),
+                    item(
+                      Icons.description_outlined,
+                      libraryCopy(language, 'title'),
+                      section == AppSection.library,
+                      () => go(AppSection.library),
+                      key: const ValueKey('side-library'),
+                    ),
+                    item(
+                      Icons.assignment_outlined,
+                      speedCopy(language, 'assignments'),
+                      section == AppSection.account,
+                      () => go(AppSection.account),
+                      locked: true,
+                      key: const ValueKey('side-assignments'),
+                    ),
+                    item(
+                      Icons.insights_outlined,
+                      shellText(language, 'progress'),
+                      section == AppSection.progress ||
+                          section == AppSection.weakKeys,
+                      () => go(AppSection.progress),
+                      key: const ValueKey('side-progress'),
+                    ),
+                    const Spacer(),
+                    item(
+                      Icons.settings_outlined,
+                      tr('hub.settings'),
+                      section == AppSection.settings,
+                      settings,
+                      key: const ValueKey('side-settings'),
+                    ),
+                    item(
+                      Icons.more_horiz,
+                      shellText(language, 'more'),
+                      section == AppSection.more,
+                      () => go(AppSection.more),
+                      key: const ValueKey('side-more'),
+                    ),
+                    item(
+                      Icons.language,
+                      language.toUpperCase(),
+                      section == AppSection.profileLanguage,
+                      () => go(AppSection.profileLanguage),
+                      key: const ValueKey('side-language'),
+                    ),
+                    const SizedBox(height: 12),
                   ],
-                ),
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-              ),
-            ),
-            item(Icons.home_outlined, shellText(language, 'today'),
-                section == AppSection.today, () => go(AppSection.today),
-                key: const ValueKey('side-today')),
-            item(Icons.keyboard_outlined, shellText(language, 'practice'),
-                section == AppSection.practiceMenu || section == AppSection.practice,
-                () => go(AppSection.practiceMenu),
-                key: const ValueKey('side-practice')),
-            item(Icons.menu_book_outlined, tr('course.title'),
-                section == AppSection.course, () {
-              companionMode = false;
-              setState(() {
-                courseStartLessonId = null;
-                section = AppSection.course;
-              });
-            }, key: const ValueKey('side-course')),
-            item(Icons.description_outlined, libraryCopy(language, 'title'),
-                section == AppSection.library, () => go(AppSection.library),
-                key: const ValueKey('side-library')),
-            item(Icons.assignment_outlined, speedCopy(language, 'assignments'),
-                section == AppSection.account, () => go(AppSection.account),
-                locked: true, key: const ValueKey('side-assignments')),
-            item(Icons.insights_outlined, shellText(language, 'progress'),
-                section == AppSection.progress || section == AppSection.weakKeys,
-                () => go(AppSection.progress),
-                key: const ValueKey('side-progress')),
-            const Spacer(),
-            item(Icons.settings_outlined, tr('hub.settings'),
-                section == AppSection.settings, settings,
-                key: const ValueKey('side-settings')),
-            item(Icons.more_horiz, shellText(language, 'more'),
-                section == AppSection.more, () => go(AppSection.more),
-                key: const ValueKey('side-more')),
-            item(Icons.language, language.toUpperCase(),
-                section == AppSection.profileLanguage,
-                () => go(AppSection.profileLanguage),
-                key: const ValueKey('side-language')),
-            const SizedBox(height: 12),
-          ],
                 ),
               ),
             ),
@@ -1448,11 +1528,11 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   }
 
   void startWarmup() {
-    final words = ((widget.resources.content['corpus'] as Map)[language]
-            as String)
-        .split(RegExp(r'\s+'))
-        .where((w) => w.length >= 2 && w.length <= 9)
-        .toList();
+    final words =
+        ((widget.resources.content['corpus'] as Map)[language] as String)
+            .split(RegExp(r'\s+'))
+            .where((w) => w.length >= 2 && w.length <= 9)
+            .toList();
     if (words.isEmpty) return;
     final random = Random();
     final lines = <String>[];
@@ -1536,6 +1616,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.appearance,
     builder: (c, _) => MaterialApp(
+      navigatorKey: navigatorKey,
       scaffoldMessengerKey: progressMessenger,
       // «Размер текста» multiplies the user's system text scale.
       builder: (context, child) {
@@ -1641,12 +1722,14 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
             check(
               practiceCopy(language, 'digits'),
               digitsActive,
-              banks.any((b) => b != 'digits') || !digitsActive ? (v) => change(() {
-                custom = null;
-                weakMode = false;
-                bank = v ? 'digits' : textBank;
-                index = 0;
-              }) : null,
+              banks.any((b) => b != 'digits') || !digitsActive
+                  ? (v) => change(() {
+                      custom = null;
+                      weakMode = false;
+                      bank = v ? 'digits' : textBank;
+                      index = 0;
+                    })
+                  : null,
             ),
           check(tr('tb.flow'), flow, (v) => change(() => flow = v)),
           check(tr('tb.heat'), showHeat, (v) {
@@ -1699,10 +1782,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
             child: StatefulBuilder(
-              builder: (sheet, set) => options(
-                () => set(() {}),
-                close: () => Navigator.pop(sheet),
-              ),
+              builder: (sheet, set) =>
+                  options(() => set(() {}), close: () => Navigator.pop(sheet)),
             ),
           ),
         ),
@@ -1800,7 +1881,10 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                   ],
                 ),
                 key: const ValueKey('home-wordmark'),
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                ),
               )
             : section == AppSection.today
             ? Column(
@@ -1884,8 +1968,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
           // language lives in «Ещё → Профиль и язык», settings in «Ещё».
           // The gear stays where settings are needed mid-task: the trainer
           // and the companion (its F4 switch).
-          if (section == AppSection.practice ||
-              section == AppSection.companion)
+          if (section == AppSection.practice || section == AppSection.companion)
             IconButton(
               tooltip: tr('hub.settings'),
               onPressed: settings,
@@ -1915,660 +1998,690 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                   ),
               ],
             ),
-      body: withRail(c, withSynapseSide(c, SafeArea(
-        child: SingleChildScrollView(
-          // One scroll position per section: without the key a mode opened
-          // from the bottom of the home inherited its offset and showed its
-          // middle (lesson 1 445 px above the screen, device run 11.11).
-          key: ValueKey('section-scroll-${section.name}'),
-          padding: EdgeInsets.fromLTRB(
-            12,
-            section == AppSection.today ? 0 : 12,
-            12,
-            12,
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1320),
-              child: LayoutBuilder(
-                builder: (c, bounds) {
-                  final wide = bounds.maxWidth >= 1100;
-                  final practice = Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      PracticeHeader(
-                        language: language,
-                        bankPicker: bankPicker,
-                        index: index,
-                        count: exercises.length,
-                        onPrev: () => next(-1),
-                        onNext: () => next(),
-                        onOptions: wide ? null : showOptions,
-                      ),
-                      // Narrow: options live in the sheet, so show which
-                      // ones are on (J1/J2) — each can be switched off here.
-                      if (!wide && (plain || flow || showHeat || digitsActive))
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 4,
-                            children: [
-                              for (final (on, label, off) in [
-                                (
-                                  digitsActive,
-                                  practiceCopy(language, 'digits'),
-                                  banks.any((b) => b != 'digits') ? () => change(() {
-                                    bank = textBank;
-                                    index = 0;
-                                  }) : null,
-                                ),
-                                (
-                                  plain,
-                                  practiceCopy(language, 'plain'),
-                                  () => change(() => plain = false),
-                                ),
-                                (
-                                  flow,
-                                  tr('tb.flow'),
-                                  () => change(() => flow = false),
-                                ),
-                                (
-                                  showHeat,
-                                  tr('tb.heat'),
-                                  () {
-                                    setState(() => showHeat = false);
-                                    unawaited(savePrefs());
-                                  },
-                                ),
-                              ])
-                                if (on)
-                                  InputChip(
-                                    label: Text(label),
-                                    selected: true,
-                                    showCheckmark: false,
-                                    onPressed: showOptions,
-                                    deleteIcon: const Icon(
-                                      Icons.close,
-                                      size: 18,
+      body: withRail(
+        c,
+        withSynapseSide(
+          c,
+          SafeArea(
+            child: SingleChildScrollView(
+              // One scroll position per section: without the key a mode opened
+              // from the bottom of the home inherited its offset and showed its
+              // middle (lesson 1 445 px above the screen, device run 11.11).
+              key: ValueKey('section-scroll-${section.name}'),
+              padding: EdgeInsets.fromLTRB(
+                12,
+                section == AppSection.today ? 0 : 12,
+                12,
+                12,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1320),
+                  child: LayoutBuilder(
+                    builder: (c, bounds) {
+                      final wide = bounds.maxWidth >= 1100;
+                      final practice = Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          PracticeHeader(
+                            language: language,
+                            bankPicker: bankPicker,
+                            index: index,
+                            count: exercises.length,
+                            onPrev: () => next(-1),
+                            onNext: () => next(),
+                            onOptions: wide ? null : showOptions,
+                          ),
+                          // Narrow: options live in the sheet, so show which
+                          // ones are on (J1/J2) — each can be switched off here.
+                          if (!wide &&
+                              (plain || flow || showHeat || digitsActive))
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Wrap(
+                                spacing: 8,
+                                runSpacing: 4,
+                                children: [
+                                  for (final (on, label, off) in [
+                                    (
+                                      digitsActive,
+                                      practiceCopy(language, 'digits'),
+                                      banks.any((b) => b != 'digits')
+                                          ? () => change(() {
+                                              bank = textBank;
+                                              index = 0;
+                                            })
+                                          : null,
                                     ),
-                                    onDeleted: saving ? null : off,
-                                  ),
-                            ],
-                          ),
-                        ),
-                      if (custom != null || weakMode)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text(
-                            warmup
-                                ? '${exercise['title']} · ${warmupLeft()}'
-                                : exercise['title'] as String,
-                            key: const ValueKey('practice-title'),
-                            style: Theme.of(c).textTheme.titleMedium,
-                          ),
-                        ),
-                      const SizedBox(height: 10),
-                      if (weakMode)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Text(tr('weak.hint')),
-                        ),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: hidePattern
-                              ? SizedBox(
-                                  height: 62,
-                                  child: Center(
-                                    child: Text(
-                                      tr('hint.hidden'),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontStyle: FontStyle.italic,
-                                        color: Theme.of(c)
-                                            .colorScheme
-                                            .onSurfaceVariant,
+                                    (
+                                      plain,
+                                      practiceCopy(language, 'plain'),
+                                      () => change(() => plain = false),
+                                    ),
+                                    (
+                                      flow,
+                                      tr('tb.flow'),
+                                      () => change(() => flow = false),
+                                    ),
+                                    (
+                                      showHeat,
+                                      tr('tb.heat'),
+                                      () {
+                                        setState(() => showHeat = false);
+                                        unawaited(savePrefs());
+                                      },
+                                    ),
+                                  ])
+                                    if (on)
+                                      InputChip(
+                                        label: Text(label),
+                                        selected: true,
+                                        showCheckmark: false,
+                                        onPressed: showOptions,
+                                        deleteIcon: const Icon(
+                                          Icons.close,
+                                          size: 18,
+                                        ),
+                                        onDeleted: saving ? null : off,
                                       ),
-                                    ),
-                                  ),
-                                )
-                              : PatternView(session: session),
-                        ),
-                      ),
-                      // B3: a short landscape screen keeps one thin line of
-                      // numbers so the keyboard moves up.
-                      if (!wide && MediaQuery.sizeOf(c).height < 500)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            '${stats.wpm} WPM · ${stats.accuracy}% · ${stats.errors} · ${(stats.elapsedMs / 1000).toStringAsFixed(1)} s',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: Theme.of(c).colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        )
-                      else if (!wide) ...[
-                        const SizedBox(height: 8),
-                        StatTiles(
-                          language: language,
-                          wpm: stats.wpm,
-                          accuracy: stats.accuracy,
-                          errors: stats.errors,
-                          elapsedMs: stats.elapsedMs,
-                          compact: true,
-                        ),
-                      ],
-                      const SizedBox(height: 8),
-                      TextField(
-                        key: const ValueKey('practice-input'),
-                        controller: entry,
-                        focusNode: inputFocus,
-                        autofocus: true,
-                        enabled: !session.finished,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        enableInteractiveSelection: false,
-                        smartDashesType: SmartDashesType.disabled,
-                        smartQuotesType: SmartQuotesType.disabled,
-                        inputFormatters: [PracticeCommitFormatter()],
-                        onEditingComplete: () {},
-                        onSubmitted: (_) => enter(),
-                        decoration: InputDecoration(
-                          border: const OutlineInputBorder(),
-                          labelText: commonCopy(language, 'typeHere'),
-                          hintText: commonCopy(language, 'keyboardInput'),
-                        ),
-                      ),
-                      // M3 (sheet 13): on a desktop the finished result
-                      // takes the keyboard's place — big Synapse + tiles.
-                      if (wide && session.finished) ...[
-                        const SizedBox(height: 8),
-                        completionCard(wide: true),
-                      ] else if (showKeyboard) ...[
-                        const SizedBox(height: 8),
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: KeyboardGuide(
-                                language: language,
-                              model: keyboard,
-                              heat: heat,
-                              expected: session.expected,
-                              ru: language == 'ru',
-                            ),
-                          ),
-                        ),
-                      ],
-                      if (showHeat)
-                        Text(
-                          heat.isEmpty
-                              ? adaptiveNoData(language)
-                              : '${tr('heat.mastered')} → ${tr('heat.weak')}',
-                          style: Theme.of(c).textTheme.bodySmall,
-                        ),
-                      if (error != null)
-                        Text(
-                          error!,
-                          style: TextStyle(
-                            color: Theme.of(c).colorScheme.error,
-                          ),
-                        ),
-                      if (!wide && session.finished) completion,
-                    ],
-                  );
-                  if (section == AppSection.today) return todayView(c);
-                  if (section == AppSection.practiceMenu) {
-                    return practiceMenu(c);
-                  }
-                  if (section == AppSection.more) return moreView(c);
-                  if (section == AppSection.settings) {
-                    return SettingsHub(
-                      language: language,
-                      values: settingsValues,
-                      onInput: () => showSection(AppSection.settingsInput),
-                      onSound: () => showSection(AppSection.settingsSound),
-                    );
-                  }
-                  if (section == AppSection.account) {
-                    return AccountPage(language: language);
-                  }
-                  if (section == AppSection.dataPermissions) {
-                    return DataPage(
-                      language: language,
-                      repository: widget.repository,
-                      exporter: widget.artifactExporter,
-                      clock: widget.clock,
-                      onTransfer: () => showSection(AppSection.transfer),
-                    );
-                  }
-                  if (section == AppSection.transfer) {
-                    return TransferPage(
-                      language: language,
-                      repository: widget.repository,
-                      pick: widget.transferPicker ?? pickTransferFile,
-                    );
-                  }
-                  if (section == AppSection.library) {
-                    return LibraryPage(
-                      key: ValueKey('library-$language'),
-                      language: language,
-                      tr: tr,
-                      banks: libraryBanks,
-                      onOpen: openBank,
-                    );
-                  }
-                  if (section == AppSection.companion) {
-                    final doc = widget.repository.data;
-                    final rows = ProgressView(doc).timeline
-                        .where((r) => r['historyEligible'] != false)
-                        .toList();
-                    return CompanionPage(
-                      migrationNotice: migrationNotice(),
-                      tr: tr,
-                      language: language,
-                      streak: utcStreak(
-                        rows.map((r) => r['t'] as num),
-                        DateTime.now().millisecondsSinceEpoch,
-                      ),
-                      sessions: rows.length,
-                      best: rows.fold<num>(
-                        0,
-                        (n, r) => max(n, r['wpm'] as num),
-                      ),
-                      earned: {
-                        ...ProgressView(doc).achievements,
-                        ...eligibleAchievementIds(
-                          doc,
-                          DateTime.now().millisecondsSinceEpoch,
-                        ),
-                      },
-                      onTrainer: () => openTrainerFromCompanion(true),
-                      onLearn: () => showSection(AppSection.learn),
-                      onCompete: () => showSection(AppSection.compete),
-                    );
-                  }
-                  if (section == AppSection.achievements) {
-                    return AchievementsPage(
-                      repository: widget.repository,
-                      language: language,
-                      tr: tr,
-                      clock: widget.clock,
-                    );
-                  }
-                  if (section == AppSection.profileLanguage) {
-                    return ListenableBuilder(
-                      listenable: widget.appearance,
-                      builder: (c, _) => ProfileLanguagePage(
-                        language: language,
-                        profile: profile,
-                        tr: tr,
-                        appearance: widget.appearance,
-                        busy: saving,
-                        onProfile: (p) => unawaited(changeProfile(p)),
-                        onLanguage: (l) => unawaited(changeLanguage(l)),
-                      ),
-                    );
-                  }
-                  if (section == AppSection.settingsInput) {
-                    return InputSettingsPage(
-                      language: language,
-                      tr: tr,
-                      values: settingsValues,
-                      onChanged: (k, v) => unawaited(changeSetting(k, v)),
-                    );
-                  }
-                  if (section == AppSection.settingsSound) {
-                    return ListenableBuilder(
-                      listenable: widget.appearance,
-                      builder: (_, _) => SoundSettingsPage(
-                        language: language,
-                        tr: tr,
-                        values: settingsValues,
-                        appearance: widget.appearance,
-                        onChanged: (k, v) => unawaited(changeSetting(k, v)),
-                        onTestSound: () => appSound.effect('record'),
-                      ),
-                    );
-                  }
-                  if (historyPage) return historyView(c);
-                  if (section == AppSection.weakKeys) {
-                    return WeakKeysPage(
-                      keyboard: keyboard,
-                      statistics: keyStatistics.currentStats,
-                      sessions: history,
-                      language: language,
-                      profile: profile,
-                      tr: tr,
-                      onGenerate: startWeak,
-                    );
-                  }
-                  if (section == AppSection.kids) {
-                    final rows = widget.resources.kids['levels'];
-                    if (rows is! List || rows.isEmpty) {
-                      return Text(tr('err.load'));
-                    }
-                    return KidsPage(
-                      key: kidsKey,
-                      repository: widget.repository,
-                      levels: rows
-                          .map(
-                            (row) => KidsLevel.fromJson(
-                              Map<String, dynamic>.from(row as Map),
-                            ),
-                          )
-                          .toList(),
-                      activity: kidsActivity,
-                      keyboard: keyboard,
-                      tr: tr,
-                      language: language,
-                      onAI: () => unawaited(showSection(AppSection.learn)),
-                      onTyping: () {
-                        if (headerAssistant.pose != SynapsePose.idle) {
-                          headerAssistant.idle();
-                        }
-                      },
-                    );
-                  }
-                  if (section == AppSection.exam) {
-                    return ExamPage(
-                      key: examKey,
-                      initialMinutes: examMinutes,
-                      exporter: widget.artifactExporter,
-                      repository: widget.repository,
-                      keyStatistics: keyStatistics,
-                      catalog: Map<String, dynamic>.from(
-                        widget.resources.content['catalog'] as Map,
-                      ),
-                      language: language,
-                      profile: profile,
-                      keyboard: keyboard,
-                      tr: tr,
-                      clock: widget.clock,
-                      onExit: () => showSection(menuHome),
-                      onTyping: () {
-                        if (headerAssistant.pose != SynapsePose.idle) {
-                          headerAssistant.idle();
-                        }
-                      },
-                      onSaved: (point, earlier) async {
-                        if (!mounted ||
-                            point['profile'] != profile ||
-                            point['language'] != language) {
-                          return;
-                        }
-                        await assistant.onGameSaved(
-                          fact(point),
-                          comparableHistory(point, earlier).map(fact).toList(),
-                          game: GameInfo(
-                            id: 'typefree.exam',
-                            name: tr('ex.title'),
-                            category: 'typing',
-                          ),
-                        );
-                        await widget.repository.transaction((d) {
-                          (d['prefs'] as Map)['synapseMemory_$profile'] =
-                              assistant.memory.toJson();
-                        });
-                      },
-                    );
-                  }
-                  if (section == AppSection.recall) {
-                    return RecallPage(
-                      key: recallKey,
-                      repository: widget.repository,
-                      keyStatistics: keyStatistics,
-                      corpus:
-                          (widget.resources.content['corpus'] as Map)[language]
-                              as String,
-                      adaptation: recallAdaptation,
-                      language: language,
-                      profile: profile,
-                      keyboard: keyboard,
-                      tr: tr,
-                      clock: widget.clock,
-                      onTyping: () {
-                        if (headerAssistant.pose != SynapsePose.idle) {
-                          headerAssistant.idle();
-                        }
-                      },
-                      onSaved: (point, earlier) async {
-                        if (!mounted ||
-                            point['profile'] != profile ||
-                            point['language'] != language) {
-                          return;
-                        }
-                        await assistant.onGameSaved(
-                          fact(point),
-                          comparableHistory(point, earlier).map(fact).toList(),
-                          game: GameInfo(
-                            id: 'typefree.recall',
-                            name: tr('span.title'),
-                            category: 'typing',
-                          ),
-                        );
-                        await widget.repository.transaction((d) {
-                          (d['prefs'] as Map)['synapseMemory_$profile'] =
-                              assistant.memory.toJson();
-                        });
-                      },
-                    );
-                  }
-                  if (section == AppSection.memorize) {
-                    return MemorizePage(
-                      key: memorizeKey,
-                      repository: widget.repository,
-                      keyStatistics: keyStatistics,
-                      catalog: Map<String, dynamic>.from(
-                        widget.resources.content['catalog'] as Map,
-                      ),
-                      language: language,
-                      profile: profile,
-                      keyboard: keyboard,
-                      tr: tr,
-                      clock: widget.clock,
-                      onTyping: () {
-                        if (headerAssistant.pose != SynapsePose.idle) {
-                          headerAssistant.idle();
-                        }
-                      },
-                      onSaved: (point, earlier) async {
-                        if (!mounted ||
-                            point['profile'] != profile ||
-                            point['language'] != language) {
-                          return;
-                        }
-                        await assistant.onGameSaved(
-                          fact(point),
-                          comparableHistory(point, earlier).map(fact).toList(),
-                          game: GameInfo(
-                            id: 'typefree.memorize',
-                            name: tr('mem.title'),
-                            category: 'typing',
-                          ),
-                        );
-                        await widget.repository.transaction((d) {
-                          (d['prefs'] as Map)['synapseMemory_$profile'] =
-                              assistant.memory.toJson();
-                        });
-                      },
-                    );
-                  }
-                  if (section == AppSection.compete) {
-                    return CompetitionPage(
-                      key: competitionKey,
-                      repository: widget.repository,
-                      keyStatistics: keyStatistics,
-                      language: language,
-                      profile: profile,
-                      keyboard: keyboard,
-                      tr: tr,
-                      clock: widget.clock,
-                      onExit: () => showSection(menuHome),
-                      onTyping: () {
-                        if (headerAssistant.pose != SynapsePose.idle) {
-                          headerAssistant.idle();
-                        }
-                      },
-                      onSaved: (point, earlier) async {
-                        if (!mounted ||
-                            point['profile'] != profile ||
-                            point['language'] != language) {
-                          return;
-                        }
-                        await assistant.onGameSaved(
-                          fact(point),
-                          comparableHistory(point, earlier).map(fact).toList(),
-                          game: GameInfo(
-                            id: 'typefree.compete',
-                            name: tr('compete.title'),
-                            category: 'typing',
-                          ),
-                        );
-                        await widget.repository.transaction((d) {
-                          (d['prefs'] as Map)['synapseMemory_$profile'] =
-                              assistant.memory.toJson();
-                        });
-                      },
-                    );
-                  }
-                  if (section == AppSection.learn) {
-                    return LearningPage(
-                      key: learningKey,
-                      repository: widget.repository,
-                      keyStatistics: keyStatistics,
-                      corpus:
-                          (widget.resources.content['corpus'] as Map)[language]
-                              as String,
-                      normalization: Map<String, String>.from(
-                        widget.resources.learning['normalization'] as Map,
-                      ),
-                      language: language,
-                      profile: profile,
-                      keyboard: keyboard,
-                      adaptation: learningAdaptation,
-                      tr: tr,
-                      clock: widget.clock,
-                      hardKeys: hardKeys,
-                      onTyping: () {
-                        if (headerAssistant.pose != SynapsePose.idle) {
-                          headerAssistant.idle();
-                        }
-                      },
-                      onExit: () => showSection(menuHome),
-                      onSaved: (point, earlier) async {
-                        if (!mounted ||
-                            point['profile'] != profile ||
-                            point['language'] != language) {
-                          return;
-                        }
-                        await assistant.onGameSaved(
-                          fact(point),
-                          comparableHistory(point, earlier).map(fact).toList(),
-                          game: GameInfo(
-                            id: 'typefree.learn',
-                            name: tr('learn.title'),
-                            category: 'typing',
-                          ),
-                        );
-                        await widget.repository.transaction((d) {
-                          (d['prefs'] as Map)['synapseMemory_$profile'] =
-                              assistant.memory.toJson();
-                        });
-                      },
-                    );
-                  }
-                  if (coursePage) {
-                    return CoursePage(
-                      keyStatistics: keyStatistics,
-                      key: ValueKey('course-$language-$profile'),
-                      initialLessonId: courseStartLessonId,
-                      data: widget.resources.course,
-                      repository: widget.repository,
-                      language: language,
-                      profile: profile,
-                      keyboard: keyboard,
-                      tr: tr,
-                      clock: widget.clock,
-                      onSaved: (point, earlier) async {
-                        if (!mounted ||
-                            point['profile'] != profile ||
-                            point['language'] != language) {
-                          return;
-                        }
-                        try {
-                          await assistant.onGameSaved(
-                            fact(point),
-                            comparableHistory(
-                              point,
-                              earlier,
-                            ).map(fact).toList(),
-                            game: GameInfo(
-                              id: 'typefree.course',
-                              name: tr('course.title'),
-                              category: 'typing',
-                            ),
-                          );
-                          await widget.repository.transaction((d) {
-                            (d['prefs'] as Map)['synapseMemory_$profile'] =
-                                assistant.memory.toJson();
-                          });
-                        } catch (_) {
-                          /* Result was saved; optional companion never invalidates it. */
-                        }
-                      },
-                    );
-                  }
-                  if (!wide) return practice;
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: practice),
-                      const SizedBox(width: 20),
-                      SizedBox(
-                        width: 300,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            // Live numbers; the finished result is the M3
-                            // card in the main column (no duplicate here).
-                            if (!session.finished)
-                              StatTiles(
-                                language: language,
-                                wpm: stats.wpm,
-                                accuracy: stats.accuracy,
-                                errors: stats.errors,
-                                elapsedMs: stats.elapsedMs,
-                              ),
-                            const SizedBox(height: 16),
-                            Text(
-                              practiceCopy(language, 'options'),
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
+                                ],
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            options(() {}),
-                            if (!sameIdBuild) ...[
-                              const SizedBox(height: 24),
-                              Text(
-                                commonCopy(language, 'candidateNote'),
-                                style: TextStyle(fontSize: 12),
+                          if (custom != null || weakMode)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text(
+                                warmup
+                                    ? '${exercise['title']} · ${warmupLeft()}'
+                                    : exercise['title'] as String,
+                                key: const ValueKey('practice-title'),
+                                style: Theme.of(c).textTheme.titleMedium,
                               ),
-                            ],
+                            ),
+                          const SizedBox(height: 10),
+                          if (weakMode)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Text(tr('weak.hint')),
+                            ),
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: hidePattern
+                                  ? SizedBox(
+                                      height: 62,
+                                      child: Center(
+                                        child: Text(
+                                          tr('hint.hidden'),
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontStyle: FontStyle.italic,
+                                            color: Theme.of(c)
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  : PatternView(session: session),
+                            ),
+                          ),
+                          // B3: a short landscape screen keeps one thin line of
+                          // numbers so the keyboard moves up.
+                          if (!wide && MediaQuery.sizeOf(c).height < 500)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(
+                                '${stats.wpm} WPM · ${stats.accuracy}% · ${stats.errors} · ${(stats.elapsedMs / 1000).toStringAsFixed(1)} s',
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  color: Theme.of(c)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
+                              ),
+                            )
+                          else if (!wide) ...[
+                            const SizedBox(height: 8),
+                            StatTiles(
+                              language: language,
+                              wpm: stats.wpm,
+                              accuracy: stats.accuracy,
+                              errors: stats.errors,
+                              elapsedMs: stats.elapsedMs,
+                              compact: true,
+                            ),
                           ],
-                        ),
-                      ),
-                    ],
-                  );
-                },
+                          const SizedBox(height: 8),
+                          TextField(
+                            key: const ValueKey('practice-input'),
+                            controller: entry,
+                            focusNode: inputFocus,
+                            autofocus: true,
+                            enabled: !session.finished,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            enableInteractiveSelection: false,
+                            smartDashesType: SmartDashesType.disabled,
+                            smartQuotesType: SmartQuotesType.disabled,
+                            inputFormatters: [PracticeCommitFormatter()],
+                            onEditingComplete: () {},
+                            onSubmitted: (_) => enter(),
+                            decoration: InputDecoration(
+                              border: const OutlineInputBorder(),
+                              labelText: commonCopy(language, 'typeHere'),
+                              hintText: commonCopy(language, 'keyboardInput'),
+                            ),
+                          ),
+                          // M3 (sheet 13): on a desktop the finished result
+                          // takes the keyboard's place — big Synapse + tiles.
+                          if (wide && session.finished) ...[
+                            const SizedBox(height: 8),
+                            completionCard(wide: true),
+                          ] else if (showKeyboard) ...[
+                            const SizedBox(height: 8),
+                            Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: KeyboardGuide(
+                                  language: language,
+                                  model: keyboard,
+                                  heat: heat,
+                                  expected: session.expected,
+                                  ru: language == 'ru',
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (showHeat)
+                            Text(
+                              heat.isEmpty
+                                  ? adaptiveNoData(language)
+                                  : '${tr('heat.mastered')} → ${tr('heat.weak')}',
+                              style: Theme.of(c).textTheme.bodySmall,
+                            ),
+                          if (error != null)
+                            Text(
+                              error!,
+                              style: TextStyle(
+                                color: Theme.of(c).colorScheme.error,
+                              ),
+                            ),
+                          if (!wide && session.finished) completion,
+                        ],
+                      );
+                      if (section == AppSection.today) return todayView(c);
+                      if (section == AppSection.practiceMenu) {
+                        return practiceMenu(c);
+                      }
+                      if (section == AppSection.more) return moreView(c);
+                      if (section == AppSection.settings) {
+                        return SettingsHub(
+                          language: language,
+                          values: settingsValues,
+                          onInput: () => showSection(AppSection.settingsInput),
+                          onSound: () => showSection(AppSection.settingsSound),
+                        );
+                      }
+                      if (section == AppSection.account) {
+                        return AccountPage(language: language);
+                      }
+                      if (section == AppSection.dataPermissions) {
+                        return DataPage(
+                          language: language,
+                          repository: widget.repository,
+                          exporter: widget.artifactExporter,
+                          clock: widget.clock,
+                          onTransfer: () => showSection(AppSection.transfer),
+                          coach: widget.coach,
+                          kids: profile == 'kids',
+                        );
+                      }
+                      if (section == AppSection.transfer) {
+                        return TransferPage(
+                          language: language,
+                          repository: widget.repository,
+                          pick: widget.transferPicker ?? pickTransferFile,
+                        );
+                      }
+                      if (section == AppSection.library) {
+                        return LibraryPage(
+                          key: ValueKey('library-$language'),
+                          language: language,
+                          tr: tr,
+                          banks: libraryBanks,
+                          onOpen: openBank,
+                        );
+                      }
+                      if (section == AppSection.companion) {
+                        final doc = widget.repository.data;
+                        final rows = ProgressView(doc).timeline
+                            .where((r) => r['historyEligible'] != false)
+                            .toList();
+                        return CompanionPage(
+                          migrationNotice: migrationNotice(),
+                          tr: tr,
+                          language: language,
+                          streak: utcStreak(
+                            rows.map((r) => r['t'] as num),
+                            DateTime.now().millisecondsSinceEpoch,
+                          ),
+                          sessions: rows.length,
+                          best: rows.fold<num>(
+                            0,
+                            (n, r) => max(n, r['wpm'] as num),
+                          ),
+                          earned: {
+                            ...ProgressView(doc).achievements,
+                            ...eligibleAchievementIds(
+                              doc,
+                              DateTime.now().millisecondsSinceEpoch,
+                            ),
+                          },
+                          onTrainer: () => openTrainerFromCompanion(true),
+                          onLearn: () => showSection(AppSection.learn),
+                          onCompete: () => showSection(AppSection.compete),
+                        );
+                      }
+                      if (section == AppSection.achievements) {
+                        return AchievementsPage(
+                          repository: widget.repository,
+                          language: language,
+                          tr: tr,
+                          clock: widget.clock,
+                        );
+                      }
+                      if (section == AppSection.profileLanguage) {
+                        return ListenableBuilder(
+                          listenable: widget.appearance,
+                          builder: (c, _) => ProfileLanguagePage(
+                            language: language,
+                            profile: profile,
+                            tr: tr,
+                            appearance: widget.appearance,
+                            busy: saving,
+                            onProfile: (p) => unawaited(changeProfile(p)),
+                            onLanguage: (l) => unawaited(changeLanguage(l)),
+                          ),
+                        );
+                      }
+                      if (section == AppSection.settingsInput) {
+                        return InputSettingsPage(
+                          language: language,
+                          tr: tr,
+                          values: settingsValues,
+                          onChanged: (k, v) => unawaited(changeSetting(k, v)),
+                        );
+                      }
+                      if (section == AppSection.settingsSound) {
+                        return ListenableBuilder(
+                          listenable: widget.appearance,
+                          builder: (_, _) => SoundSettingsPage(
+                            language: language,
+                            tr: tr,
+                            values: settingsValues,
+                            appearance: widget.appearance,
+                            onChanged: (k, v) => unawaited(changeSetting(k, v)),
+                            onTestSound: () => appSound.effect('record'),
+                          ),
+                        );
+                      }
+                      if (historyPage) return historyView(c);
+                      if (section == AppSection.weakKeys) {
+                        return WeakKeysPage(
+                          keyboard: keyboard,
+                          statistics: keyStatistics.currentStats,
+                          sessions: history,
+                          language: language,
+                          profile: profile,
+                          tr: tr,
+                          onGenerate: startWeak,
+                        );
+                      }
+                      if (section == AppSection.kids) {
+                        final rows = widget.resources.kids['levels'];
+                        if (rows is! List || rows.isEmpty) {
+                          return Text(tr('err.load'));
+                        }
+                        return KidsPage(
+                          key: kidsKey,
+                          repository: widget.repository,
+                          levels: rows
+                              .map(
+                                (row) => KidsLevel.fromJson(
+                                  Map<String, dynamic>.from(row as Map),
+                                ),
+                              )
+                              .toList(),
+                          activity: kidsActivity,
+                          keyboard: keyboard,
+                          tr: tr,
+                          language: language,
+                          onAI: () => unawaited(showSection(AppSection.learn)),
+                          onTyping: () {
+                            if (headerAssistant.pose != SynapsePose.idle) {
+                              headerAssistant.idle();
+                            }
+                          },
+                        );
+                      }
+                      if (section == AppSection.exam) {
+                        return ExamPage(
+                          key: examKey,
+                          initialMinutes: examMinutes,
+                          exporter: widget.artifactExporter,
+                          repository: widget.repository,
+                          keyStatistics: keyStatistics,
+                          catalog: Map<String, dynamic>.from(
+                            widget.resources.content['catalog'] as Map,
+                          ),
+                          language: language,
+                          profile: profile,
+                          keyboard: keyboard,
+                          tr: tr,
+                          clock: widget.clock,
+                          onExit: () => showSection(menuHome),
+                          onTyping: () {
+                            if (headerAssistant.pose != SynapsePose.idle) {
+                              headerAssistant.idle();
+                            }
+                          },
+                          onSaved: (point, earlier) async {
+                            if (!mounted ||
+                                point['profile'] != profile ||
+                                point['language'] != language) {
+                              return;
+                            }
+                            await assistant.onGameSaved(
+                              fact(point),
+                              comparableHistory(
+                                point,
+                                earlier,
+                              ).map(fact).toList(),
+                              game: GameInfo(
+                                id: 'typefree.exam',
+                                name: tr('ex.title'),
+                                category: 'typing',
+                              ),
+                            );
+                            await widget.repository.transaction((d) {
+                              (d['prefs'] as Map)['synapseMemory_$profile'] =
+                                  assistant.memory.toJson();
+                            });
+                          },
+                        );
+                      }
+                      if (section == AppSection.recall) {
+                        return RecallPage(
+                          key: recallKey,
+                          repository: widget.repository,
+                          keyStatistics: keyStatistics,
+                          corpus:
+                              (widget.resources.content['corpus']
+                                      as Map)[language]
+                                  as String,
+                          adaptation: recallAdaptation,
+                          language: language,
+                          profile: profile,
+                          keyboard: keyboard,
+                          tr: tr,
+                          clock: widget.clock,
+                          onTyping: () {
+                            if (headerAssistant.pose != SynapsePose.idle) {
+                              headerAssistant.idle();
+                            }
+                          },
+                          onSaved: (point, earlier) async {
+                            if (!mounted ||
+                                point['profile'] != profile ||
+                                point['language'] != language) {
+                              return;
+                            }
+                            await assistant.onGameSaved(
+                              fact(point),
+                              comparableHistory(
+                                point,
+                                earlier,
+                              ).map(fact).toList(),
+                              game: GameInfo(
+                                id: 'typefree.recall',
+                                name: tr('span.title'),
+                                category: 'typing',
+                              ),
+                            );
+                            await widget.repository.transaction((d) {
+                              (d['prefs'] as Map)['synapseMemory_$profile'] =
+                                  assistant.memory.toJson();
+                            });
+                          },
+                        );
+                      }
+                      if (section == AppSection.memorize) {
+                        return MemorizePage(
+                          key: memorizeKey,
+                          repository: widget.repository,
+                          keyStatistics: keyStatistics,
+                          catalog: Map<String, dynamic>.from(
+                            widget.resources.content['catalog'] as Map,
+                          ),
+                          language: language,
+                          profile: profile,
+                          keyboard: keyboard,
+                          tr: tr,
+                          clock: widget.clock,
+                          onTyping: () {
+                            if (headerAssistant.pose != SynapsePose.idle) {
+                              headerAssistant.idle();
+                            }
+                          },
+                          onSaved: (point, earlier) async {
+                            if (!mounted ||
+                                point['profile'] != profile ||
+                                point['language'] != language) {
+                              return;
+                            }
+                            await assistant.onGameSaved(
+                              fact(point),
+                              comparableHistory(
+                                point,
+                                earlier,
+                              ).map(fact).toList(),
+                              game: GameInfo(
+                                id: 'typefree.memorize',
+                                name: tr('mem.title'),
+                                category: 'typing',
+                              ),
+                            );
+                            await widget.repository.transaction((d) {
+                              (d['prefs'] as Map)['synapseMemory_$profile'] =
+                                  assistant.memory.toJson();
+                            });
+                          },
+                        );
+                      }
+                      if (section == AppSection.compete) {
+                        return CompetitionPage(
+                          key: competitionKey,
+                          repository: widget.repository,
+                          keyStatistics: keyStatistics,
+                          language: language,
+                          profile: profile,
+                          keyboard: keyboard,
+                          tr: tr,
+                          clock: widget.clock,
+                          onExit: () => showSection(menuHome),
+                          onTyping: () {
+                            if (headerAssistant.pose != SynapsePose.idle) {
+                              headerAssistant.idle();
+                            }
+                          },
+                          onSaved: (point, earlier) async {
+                            if (!mounted ||
+                                point['profile'] != profile ||
+                                point['language'] != language) {
+                              return;
+                            }
+                            await assistant.onGameSaved(
+                              fact(point),
+                              comparableHistory(
+                                point,
+                                earlier,
+                              ).map(fact).toList(),
+                              game: GameInfo(
+                                id: 'typefree.compete',
+                                name: tr('compete.title'),
+                                category: 'typing',
+                              ),
+                            );
+                            await widget.repository.transaction((d) {
+                              (d['prefs'] as Map)['synapseMemory_$profile'] =
+                                  assistant.memory.toJson();
+                            });
+                          },
+                        );
+                      }
+                      if (section == AppSection.learn) {
+                        return LearningPage(
+                          key: learningKey,
+                          repository: widget.repository,
+                          keyStatistics: keyStatistics,
+                          corpus:
+                              (widget.resources.content['corpus']
+                                      as Map)[language]
+                                  as String,
+                          normalization: Map<String, String>.from(
+                            widget.resources.learning['normalization'] as Map,
+                          ),
+                          language: language,
+                          profile: profile,
+                          keyboard: keyboard,
+                          adaptation: learningAdaptation,
+                          tr: tr,
+                          clock: widget.clock,
+                          hardKeys: hardKeys,
+                          onTyping: () {
+                            if (headerAssistant.pose != SynapsePose.idle) {
+                              headerAssistant.idle();
+                            }
+                          },
+                          onExit: () => showSection(menuHome),
+                          onSaved: (point, earlier) async {
+                            if (!mounted ||
+                                point['profile'] != profile ||
+                                point['language'] != language) {
+                              return;
+                            }
+                            await assistant.onGameSaved(
+                              fact(point),
+                              comparableHistory(
+                                point,
+                                earlier,
+                              ).map(fact).toList(),
+                              game: GameInfo(
+                                id: 'typefree.learn',
+                                name: tr('learn.title'),
+                                category: 'typing',
+                              ),
+                            );
+                            await widget.repository.transaction((d) {
+                              (d['prefs'] as Map)['synapseMemory_$profile'] =
+                                  assistant.memory.toJson();
+                            });
+                          },
+                        );
+                      }
+                      if (coursePage) {
+                        return CoursePage(
+                          keyStatistics: keyStatistics,
+                          key: ValueKey('course-$language-$profile'),
+                          initialLessonId: courseStartLessonId,
+                          data: widget.resources.course,
+                          repository: widget.repository,
+                          language: language,
+                          profile: profile,
+                          keyboard: keyboard,
+                          tr: tr,
+                          clock: widget.clock,
+                          onSaved: (point, earlier) async {
+                            if (!mounted ||
+                                point['profile'] != profile ||
+                                point['language'] != language) {
+                              return;
+                            }
+                            try {
+                              await assistant.onGameSaved(
+                                fact(point),
+                                comparableHistory(
+                                  point,
+                                  earlier,
+                                ).map(fact).toList(),
+                                game: GameInfo(
+                                  id: 'typefree.course',
+                                  name: tr('course.title'),
+                                  category: 'typing',
+                                ),
+                              );
+                              await widget.repository.transaction((d) {
+                                (d['prefs'] as Map)['synapseMemory_$profile'] =
+                                    assistant.memory.toJson();
+                              });
+                            } catch (_) {
+                              /* Result was saved; optional companion never invalidates it. */
+                            }
+                          },
+                        );
+                      }
+                      if (!wide) return practice;
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: practice),
+                          const SizedBox(width: 20),
+                          SizedBox(
+                            width: 300,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                // Live numbers; the finished result is the M3
+                                // card in the main column (no duplicate here).
+                                if (!session.finished)
+                                  StatTiles(
+                                    language: language,
+                                    wpm: stats.wpm,
+                                    accuracy: stats.accuracy,
+                                    errors: stats.errors,
+                                    elapsedMs: stats.elapsedMs,
+                                  ),
+                                const SizedBox(height: 16),
+                                Text(
+                                  practiceCopy(language, 'options'),
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                options(() {}),
+                                if (!sameIdBuild) ...[
+                                  const SizedBox(height: 24),
+                                  Text(
+                                    commonCopy(language, 'candidateNote'),
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ))),
+      ),
     );
   }
 
@@ -2592,7 +2705,9 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       sums[i] += (r['wpm'] as num).toDouble();
       counts[i]++;
     }
-    return [for (var i = 0; i < 7; i++) counts[i] == 0 ? null : sums[i] / counts[i]];
+    return [
+      for (var i = 0; i < 7; i++) counts[i] == 0 ? null : sums[i] / counts[i],
+    ];
   }
 
   Widget? migrationNotice() => widget.migrationPending
@@ -2687,7 +2802,16 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   /// The eight modes: one list for the Practice menu and the speed home, so
   /// both open exactly the same pages. `home` is the speed-home icon (ref
   /// DESIGN_REF 29.10: Тренировка = keyboard, not a runner).
-  List<({IconData icon, IconData home, int accent, String title, String subtitle, VoidCallback onTap})>
+  List<
+    ({
+      IconData icon,
+      IconData home,
+      int accent,
+      String title,
+      String subtitle,
+      VoidCallback onTap,
+    })
+  >
   get modeEntries => [
     (
       icon: Icons.bolt,

@@ -43,6 +43,26 @@ elif [[ $platform == ios ]]; then
   xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
     -exportOptionsPlist ios/ExportOptions.plist -exportPath build/ios/ipa -allowProvisioningUpdates
   ipa=(build/ios/ipa/*.ipa)
+  # The archive is built without signing, so ios/Runner/Runner.entitlements
+  # (Sign in with Apple) never reaches the app: export signs it with the bare
+  # set. Re-sign the app with those entitlements merged in (the profile
+  # «TypeFree App Store SIWA 20261111» allows them) and check before upload.
+  work=$(mktemp -d); unzip -q $ipa -d $work; app=$work/Payload/Runner.app
+  codesign -d --entitlements - --xml $app > $work/signed.plist
+  python3 - $work/signed.plist ios/Runner/Runner.entitlements <<'PY'
+import plistlib, sys
+signed = plistlib.load(open(sys.argv[1], 'rb'))
+signed.update(plistlib.load(open(sys.argv[2], 'rb')))
+plistlib.dump(signed, open(sys.argv[1], 'wb'))
+PY
+  identity=$(security find-identity -v -p codesigning ~/Library/Keychains/sa-sign.keychain-db \
+    | awk '/Apple Distribution/ {print $2; exit}')
+  codesign --force --sign $identity --keychain ~/Library/Keychains/sa-sign.keychain-db \
+    --entitlements $work/signed.plist $app
+  codesign -d --entitlements - --xml $app | grep -q com.apple.developer.applesignin \
+    || { echo 'IPA has no Sign in with Apple entitlement'; exit 1; }
+  out=${ipa:A}; rm -f $out; (cd $work && zip -qry $out .)
+  rm -rf $work
   key=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.sdt_secrets/apple_appstore.json')))['key_id'])")
   issuer=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.sdt_secrets/apple_appstore.json')))['issuer_id'])")
   xcrun altool --validate-app -f $ipa -t ios --apiKey $key --apiIssuer $issuer

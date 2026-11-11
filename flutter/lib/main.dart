@@ -151,6 +151,7 @@ Future<void> main() async {
     final coach = TypeFreeCoach.fromEnvironment(
       isKids: () => prefsNow()['profile'] == 'kids',
       wasSignedIn: prefsNow()[TypeFreeCoach.signedInKey] == true,
+      content: resources.content,
       remember: (on) => repo.transaction(
         (d) => (d['prefs'] as Map)[TypeFreeCoach.signedInKey] = on,
       ),
@@ -500,7 +501,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     if (widget.coach case final coach?) {
       coachLinks = widget.links?.listen(
         (uri) => unawaited(
-          coach.handleLink(navigatorKey.currentState, uri, language),
+          coach.handleLink(() => navigatorKey.currentState, uri, language),
         ),
         onError: (Object _) {},
       );

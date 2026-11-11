@@ -22,8 +22,11 @@ import 'package:ecosystem_account/ecosystem_account.dart';
 import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../features/competition_page.dart' show competitionCopy;
+import '../features/today_page.dart' show shellText;
 import 'coach_projection.dart';
 
 const coachScheme = 'pro.typefree.app';
@@ -66,6 +69,7 @@ class TypeFreeCoach {
     this.client, {
     this.auth,
     required this.isKids,
+    this.content = const {},
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
@@ -88,6 +92,7 @@ class TypeFreeCoach {
     required bool Function() isKids,
     required bool wasSignedIn,
     required Future<void> Function(bool signedIn) remember,
+    Map<String, dynamic> content = const {},
   }) {
     if (!enabled) return null;
     final account = EcosystemAccount(
@@ -95,6 +100,7 @@ class TypeFreeCoach {
       url: _url,
       publishableKey: _key,
       callback: Uri.parse('$coachScheme://auth/callback'),
+      vault: const _Vault(),
     );
     late final TypeFreeCoach coach;
     final auth = AccountCoachAuth(
@@ -115,6 +121,7 @@ class TypeFreeCoach {
       CoachClient(AccountCoachTransport(account), appId: coachAppId),
       auth: auth,
       isKids: isKids,
+      content: content,
     );
     // Before the first sign-in the cabinet never goes online.
     if (wasSignedIn) {
@@ -130,6 +137,9 @@ class TypeFreeCoach {
   final CoachClient client;
   final CoachAuth? auth;
   final bool Function() isKids;
+
+  /// TypeFree's catalog and dictionary (Resources.content): training titles.
+  final Map<String, dynamic> content;
   final DateTime Function() _clock;
   ({Set<String> scopes, int since})? _consent;
   DateTime? _checked;
@@ -177,6 +187,10 @@ class TypeFreeCoach {
             client: client,
             strings: strings(language),
             auth: auth,
+            frame: typeFreeCoachFrame(language),
+            eventTitle: (e) =>
+                coachEventTitle(e, language: language, content: content),
+            metricsLine: typefreeMetricsLine(language),
           ),
         ),
       );
@@ -188,6 +202,7 @@ class TypeFreeCoach {
           client: client,
           strings: strings(language),
           auth: auth,
+          frame: typeFreeCoachFrame(language),
         ),
       ),
     );
@@ -195,8 +210,10 @@ class TypeFreeCoach {
   }
 
   /// Incoming link: sign-in return or invitation. Not ours → false.
+  /// [navigator] is read lazily: a cold start delivers the link before the
+  /// first frame, so wait up to 5 s for it.
   Future<bool> handleLink(
-    NavigatorState? navigator,
+    NavigatorState? Function() navigator,
     Uri uri,
     String language,
   ) async {
@@ -210,11 +227,17 @@ class TypeFreeCoach {
         return false;
       }
     }
-    if (navigator == null || isKids()) return false;
+    if (isKids()) return false;
     final link = CoachInviteLink.parse(uri, appId: coachAppId);
     if (link == null) return false;
+    var nav = navigator();
+    for (var i = 0; i < 50 && nav == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      nav = navigator();
+    }
+    if (nav == null) return false;
     unawaited(
-      navigator
+      nav
           .push<void>(
             MaterialPageRoute(
               builder: (_) => AcceptInviteScreen(
@@ -222,6 +245,7 @@ class TypeFreeCoach {
                 code: link.code,
                 strings: strings(language),
                 auth: auth,
+                frame: typeFreeCoachFrame(language),
               ),
             ),
           )
@@ -229,6 +253,247 @@ class TypeFreeCoach {
     );
     return true;
   }
+}
+
+const _langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
+String _pick(List<String> byLang, String language) {
+  final i = _langs.indexOf(language);
+  return byLang[i < 0 ? 1 : i];
+}
+
+/// A training's title for the teacher in TypeFree's own words, from the
+/// dictionary and catalog: «Курс печати · Урок 12», «Тест-соревнование ·
+/// Алфавит А→Я». Other apps' events — the package default.
+String coachEventTitle(
+  CoachEventView e, {
+  required String language,
+  required Map<String, dynamic> content,
+}) {
+  if (e.appId.isNotEmpty && e.appId != coachAppId) return defaultEventTitle(e);
+  String? tr(String key) {
+    final v = (content['dict'] as Map?)?[key];
+    return v is Map ? (v[language] ?? v['en'])?.toString() : null;
+  }
+
+  final ref = e.exerciseRef ?? '';
+  final mode = switch (e.mode) {
+    'practice' => shellText(language, 'practice'),
+    'weak' => tr('weak.title'),
+    'course' => tr('course.title'),
+    'learn' => tr('learn.title'),
+    'compete' => tr('compete.title'),
+    'memorize' => tr('mem.title'),
+    'recall' => tr('span.title'),
+    'exam' => tr('ex.title'),
+    _ => null,
+  };
+  if (mode == null) return defaultEventTitle(e);
+  final minutes = e.metrics?['duration_min'];
+  final detail = switch (e.mode) {
+    'course' when ref.startsWith('course-') =>
+      '${tr('course.lesson') ?? 'Lesson'} ${ref.substring(7)}',
+    'compete' => tr('comp.$ref'),
+    'practice' || 'weak' => _catalogTitle(content, ref),
+    'exam' when minutes is num => '$minutes ${_pick(_minWord, language)}',
+    _ => null,
+  };
+  return detail == null || detail.isEmpty ? mode : '$mode · $detail';
+}
+
+const _minWord = ['мин', 'min', 'min', 'Min.', 'min', 'min', 'min'];
+
+String? _catalogTitle(Map<String, dynamic> content, String id) {
+  final catalog = content['catalog'];
+  if (id.isEmpty || catalog is! Map) return null;
+  for (final items in catalog.values) {
+    if (items is! List) continue;
+    for (final item in items) {
+      if (item is Map && item['id'] == id && item['title'] is String) {
+        return item['title'] as String;
+      }
+    }
+  }
+  return null;
+}
+
+/// Metric words TypeFree adds to the package line (7 languages).
+const _metricWords = <String, List<String>>{
+  'typed': [
+    'Знаков',
+    'Characters',
+    'Caracteres',
+    'Zeichen',
+    'Caractères',
+    'Caratteri',
+    'Caracteres',
+  ],
+  'stars': [
+    'Звёзды',
+    'Stars',
+    'Estrellas',
+    'Sterne',
+    'Étoiles',
+    'Stelle',
+    'Estrelas',
+  ],
+  'target_wpm': [
+    'Цель',
+    'Goal',
+    'Meta',
+    'Ziel',
+    'Objectif',
+    'Obiettivo',
+    'Meta',
+  ],
+  'completed_span': [
+    'Объём памяти',
+    'Memory span',
+    'Amplitud de memoria',
+    'Merkspanne',
+    'Empan mnésique',
+    'Span di memoria',
+    'Amplitude de memória',
+  ],
+  'best_span': [
+    'Рекорд',
+    'Best',
+    'Récord',
+    'Bestwert',
+    'Record',
+    'Record',
+    'Recorde',
+  ],
+};
+
+/// The package metrics line plus TypeFree's own fields in words:
+/// «Время 0:41 · WPM 52 · 97 % · Ошибки 3 · Знаков 160 · Звёзды 3 ·
+/// Медаль Серебро». Unknown keys still fall to the package (humanized).
+CoachMetricsLine typefreeMetricsLine(String language) => (e, s) {
+  final m = e.metrics;
+  if (e.appId.isNotEmpty && e.appId != coachAppId || m == null) {
+    return coachMetricsLine(e, s);
+  }
+  const own = {
+    'typed',
+    'stars',
+    'medal',
+    'target_wpm',
+    'completed_span',
+    'best_span',
+  };
+  final base = coachMetricsLine(
+    CoachEventView(
+      id: e.id,
+      appId: e.appId,
+      kind: e.kind,
+      mode: e.mode,
+      exerciseRef: e.exerciseRef,
+      occurredAt: e.occurredAt,
+      receivedAt: e.receivedAt,
+      metrics: {
+        for (final x in m.entries)
+          if (!own.contains(x.key)) x.key: x.value,
+      },
+      errors: e.errors,
+    ),
+    s,
+  );
+  final parts = [
+    if (base.isNotEmpty) base,
+    for (final key in [
+      'typed',
+      'stars',
+      'target_wpm',
+      'completed_span',
+      'best_span',
+    ])
+      if (m[key] != null)
+        key == 'target_wpm'
+            ? '${_pick(_metricWords[key]!, language)} ${m[key]} WPM'
+            : '${_pick(_metricWords[key]!, language)} ${m[key]}',
+    if (m['medal'] is String)
+      '${competitionCopy(language, 'medal')} '
+          '${competitionCopy(language, m['medal'] as String)}',
+  ];
+  return parts.join(' · ');
+};
+
+/// TypeFree's sub-page frame (as «Settings → Input/Sound»): bold title, the
+/// arrow back, content up to 720 px wide; screen buttons in the bottom row
+/// (main action filled, secondary — text).
+CoachFrame typeFreeCoachFrame(String language) =>
+    (context, title, body, actions) => Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: language == 'ru' ? 'Назад' : 'Back',
+          onPressed: () => Navigator.of(context).maybePop(),
+          icon: const Icon(Icons.arrow_back),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: body,
+          ),
+        ),
+      ),
+      bottomNavigationBar: actions.isEmpty
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    for (final a in actions)
+                      if (a.primary)
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: FilledButton.icon(
+                              key: a.key,
+                              onPressed: a.onPressed,
+                              icon: Icon(a.icon),
+                              label: Text(a.label),
+                            ),
+                          ),
+                        )
+                      else
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: TextButton(
+                            key: a.key,
+                            onPressed: a.onPressed,
+                            child: Text(a.label),
+                          ),
+                        ),
+                  ],
+                ),
+              ),
+            ),
+    );
+
+/// Session storage: the system keychain (macOS — the legacy keychain, which
+/// an app reaches without a keychain-sharing entitlement).
+class _Vault implements AccountVault {
+  const _Vault();
+  static const _storage = FlutterSecureStorage(
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
+    mOptions: MacOsOptions(usesDataProtectionKeychain: false),
+  );
+  @override
+  Future<String?> read(String key) => _storage.read(key: key);
+  @override
+  Future<void> write(String key, String value) =>
+      _storage.write(key: key, value: value);
+  @override
+  Future<void> remove(String key) => _storage.delete(key: key);
 }
 
 /// Account → Permissions lines, 7 languages (ru en es de fr it pt).

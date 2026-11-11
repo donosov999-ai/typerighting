@@ -208,7 +208,7 @@ void main() {
     final invite = Uri.parse('pro.typefree.app://coach/invite?code=$code');
     expect(
       await coach.handleLink(
-        nav.currentState,
+        () => nav.currentState,
         Uri.parse('pro.typefree.app://coach/join/$code'),
         'en',
       ),
@@ -216,16 +216,22 @@ void main() {
     );
     expect(
       await coach.handleLink(
-        nav.currentState,
+        () => nav.currentState,
         Uri.parse('com.psygames.app://coach/invite?code=$code'),
         'en',
       ),
       isFalse,
     );
     kids = true;
-    expect(await coach.handleLink(nav.currentState, invite, 'en'), isFalse);
+    expect(
+      await coach.handleLink(() => nav.currentState, invite, 'en'),
+      isFalse,
+    );
     kids = false;
-    expect(await coach.handleLink(nav.currentState, invite, 'ru'), isTrue);
+    expect(
+      await coach.handleLink(() => nav.currentState, invite, 'ru'),
+      isTrue,
+    );
     await tester.pumpAndSettle();
     expect(find.byType(AcceptInviteScreen), findsOneWidget);
     expect(t.calls.first.$1, 'invite_preview');
@@ -267,7 +273,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('coach-mine')));
     await tester.pumpAndSettle();
     expect(find.byType(MyCoachesScreen), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
     await show(kids: true);
     await tester.pumpAndSettle();
@@ -275,5 +281,72 @@ void main() {
       find.text('В детском профиле — только через взрослый профиль'),
       findsNWidgets(2),
     );
+  });
+
+  test('teacher sees TypeFree trainings in words, not codes', () {
+    final content = {
+      'dict': {
+        'course.title': {'ru': 'Курс печати', 'en': 'Typing course'},
+        'course.lesson': {'ru': 'Урок', 'en': 'Lesson'},
+        'compete.title': {'ru': 'Тест-соревнование'},
+        'comp.alpha_fwd': {'ru': 'Алфавит А→Я'},
+        'ex.title': {'ru': 'Тест печати'},
+      },
+    };
+    CoachEventView view(String mode, String ref, Map<String, Object?> m) =>
+        CoachEventView(
+          id: 'x',
+          appId: 'typerighting',
+          kind: 'typing',
+          mode: mode,
+          exerciseRef: ref,
+          metrics: m,
+          errors: const {'k': 2, ';': 1},
+        );
+    expect(
+      coachEventTitle(
+        view('course', 'course-12', const {}),
+        language: 'ru',
+        content: content,
+      ),
+      'Курс печати · Урок 12',
+    );
+    expect(
+      coachEventTitle(
+        view('exam', 'exam', const {'duration_min': 5}),
+        language: 'ru',
+        content: content,
+      ),
+      'Тест печати · 5 мин',
+    );
+    final line = typefreeMetricsLine('ru')(
+      view('compete', 'alpha_fwd', const {
+        'language': 'ru',
+        'wpm': 61,
+        'accuracy': 98,
+        'elapsed_ms': 41000,
+        'typed': 160,
+        'stars': 3,
+        'medal': 'silver',
+        'target_wpm': 40,
+        'completed_span': 5,
+      }),
+      CoachStrings.ru,
+    );
+    for (final want in [
+      'Время 0:41',
+      'WPM 61',
+      '98 %',
+      'Знаков 160',
+      'Звёзды 3',
+      'Цель 40 WPM',
+      'Объём памяти 5',
+      'Ошибки 3 (k×2, ;×1)',
+    ]) {
+      expect(line, contains(want));
+    }
+    expect(line, isNot(contains('Typed')));
+    expect(line, isNot(contains('silver')));
+    expect(line, isNot(contains('Language')));
   });
 }

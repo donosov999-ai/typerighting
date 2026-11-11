@@ -351,6 +351,38 @@ class DataPage extends StatefulWidget {
 }
 
 class _DataPageState extends State<DataPage> {
+  /// The shared account (all four apps) — asked twice in words, never
+  /// touches the trainings on this device.
+  Future<void> _deleteAccount(BuildContext context) async {
+    final coach = widget.coach;
+    if (coach == null) return;
+    String t(String k) => coachLine(widget.language, k);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(accountCopy(widget.language, 'delete')),
+        content: Text(t('deleteConfirm')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(t('cancel')),
+          ),
+          FilledButton(
+            key: const ValueKey('coach-delete-confirm'),
+            onPressed: () => Navigator.of(c).pop(true),
+            child: Text(accountCopy(widget.language, 'delete')),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final done = await coach.deleteAccount();
+    messenger?.showSnackBar(
+      SnackBar(content: Text(t(done ? 'deleteDone' : 'deleteFailed'))),
+    );
+  }
+
   String? status;
   bool busy = false;
 
@@ -482,11 +514,35 @@ class _DataPageState extends State<DataPage> {
             ),
             _Box(
               border: tokens['danger'],
-              child: _Line(
-                icon: Icons.delete_outline,
-                title: c('delete'),
-                subtitle: c('delete.d'),
-              ),
+              child: widget.coach?.auth != null
+                  ? ListenableBuilder(
+                      listenable: widget.coach!.auth!,
+                      builder: (context, _) => _Line(
+                        icon: Icons.delete_outline,
+                        title: c('delete'),
+                        subtitle: coachLine(
+                          widget.language,
+                          widget.coach!.auth!.signedIn
+                              ? 'deleteHint'
+                              : 'deleteNone',
+                        ),
+                        trailing: widget.coach!.auth!.signedIn
+                            ? OutlinedButton(
+                                key: const ValueKey('coach-delete'),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: tokens['danger'],
+                                ),
+                                onPressed: () => _deleteAccount(context),
+                                child: Text(c('delete')),
+                              )
+                            : null,
+                      ),
+                    )
+                  : _Line(
+                      icon: Icons.delete_outline,
+                      title: c('delete'),
+                      subtitle: c('delete.d'),
+                    ),
             ),
           ],
         ),

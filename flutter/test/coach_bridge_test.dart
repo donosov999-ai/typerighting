@@ -349,4 +349,44 @@ void main() {
     expect(line, isNot(contains('silver')));
     expect(line, isNot(contains('Language')));
   });
+
+  testWidgets('delete account: only when signed in, asked before acting', (
+    tester,
+  ) async {
+    final repo = LocalRepository(MemoryStore());
+    await repo.load();
+    final auth = FakeAuth();
+    final coach = TypeFreeCoach(
+      CoachClient(FakeTransport({}), appId: coachAppId),
+      auth: auth,
+      isKids: () => false,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(
+          extensions: [
+            TypeFreeTokens({for (final r in templateRoles) r: Colors.grey}),
+          ],
+        ),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: DataPage(language: 'en', repository: repo, coach: coach),
+          ),
+        ),
+      ),
+    );
+    final button = find.byKey(const ValueKey('coach-delete'));
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cannot be undone'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(auth.signedIn, isTrue);
+    auth.signedIn = false;
+    auth.notifyListeners();
+    await tester.pump();
+    expect(button, findsNothing);
+    expect(find.textContaining('not signed in'), findsOneWidget);
+  });
 }

@@ -177,6 +177,28 @@ class TypeFreeCoach {
     }
   }
 
+  /// Delete the shared account (all four apps; local trainings stay).
+  /// True — the server confirmed. Either way the session is gone and a new
+  /// sign-in is needed (the package retires it on any outcome).
+  Future<bool> deleteAccount() async {
+    final a = auth;
+    if (a is! AccountCoachAuth) return false;
+    var ok = false;
+    try {
+      await a.account.deleteAccount(confirmAllApps: true);
+      ok = true;
+    } on Object {
+      ok = false;
+    }
+    _consent = null;
+    try {
+      await a.signOut();
+    } on Object {
+      a.refresh();
+    }
+    return ok;
+  }
+
   CoachStrings strings(String language) =>
       language == 'ru' ? CoachStrings.ru : CoachStrings.en;
 
@@ -498,6 +520,60 @@ class _Vault implements AccountVault {
 
 /// Account → Permissions lines, 7 languages (ru en es de fr it pt).
 const coachCopy = <String, List<String>>{
+  'deleteHint': [
+    'Удалит общий аккаунт во всех приложениях (PsyGames, Chess & Go, TypeFree, Smart Alarm) и связи с преподавателями. Тренировки на этом устройстве останутся.',
+    'Deletes the shared account in all apps (PsyGames, Chess & Go, TypeFree, Smart Alarm) and the links with teachers. Trainings on this device stay.',
+    'Elimina la cuenta común en todas las apps (PsyGames, Chess & Go, TypeFree, Smart Alarm) y los vínculos con profesores. Las prácticas en este dispositivo se conservan.',
+    'Löscht das gemeinsame Konto in allen Apps (PsyGames, Chess & Go, TypeFree, Smart Alarm) und die Verbindungen zu Lehrern. Das Training auf diesem Gerät bleibt.',
+    'Supprime le compte commun dans toutes les apps (PsyGames, Chess & Go, TypeFree, Smart Alarm) et les liens avec les enseignants. Les entraînements sur cet appareil restent.',
+    'Elimina l’account comune in tutte le app (PsyGames, Chess & Go, TypeFree, Smart Alarm) e i legami con gli insegnanti. Gli allenamenti su questo dispositivo restano.',
+    'Exclui a conta comum em todos os apps (PsyGames, Chess & Go, TypeFree, Smart Alarm) e as ligações com professores. Os treinos neste dispositivo ficam.',
+  ],
+  'deleteNone': [
+    'Вы не входили в аккаунт — удалять нечего. Прогресс на устройстве остаётся вашим.',
+    'You are not signed in — nothing to delete. Progress on the device stays yours.',
+    'No has iniciado sesión: no hay nada que eliminar. El progreso en el dispositivo sigue siendo tuyo.',
+    'Sie sind nicht angemeldet – nichts zu löschen. Der Fortschritt auf dem Gerät bleibt Ihrer.',
+    'Vous n’êtes pas connecté — rien à supprimer. La progression sur l’appareil reste la vôtre.',
+    'Non hai effettuato l’accesso: niente da eliminare. I progressi sul dispositivo restano tuoi.',
+    'Você não entrou na conta — nada para excluir. O progresso no dispositivo continua seu.',
+  ],
+  'deleteConfirm': [
+    'Аккаунт будет удалён во всех четырёх приложениях, преподаватели перестанут видеть ваши тренировки. Отменить нельзя. Тренировки на этом устройстве останутся.',
+    'The account will be deleted in all four apps and teachers will stop seeing your trainings. This cannot be undone. Trainings on this device stay.',
+    'La cuenta se eliminará en las cuatro apps y los profesores dejarán de ver tus prácticas. No se puede deshacer. Las prácticas en este dispositivo se conservan.',
+    'Das Konto wird in allen vier Apps gelöscht, Lehrer sehen Ihr Training nicht mehr. Das lässt sich nicht rückgängig machen. Das Training auf diesem Gerät bleibt.',
+    'Le compte sera supprimé dans les quatre apps et les enseignants ne verront plus vos entraînements. Action irréversible. Les entraînements sur cet appareil restent.',
+    'L’account verrà eliminato in tutte e quattro le app e gli insegnanti non vedranno più i tuoi allenamenti. Non si può annullare. Gli allenamenti su questo dispositivo restano.',
+    'A conta será excluída nos quatro apps e os professores deixarão de ver seus treinos. Não dá para desfazer. Os treinos neste dispositivo ficam.',
+  ],
+  'deleteDone': [
+    'Аккаунт удалён.',
+    'Account deleted.',
+    'Cuenta eliminada.',
+    'Konto gelöscht.',
+    'Compte supprimé.',
+    'Account eliminato.',
+    'Conta excluída.',
+  ],
+  'deleteFailed': [
+    'Не удалось подтвердить удаление. Войдите снова и повторите.',
+    'Could not confirm the deletion. Sign in again and retry.',
+    'No se pudo confirmar la eliminación. Inicia sesión de nuevo y reinténtalo.',
+    'Löschen nicht bestätigt. Bitte erneut anmelden und wiederholen.',
+    'Suppression non confirmée. Reconnectez-vous et réessayez.',
+    'Eliminazione non confermata. Accedi di nuovo e riprova.',
+    'Não foi possível confirmar a exclusão. Entre de novo e tente outra vez.',
+  ],
+  'cancel': [
+    'Отмена',
+    'Cancel',
+    'Cancelar',
+    'Abbrechen',
+    'Annuler',
+    'Annulla',
+    'Cancelar',
+  ],
   'teacher': [
     'Кабинет преподавателя',
     'Teacher cabinet',

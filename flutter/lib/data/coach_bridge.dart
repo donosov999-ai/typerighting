@@ -10,8 +10,9 @@
 ///   · incoming links `pro.typefree.app://auth/callback` (sign-in return) and
 ///     `pro.typefree.app://coach/invite?code=<48 hex>` (invitation).
 /// Built only with `--dart-define=TYPEFREE_COACH=true` (server: personal-nzt,
-/// migration ecosystem_coach_v2). iOS: Google is hidden until Sign in with
-/// Apple (App Store 4.8) — e-mail link stays.
+/// migration ecosystem_coach_v2). Google sign-in on every platform, iPhone
+/// included (Denis 11.11: never hide a feature for a store rule; Sign in with
+/// Apple is added before the App Store submission, not instead of Google).
 /// Kids profile: no cabinet, no invitations, nothing sent (consent only
 /// through an adult account, architecture §1.6).
 library;
@@ -20,7 +21,6 @@ import 'dart:async';
 
 import 'package:ecosystem_account/ecosystem_account.dart';
 import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -84,7 +84,6 @@ class TypeFreeCoach {
     'TYPEFREE_SUPABASE_PUBLISHABLE_KEY',
     defaultValue: 'sb_publishable_A2vJ5DjemTZIKrKX6XGqvQ_WaiuAkk1',
   );
-  static const _googleOnIos = bool.fromEnvironment('TYPEFREE_COACH_GOOGLE_IOS');
   static const signedInKey = 'coachSignedIn';
 
   /// Null — switched off by the build flag.
@@ -106,8 +105,7 @@ class TypeFreeCoach {
     final auth = AccountCoachAuth(
       account,
       openUrl: (u) => launchUrl(u, mode: LaunchMode.externalApplication),
-      googleAvailable:
-          defaultTargetPlatform != TargetPlatform.iOS || _googleOnIos,
+      googleAvailable: true,
       onSignedIn: () async {
         await remember(true);
         unawaited(coach.refreshConsent());

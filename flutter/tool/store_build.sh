@@ -15,6 +15,9 @@ set -euo pipefail
 cd "${0:A:h}/.."
 platform=$1 name=$2 number=$3
 defines=(--dart-define=TYPEFREE_VERSION=$name --dart-define=TYPEFREE_SAME_ID=true)
+# Teacher cabinet (coach/2) — on in store builds since 11.11 (Denis's «да»);
+# TYPEFREE_COACH=false tool/store_build.sh … builds without it.
+defines+=(--dart-define=TYPEFREE_COACH=${TYPEFREE_COACH:-true})
 tools="$HOME/Downloads/Code claude/typerighting"
 
 if [[ $platform == android ]]; then

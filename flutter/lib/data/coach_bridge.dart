@@ -30,6 +30,7 @@ import '../features/competition_page.dart' show competitionCopy;
 import '../features/today_page.dart' show shellText;
 import 'coach_projection.dart';
 import 'coach_steps.dart';
+import 'coach_strings.dart';
 
 const coachScheme = 'pro.typefree.app';
 
@@ -256,8 +257,7 @@ class TypeFreeCoach {
     return ok;
   }
 
-  CoachStrings strings(String language) =>
-      language == 'ru' ? CoachStrings.ru : CoachStrings.en;
+  CoachStrings strings(String language) => typefreeCoachStrings(language);
 
   /// Cabinet v2: groups, lessons, assignments, reports (the package).
   Future<void> openTeacher(BuildContext context, String language) =>

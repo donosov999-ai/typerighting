@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:typefree_flutter_foundation/data/coach_bridge.dart';
 import 'package:typefree_flutter_foundation/data/coach_projection.dart';
+import 'package:typefree_flutter_foundation/data/coach_strings.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
 import 'package:typefree_flutter_foundation/design_system/templates.dart';
 import 'package:typefree_flutter_foundation/features/account_pages.dart';
@@ -392,5 +393,30 @@ void main() {
     await tester.pump();
     expect(button, findsNothing);
     expect(find.textContaining('not signed in'), findsOneWidget);
+  });
+
+  test('cabinet captions in all 7 TypeFree languages (task 0507d901)', () {
+    final seen = <String>{};
+    for (final l in ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt']) {
+      final s = typefreeCoachStrings(l);
+      for (final t in [
+        s.teacherTitle,
+        s.consentText,
+        s.signInGoogle,
+        s.signInApple,
+        s.eventsCount,
+        s.metricTime,
+      ]) {
+        expect(t.trim(), isNotEmpty, reason: l);
+      }
+      expect(s.eventsCount, contains('{n}'), reason: l);
+      expect(s.lastAt, contains('{date}'), reason: l);
+      seen.add(s.consentText);
+    }
+    expect(seen.length, 7, reason: 'each language has its own consent text');
+    expect(
+      typefreeCoachStrings('xx').teacherTitle,
+      CoachStrings.en.teacherTitle,
+    );
   });
 }

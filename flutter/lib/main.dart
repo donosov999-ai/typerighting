@@ -163,6 +163,11 @@ Future<void> main() async {
       remember: (on) => repo.transaction(
         (d) => (d['prefs'] as Map)[TypeFreeCoach.signedInKey] = on,
       ),
+      outbox: CoachOutbox(
+        read: () => CoachOutbox.decode(prefsNow()[CoachOutbox.key]),
+        write: (q) =>
+            repo.transaction((d) => (d['prefs'] as Map)[CoachOutbox.key] = q),
+      ),
     );
     if (coach != null) {
       repo.onNewSession = (row) => unawaited(coach.submitSession(row));

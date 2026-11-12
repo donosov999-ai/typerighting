@@ -76,6 +76,7 @@ class TypeFreeCoach {
     this.course = const {},
     CoachRole initialRole = CoachRole.student,
     this.rememberRole,
+    this.outbox,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now,
        role = ValueNotifier(initialRole);
@@ -103,6 +104,7 @@ class TypeFreeCoach {
     Map<String, dynamic> course = const {},
     CoachRole initialRole = CoachRole.student,
     Future<void> Function(CoachRole role)? rememberRole,
+    CoachOutbox? outbox,
   }) {
     if (!enabled) return null;
     final account = EcosystemAccount(
@@ -126,6 +128,7 @@ class TypeFreeCoach {
       },
       onSignedOut: () async {
         coach._consent = null;
+        await coach.outbox?.write(const []);
         await remember(false);
       },
     );
@@ -137,6 +140,7 @@ class TypeFreeCoach {
       course: course,
       initialRole: initialRole,
       rememberRole: rememberRole,
+      outbox: outbox,
     );
     // Before the first sign-in the cabinet never goes online.
     if (wasSignedIn) {
@@ -167,6 +171,9 @@ class TypeFreeCoach {
   /// Ticks after every submitted training: the assignments card re-reads
   /// the progress the server counted.
   final results = ValueNotifier<int>(0);
+
+  /// Trainings that could not be sent (offline): they go on the next chance.
+  final CoachOutbox? outbox;
 
   void setRole(CoachRole r) {
     role.value = r;
@@ -203,7 +210,38 @@ class TypeFreeCoach {
       _consent = typefreeConsent(await client.dashboard());
     } on Object {
       // Offline / signed out: keep what we knew.
+      return;
     }
+    // Revoke first: no consent — the queue is purged, nothing is sent later.
+    if (_consent == null) {
+      await outbox?.write(const []);
+    } else {
+      await flushOutbox();
+    }
+  }
+
+  /// Send what waited offline, oldest first. Stops at the first network
+  /// failure (the rest stays); an answer of the server other than
+  /// «unavailable» drops that event (the server will never take it).
+  /// Re-sending is safe: the server keeps one event per (app, student, id).
+  Future<void> flushOutbox() async {
+    final box = outbox;
+    if (box == null || _consent == null || auth?.signedIn == false) return;
+    final queue = box.read();
+    if (queue.isEmpty) return;
+    var i = 0, sent = 0;
+    for (; i < queue.length; i++) {
+      try {
+        await client.submit(coachEventOf(queue[i]));
+        sent++;
+      } on CoachException catch (e) {
+        if (e.code == 'coach_unavailable') break;
+      } on Object {
+        break;
+      }
+    }
+    await box.write(queue.sublist(i));
+    if (sent > 0) results.value++;
   }
 
   /// A finished training. Fire-and-forget: errors are swallowed, the row is
@@ -227,11 +265,16 @@ class TypeFreeCoach {
       consentSince: c.since,
     );
     if (p == null) return;
+    await flushOutbox();
     try {
       await client.submit(coachEventOf(p));
       results.value++;
+    } on CoachException catch (e) {
+      if (e.code == 'coach_unavailable') await outbox?.add(p);
     } on Object {
-      // No sign-in / no network / consent revoked — training is unaffected.
+      // No network: keep it for the next chance. The training itself is
+      // saved locally either way.
+      await outbox?.add(p);
     }
   }
 
@@ -651,6 +694,37 @@ class _Vault implements AccountVault {
       _storage.write(key: key, value: value);
   @override
   Future<void> remove(String key) => _storage.delete(key: key);
+}
+
+/// Where unsent trainings wait (TypeFree keeps it in prefs.coachOutbox).
+/// At most [cap] newest events: an old backlog is not worth a teacher's
+/// screen and the store stays small.
+class CoachOutbox {
+  CoachOutbox({
+    required this.read,
+    required Future<void> Function(List<Map<String, Object?>>) write,
+    this.cap = 200,
+  }) : _save = write;
+  static const key = 'coachOutbox';
+  final List<Map<String, Object?>> Function() read;
+  final Future<void> Function(List<Map<String, Object?>>) _save;
+  final int cap;
+
+  Future<void> write(List<Map<String, Object?>> events) =>
+      _save(events.length > cap ? events.sublist(events.length - cap) : events);
+
+  Future<void> add(Map<String, Object?> event) {
+    final q = read();
+    if (q.any((e) => e['event_id'] == event['event_id'])) return Future.value();
+    return write([...q, event]);
+  }
+
+  /// An outbox over a plain JSON list in [prefs] (TypeFree's LocalRepository).
+  static List<Map<String, Object?>> decode(Object? raw) => [
+    if (raw is List)
+      for (final e in raw)
+        if (e is Map && e['event_id'] is String) Map<String, Object?>.from(e),
+  ];
 }
 
 /// Account → Permissions lines, 7 languages (ru en es de fr it pt).

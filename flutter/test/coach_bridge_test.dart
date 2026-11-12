@@ -419,4 +419,61 @@ void main() {
       CoachStrings.en.teacherTitle,
     );
   });
+
+  test('offline outbox: queued, sent when back, dropped on refusal, '
+      'purged on revoke', () async {
+    var online = false, refuse = false;
+    var apps = <Map<String, Object?>>[
+      {
+        'app_id': 'typerighting',
+        'scopes': ['completion', 'history'],
+        'granted_at': since,
+      },
+    ];
+    final sent = <String>[];
+    final t = FakeTransport({
+      'dashboard': (_) => dashboard(apps),
+      'result_submit': (p) {
+        if (!online) throw StateError('offline');
+        if (refuse) throw const CoachException('coach_bad_request');
+        sent.add(((p['event'] as Map)['event_id']) as String);
+        return {'stored': true};
+      },
+    });
+    var store = <Map<String, Object?>>[];
+    final coach = TypeFreeCoach(
+      CoachClient(t, appId: coachAppId),
+      auth: FakeAuth(),
+      isKids: () => false,
+      outbox: CoachOutbox(read: () => store, write: (q) async => store = q),
+    );
+    await coach.refreshConsent();
+    await coach.submitSession(row(dt: 1));
+    await coach.submitSession(row(dt: 2));
+    await coach.submitSession(row(dt: 2)); // same id — queued once
+    expect(store.map((e) => e['event_id']), ['r-1', 'r-2']);
+    expect(sent, isEmpty);
+
+    online = true;
+    await coach.refreshConsent(); // back online: the queue goes first
+    expect(sent, ['r-1', 'r-2']);
+    expect(store, isEmpty);
+
+    online = false;
+    await coach.submitSession(row(dt: 3));
+    online = true;
+    refuse = true;
+    await coach.flushOutbox(); // the server will never take it — dropped
+    expect(store, isEmpty);
+
+    refuse = false;
+    online = false;
+    await coach.submitSession(row(dt: 4));
+    expect(store, hasLength(1));
+    online = true;
+    apps = [];
+    await coach.refreshConsent(); // consent revoked: nothing is sent later
+    expect(store, isEmpty);
+    expect(sent, ['r-1', 'r-2']);
+  });
 }

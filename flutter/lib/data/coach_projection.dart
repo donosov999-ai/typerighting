@@ -48,6 +48,10 @@ Map<String, Object?>? coachProjection(
   if (!assigned && !scopes.contains('history')) return null;
 
   final metrics = <String, Object?>{'language': row['language']};
+  // coach/3 counts `minutes` steps by summing time_seconds — time at the
+  // keyboard is part of «what and when», not of the metrics scope.
+  final ms = row['elapsedMs'];
+  if (ms is num && ms >= 0) metrics['time_seconds'] = (ms / 1000).round();
   num? n(String key) => row[key] is num ? row[key] as num : null;
   if (scopes.contains('metrics')) {
     for (final (out, key) in const [

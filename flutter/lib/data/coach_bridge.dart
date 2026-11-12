@@ -29,6 +29,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../features/competition_page.dart' show competitionCopy;
 import '../features/today_page.dart' show shellText;
 import 'coach_projection.dart';
+import 'coach_steps.dart';
 
 const coachScheme = 'pro.typefree.app';
 
@@ -71,8 +72,12 @@ class TypeFreeCoach {
     this.auth,
     required this.isKids,
     this.content = const {},
+    this.course = const {},
+    CoachRole initialRole = CoachRole.student,
+    this.rememberRole,
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now,
+       role = ValueNotifier(initialRole);
 
   static const enabled = bool.fromEnvironment('TYPEFREE_COACH');
   static const _url = String.fromEnvironment(
@@ -86,6 +91,7 @@ class TypeFreeCoach {
     defaultValue: 'sb_publishable_A2vJ5DjemTZIKrKX6XGqvQ_WaiuAkk1',
   );
   static const signedInKey = 'coachSignedIn';
+  static const roleKey = 'coachRole';
 
   /// Null — switched off by the build flag.
   static TypeFreeCoach? fromEnvironment({
@@ -93,6 +99,9 @@ class TypeFreeCoach {
     required bool wasSignedIn,
     required Future<void> Function(bool signedIn) remember,
     Map<String, dynamic> content = const {},
+    Map<String, dynamic> course = const {},
+    CoachRole initialRole = CoachRole.student,
+    Future<void> Function(CoachRole role)? rememberRole,
   }) {
     if (!enabled) return null;
     final account = EcosystemAccount(
@@ -124,6 +133,9 @@ class TypeFreeCoach {
       auth: auth,
       isKids: isKids,
       content: content,
+      course: course,
+      initialRole: initialRole,
+      rememberRole: rememberRole,
     );
     // Before the first sign-in the cabinet never goes online.
     if (wasSignedIn) {
@@ -142,6 +154,41 @@ class TypeFreeCoach {
 
   /// TypeFree's catalog and dictionary (Resources.content): training titles.
   final Map<String, dynamic> content;
+
+  /// The typing course (Resources.course): lessons for the step catalog.
+  final Map<String, dynamic> course;
+
+  /// Student (home shows assignments) or teacher (home leads to the
+  /// cabinet) — Denis 11.11: the two interfaces never mix.
+  final ValueNotifier<CoachRole> role;
+  final Future<void> Function(CoachRole role)? rememberRole;
+
+  /// Ticks after every submitted training: the assignments card re-reads
+  /// the progress the server counted.
+  final results = ValueNotifier<int>(0);
+
+  void setRole(CoachRole r) {
+    role.value = r;
+    unawaited(rememberRole?.call(r));
+  }
+
+  /// A word of TypeFree's dictionary in [language] (English fallback).
+  String word(String key, String language) {
+    if (key == 'mode.practice') return shellText(language, 'practice');
+    final v = (content['dict'] as Map?)?[key];
+    return v is Map ? '${v[language] ?? v['en'] ?? key}' : key;
+  }
+
+  /// The steps a teacher can put into a TypeFree lesson ([coach_steps.dart]).
+  CoachStepCatalog catalog(String language) => typefreeStepCatalog(
+    language: language,
+    content: content,
+    course: course,
+    tr: (k) => word(k, language),
+  );
+
+  CoachV2Strings v2Strings(String language) =>
+      CoachV2Strings.forLocale(language);
   final DateTime Function() _clock;
   ({Set<String> scopes, int since})? _consent;
   DateTime? _checked;
@@ -170,10 +217,18 @@ class TypeFreeCoach {
     }
     final c = _consent;
     if (c == null) return;
-    final p = coachProjection(row, scopes: c.scopes, consentSince: c.since);
+    // coach/3: the server keeps an event without `history` when it matches
+    // an open assignment and drops it otherwise — so every consented
+    // training goes, and the server decides (no assignment list locally).
+    final p = coachProjection(
+      row,
+      scopes: {...c.scopes, 'history'},
+      consentSince: c.since,
+    );
     if (p == null) return;
     try {
       await client.submit(coachEventOf(p));
+      results.value++;
     } on Object {
       // No sign-in / no network / consent revoked — training is unaffected.
     }
@@ -204,20 +259,98 @@ class TypeFreeCoach {
   CoachStrings strings(String language) =>
       language == 'ru' ? CoachStrings.ru : CoachStrings.en;
 
+  /// Cabinet v2: groups, lessons, assignments, reports (the package).
   Future<void> openTeacher(BuildContext context, String language) =>
       Navigator.of(context).push<void>(
         MaterialPageRoute(
-          builder: (_) => TeacherCabinetScreen(
+          builder: (_) => TeacherCabinetV2(
             client: client,
-            strings: strings(language),
+            catalog: catalog(language),
             auth: auth,
+            strings: strings(language),
+            v2: v2Strings(language),
             frame: typeFreeCoachFrame(language),
-            eventTitle: (e) =>
-                coachEventTitle(e, language: language, content: content),
-            metricsLine: typefreeMetricsLine(language),
+            lang: language,
+            header: roleSwitch(language),
           ),
         ),
       );
+
+  /// «Student / Teacher» — in the cabinet and in Data and permissions.
+  Widget roleSwitch(String language) => ValueListenableBuilder<CoachRole>(
+    valueListenable: role,
+    builder: (_, r, _) => CoachRoleSwitch(
+      key: const ValueKey('coach-role'),
+      role: r,
+      onChanged: setRole,
+      strings: v2Strings(language),
+    ),
+  );
+
+  /// The home card. Student — «Assignments from the teacher» (empty
+  /// without sign-in or assignments); teacher — the way into the cabinet.
+  /// [onOpen] opens a step's `ref` in the trainer.
+  Widget homeCard(
+    BuildContext context,
+    String language, {
+    required ValueChanged<String> onOpen,
+  }) => ValueListenableBuilder<CoachRole>(
+    valueListenable: role,
+    builder: (context, r, _) {
+      if (isKids()) return const SizedBox.shrink();
+      final v2 = v2Strings(language);
+      if (r == CoachRole.teacher) {
+        final t = Theme.of(context).textTheme;
+        return CoachPanel(
+          key: const ValueKey('home-coach-teacher'),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.school_outlined,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        strings(language).teacherTitle,
+                        style: t.titleMedium,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(v2.roleHint, style: t.bodySmall),
+                const SizedBox(height: 10),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FilledButton.icon(
+                    key: const ValueKey('home-coach-open'),
+                    onPressed: () => openTeacher(context, language),
+                    icon: const Icon(Icons.groups_outlined),
+                    label: Text(v2.openCabinet),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+      return StudentAssignmentsPanel(
+        key: const ValueKey('home-coach-tasks'),
+        client: client,
+        catalog: catalog(language),
+        auth: auth,
+        strings: v2,
+        refresh: results,
+        onStart: (task, i) => onOpen(task.lesson.steps[i].kind.ref),
+      );
+    },
+  );
 
   Future<void> openMyCoaches(BuildContext context, String language) async {
     await Navigator.of(context).push<void>(

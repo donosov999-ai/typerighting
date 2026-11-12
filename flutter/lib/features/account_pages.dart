@@ -453,6 +453,11 @@ class _DataPageState extends State<DataPage> {
                       subtitle: c('off'),
                       trailing: const Switch(value: false, onChanged: null),
                     ),
+                  if (widget.coach case final coach? when !widget.kids)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: coach.roleSwitch(widget.language),
+                    ),
                   if (widget.coach case final coach?)
                     for (final (icon, key, open) in [
                       (Icons.school_outlined, 'teacher', coach.openTeacher),

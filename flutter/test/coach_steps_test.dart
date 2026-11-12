@@ -1,24 +1,32 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:typefree_flutter_foundation/data/coach_projection.dart';
 import 'package:typefree_flutter_foundation/data/coach_steps.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
 import 'package:typefree_flutter_foundation/design_system/templates.dart';
 import 'package:typefree_flutter_foundation/features/course_page.dart';
 import 'package:typefree_flutter_foundation/features/exam_page.dart';
+import 'package:typefree_flutter_foundation/features/today_page.dart'
+    show shellText;
 import 'package:typefree_flutter_foundation/main.dart';
 
 import 'practice_flow_test.dart' show AppearanceMemory;
 import 'storage_transfer_test.dart' show MemoryStore;
 
-/// Teacher cabinet v2 — TypeFree's part: the catalog of lesson steps, the
-/// check of a step from the server, and opening a step in the trainer.
-/// A step's mode+ref equal what a finished training sends, so the server can
-/// mark it done by itself.
+/// Teacher cabinet v2 (coach/3) — TypeFree's part: the catalog of lesson
+/// steps and opening a step in the trainer. The server counts a training for
+/// a step when its mode or exercise_ref equals the step's ref, so the refs
+/// must be exactly what TypeFree sends.
 void main() {
   late Resources resources;
-  String tr(String k) {
+  String tr(String k, String lang) {
+    if (k == 'mode.practice') return shellText(lang, 'practice');
     final v = (resources.content['dict'] as Map)[k];
-    return v is Map ? '${v['ru'] ?? v['en']}' : k;
+    return v is Map ? '${v[lang] ?? v['en']}' : k;
   }
 
   setUpAll(() async {
@@ -26,95 +34,94 @@ void main() {
     resources = await Resources.load();
   });
 
-  test('catalog: every course lesson, every library text, tests, weak, '
-      'AI method, own text — in every language', () {
+  test('catalog: 8 modes, every course lesson and library text, '
+      'in every language, refs unique', () {
     for (final lang in ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt']) {
-      final c = typefreeStepCatalog(
+      final kinds = typefreeStepKinds(
         language: lang,
         content: resources.content,
         course: resources.course,
-        tr: tr,
+        tr: (k) => tr(k, lang),
       );
       final lessons = (resources.course['lessons'] as Map)[lang] as List;
       final texts = (resources.content['catalog'] as Map)[lang] as List;
-      expect(c.where((s) => s.group == 'course').length, lessons.length);
-      expect(c.where((s) => s.group == 'text').length, texts.length);
-      expect(c.where((s) => s.group == 'exam').length, 4);
-      expect(c.map((s) => s.group).toSet(), coachStepGroups.toSet());
-      // Every catalog entry passes the step check the student side runs.
-      for (final s in c) {
-        final json = s.toJson();
-        if (s.ref == 'custom') {
-          json['data'] = {'text': 'привет мир'};
-        }
-        expect(
-          TypefreeStep.fromJson(json),
-          isNotNull,
-          reason: '$lang ${s.ref}',
-        );
-      }
+      expect(kinds.length, 8 + lessons.length + texts.length, reason: lang);
+      expect(kinds.map((k) => k.ref).toSet().length, kinds.length);
+      expect(kinds.every((k) => k.appId == 'typerighting'), isTrue);
+      expect(
+        kinds.every((k) => k.title.isNotEmpty && k.group.isNotEmpty),
+        isTrue,
+      );
     }
-    final ru = typefreeStepCatalog(
+    final ru = typefreeStepKinds(
       language: 'ru',
+      content: resources.content,
+      course: resources.course,
+      tr: (k) => tr(k, 'ru'),
+    );
+    expect(ru.firstWhere((k) => k.ref == 'exam').unit, CoachStepUnit.minutes);
+    expect(
+      ru.firstWhere((k) => k.ref == 'course-1').title,
+      startsWith('Урок 1 · '),
+    );
+  });
+
+  test('refs are what a finished training sends (mode / exercise_ref)', () {
+    const since = 0;
+    Map<String, Object?> sent(Map<String, dynamic> row) => coachProjection(
+      {'id': 'x', 't': 1, 'language': 'ru', ...row},
+      scopes: const {'completion', 'history'},
+      consentSince: since,
+    )!;
+    for (final (ref, _, _) in typefreeModes) {
+      expect(sent({'mode': ref, 'exercise': 'any'})['mode'], ref);
+    }
+    expect(
+      sent({'mode': 'course', 'exercise': 'course-12'})['exercise_ref'],
+      'course-12',
+    );
+    final text =
+        ((resources.content['catalog'] as Map)['ru'] as List).first as Map;
+    expect(
+      sent({'mode': 'practice', 'exercise': text['id']})['exercise_ref'],
+      text['id'],
+    );
+    // `minutes` steps: the server sums time_seconds — sent with completion.
+    expect(
+      (sent({'mode': 'exam', 'exercise': 'exam', 'elapsedMs': 61400})['metrics']
+          as Map)['time_seconds'],
+      61,
+    );
+  });
+
+  test('web catalog JSON: every ref once, titles in 7 languages for modes '
+      'and lessons', () {
+    final json = typefreeStepCatalogJson(
       content: resources.content,
       course: resources.course,
       tr: tr,
     );
-    expect(ru.first.title, startsWith('Урок 1 · '));
-    expect(
-      ru.firstWhere((s) => s.group == 'exam').title,
-      'Тест печати · 1 мин',
-    );
-  });
-
-  test('step check: other apps, unknown modes, bad refs and long texts '
-      'are refused', () {
-    for (final bad in [
-      {'app_id': 'psygames', 'mode': 'course', 'ref': 'course-1'},
-      {'mode': 'kids', 'ref': 'x'},
-      {'mode': 'course', 'ref': 'lesson-1'},
-      {'mode': 'exam', 'ref': 'exam'},
-      {
-        'mode': 'practice',
-        'ref': 'custom',
-        'data': {'text': '  '},
-      },
-      {
-        'mode': 'practice',
-        'ref': 'custom',
-        'data': {'text': 'а' * (coachStepText + 1)},
-      },
-      'not a map',
-    ]) {
-      expect(TypefreeStep.fromJson(bad), isNull, reason: '$bad');
+    final refs = json.map((e) => e['ref']).toList();
+    expect(refs.toSet().length, refs.length);
+    final exam = json.firstWhere((e) => e['ref'] == 'exam');
+    expect((exam['title'] as Map).keys.toSet(), {
+      'en',
+      'ru',
+      'es',
+      'de',
+      'fr',
+      'it',
+      'pt',
+    });
+    expect(exam['unit'], 'minutes');
+    expect(jsonEncode(json).length, lessThan(200 * 1024));
+    // TYPEFREE_CATALOG_OUT=<path> flutter test test/coach_steps_test.dart
+    // writes the file the coordinator seeds teach.asibots.pro with.
+    final out = Platform.environment['TYPEFREE_CATALOG_OUT'];
+    if (out != null) {
+      File(out)
+          .writeAsStringSync(const JsonEncoder.withIndent('  ').convert(json));
     }
-  });
-
-  test('a finished training fulfils its step — same mode, ref, minutes '
-      'and targets', () {
-    final step = TypefreeStep.fromJson({
-      'mode': 'exam',
-      'ref': 'exam',
-      'data': {'minutes': 3},
-      'target_wpm': 40,
-      'target_accuracy': 95,
-    })!;
-    Map<String, dynamic> row(int minutes, int wpm, int acc) => {
-      'mode': 'exam',
-      'exercise': 'exam',
-      'durationMinutes': minutes,
-      'wpm': wpm,
-      'accuracy': acc,
-    };
-    expect(step.doneBy(row(3, 41, 96)), isTrue);
-    expect(step.doneBy(row(1, 41, 96)), isFalse);
-    expect(step.doneBy(row(3, 39, 96)), isFalse);
-    expect(step.doneBy(row(3, 41, 94)), isFalse);
-    expect(
-      TypefreeStep.fromJson({'mode': 'course', 'ref': 'course-12'})!
-          .doneBy({'mode': 'course', 'exercise': 'course-12'}),
-      isTrue,
-    );
   });
 
   testWidgets('opening a step lands in the right trainer page', (tester) async {
@@ -148,46 +155,23 @@ void main() {
     await tester.pump();
     final app = key.currentState!;
 
-    expect(
-      await app.openCoachStep(
-        TypefreeStep.fromJson({'mode': 'course', 'ref': 'course-3'})!,
-      ),
-      isTrue,
-    );
+    expect(await app.openCoachRef('course-3'), isTrue);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byType(CoursePage), findsOneWidget);
     expect(
       tester.widget<CoursePage>(find.byType(CoursePage)).initialLessonId,
       3,
     );
 
-    await app.openCoachStep(
-      TypefreeStep.fromJson({
-        'mode': 'exam',
-        'ref': 'exam',
-        'data': {'minutes': 3},
-      })!,
-    );
+    expect(await app.openCoachRef('exam'), isTrue);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(tester.widget<ExamPage>(find.byType(ExamPage)).initialMinutes, 3);
+    expect(find.byType(ExamPage), findsOneWidget);
 
     final text = ((res.content['catalog'] as Map)['ru'] as List)[5] as Map;
-    await app.openCoachStep(
-      TypefreeStep.fromJson({'mode': 'practice', 'ref': text['id']})!,
-    );
+    expect(await app.openCoachRef(text['id'] as String), isTrue);
     await tester.pump(const Duration(milliseconds: 300));
     expect(app.section, AppSection.practice);
     expect(app.exercises[app.index]['id'], text['id']);
 
-    await app.openCoachStep(
-      TypefreeStep.fromJson({
-        'mode': 'practice',
-        'ref': 'custom',
-        'data': {'text': 'текст от преподавателя'},
-      })!,
-    );
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(app.custom, 'текст от преподавателя');
-    expect(app.section, AppSection.practice);
+    expect(await app.openCoachRef('no-such-ref'), isFalse);
   });
 }

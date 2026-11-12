@@ -74,7 +74,8 @@ void main() {
       'mode': 'compete',
       'exercise_ref': 'alpha_fwd',
       'occurred_at': '2027-01-15T08:00:01.000Z',
-      'metrics': {'language': 'ru'},
+      // time at the keyboard — coach/3 sums it for «minutes» steps.
+      'metrics': {'language': 'ru', 'time_seconds': 10},
     });
     expect(coachAppId, 'typerighting');
   });

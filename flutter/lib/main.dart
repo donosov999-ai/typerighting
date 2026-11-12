@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:app_links/app_links.dart';
+import 'package:ecosystem_coach/ecosystem_coach.dart' show CoachRole;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synapse_pet/synapse_pet.dart';
 
 import 'data/coach_bridge.dart';
-import 'data/coach_steps.dart';
 import 'data/content_selection.dart';
 import 'data/platform_store.dart';
 import 'data/local_repository.dart';
@@ -153,6 +153,13 @@ Future<void> main() async {
       isKids: () => prefsNow()['profile'] == 'kids',
       wasSignedIn: prefsNow()[TypeFreeCoach.signedInKey] == true,
       content: resources.content,
+      course: resources.course,
+      initialRole: prefsNow()[TypeFreeCoach.roleKey] == 'teacher'
+          ? CoachRole.teacher
+          : CoachRole.student,
+      rememberRole: (r) => repo.transaction(
+        (d) => (d['prefs'] as Map)[TypeFreeCoach.roleKey] = r.name,
+      ),
       remember: (on) => repo.transaction(
         (d) => (d['prefs'] as Map)[TypeFreeCoach.signedInKey] = on,
       ),
@@ -2749,7 +2756,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         (lesson['titleArg'] == null ? '' : ': ${lesson['titleArg']}');
     if (speedLayout) {
       return SpeedHome(
-        migrationNotice: migrationNotice(),
+        migrationNotice: homeNotices(),
         language: language,
         summary: summary,
         lessonTitle: title,
@@ -2786,7 +2793,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       );
     }
     return TodayPage(
-      migrationNotice: migrationNotice(),
+      migrationNotice: homeNotices(),
       summary: summary,
       language: language,
       lessonTitle: title,
@@ -2887,43 +2894,64 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   ];
 
   /// Typing test with a preselected length (home quick launch: 1 minute).
-  /// Teacher cabinet v2: open a step of an assigned lesson in the trainer
-  /// (the shared package calls this from the student's assignment card).
-  Future<bool> openCoachStep(TypefreeStep step) async {
+  /// Teacher cabinet v2: open a step of an assigned lesson in the trainer.
+  /// [ref] is a TypeFree mode, `course-<id>` or a library text id
+  /// ([coach_steps.dart]); the server counts the training by the same ref.
+  Future<bool> openCoachRef(String ref) async {
     if (saving) return false;
-    switch (step.mode) {
+    final lesson = RegExp(r'^course-(\d+)$').firstMatch(ref);
+    switch (ref) {
       case 'course':
+      case _ when lesson != null:
         setState(() {
-          courseStartLessonId = step.lessonId;
+          courseStartLessonId = lesson != null
+              ? int.parse(lesson.group(1)!)
+              : null;
           section = AppSection.course;
         });
       case 'exam':
-        openExam(step.minutes ?? 1);
+        openExam(examMinutes);
       case 'weak':
         await startWeak();
       case 'learn':
         await showSection(AppSection.learn);
-      case 'practice' when step.ref == 'custom':
-        await showSection(AppSection.practice);
-        setState(() {
-          weakMode = false;
-          custom = step.text;
-          index = 0;
-          reset();
-        });
+      case 'compete':
+        await showSection(AppSection.compete);
+      case 'memorize':
+        await showSection(AppSection.memorize);
+      case 'recall':
+        await showSection(AppSection.recall);
       case 'practice':
+        await showSection(AppSection.practice);
+      default:
         final texts = widget.resources.content['catalog']?[language];
         final hit = texts is List
-            ? texts.whereType<Map>().where((t) => t['id'] == step.ref)
+            ? texts.whereType<Map>().where((t) => t['id'] == ref)
             : const <Map>[];
         if (hit.isEmpty || hit.first['bank'] is! String) return false;
         openBank(hit.first['bank'] as String);
-        final at = exercises.indexWhere((e) => e['id'] == step.ref);
+        final at = exercises.indexWhere((e) => e['id'] == ref);
         if (at >= 0) setState(() => index = at);
-      default:
-        return false;
     }
     return true;
+  }
+
+  /// Home notices: the migration notice and the teacher-cabinet card
+  /// (student — assignments; teacher — the way into the cabinet).
+  Widget? homeNotices() {
+    final m = migrationNotice();
+    final coach = widget.coach;
+    if (coach == null) return m;
+    final card = coach.homeCard(
+      context,
+      language,
+      onOpen: (ref) => unawaited(openCoachRef(ref)),
+    );
+    if (m == null) return card;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [m, const SizedBox(height: 8), card],
+    );
   }
 
   void openExam(int minutes) {

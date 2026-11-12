@@ -100,6 +100,34 @@ class _StandState extends State<_Stand> {
     );
     final v2 = typefreeCoachV2Strings(_lang);
     return switch (_screen) {
+      // 9: the teacher's own-text editor · 10: student card with own text.
+      9 => _OwnTextStand(
+        frame: frame,
+        lang: _lang,
+        coach: TypeFreeCoach(client, isKids: () => false),
+      ),
+      10 => frame(
+        context,
+        _lang == 'ru' ? 'Сегодня' : 'Today',
+        CoachSkinScope(
+          skin: typefreeCoachSkin,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              StudentAssignmentsPanel(
+                client: CoachClient(
+                  _StandServer(ownText: true),
+                  appId: 'typerighting',
+                ),
+                catalog: catalog,
+                auth: signedIn,
+                strings: v2,
+              ),
+            ],
+          ),
+        ),
+        const [],
+      ),
       // 7: cabinet v2 home (groups, assignments) · 8: student's home card.
       7 => TeacherCabinetV2(
         client: client,
@@ -227,7 +255,10 @@ class _StandAuth extends ChangeNotifier implements CoachAuth {
 
 /// Answers like `ecosystem_coach_v2` would, from made-up data.
 class _StandServer implements CoachTransport {
-  _StandServer({this.signedIn = true});
+  _StandServer({this.signedIn = true, this.ownText = false});
+
+  /// Student card with the teacher's own-text step (coach/3.2).
+  final bool ownText;
 
   /// Signed out: the real transport refuses every call before the network.
   final bool signedIn;
@@ -393,6 +424,30 @@ class _StandServer implements CoachTransport {
             },
           ],
         };
+      case 'student_assignments' when ownText:
+        return {
+          'assignments': [
+            {
+              'id': 't2',
+              'title': 'Диктант: осень',
+              'coach_name': 'Marina Sokolova',
+              'due_at': _ago(-60 * 24),
+              'steps': [
+                {
+                  'ref': 'custom',
+                  'amount': 1,
+                  'unit': 'times',
+                  'data': {
+                    'text': 'Осень наступила, высохли цветы…',
+                    'language': 'ru',
+                  },
+                },
+                {'ref': 'practice', 'amount': 5, 'unit': 'minutes'},
+              ],
+              'done': [0, 2],
+            },
+          ],
+        };
       case 'student_assignments':
         return {
           'assignments': [
@@ -501,4 +556,52 @@ class _StandServer implements CoachTransport {
         return {'stored': false};
     }
   }
+}
+
+/// Opens the teacher's own-text editor over a lesson page, as after
+/// «Add step → Your text».
+class _OwnTextStand extends StatefulWidget {
+  const _OwnTextStand({
+    required this.frame,
+    required this.lang,
+    required this.coach,
+  });
+  final CoachFrame frame;
+  final String lang;
+  final TypeFreeCoach coach;
+  @override
+  State<_OwnTextStand> createState() => _OwnTextStandState();
+}
+
+class _OwnTextStandState extends State<_OwnTextStand> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.coach.editOwnText(
+        context,
+        widget.lang,
+        const CoachLessonStep(
+          kind: CoachStepKind(
+            appId: 'typerighting',
+            ref: 'custom',
+            title: 'Свой текст',
+            editableData: true,
+          ),
+          data: {
+            'text':
+                'Осень наступила, высохли цветы, и глядят уныло голые кусты.',
+          },
+        ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.frame(
+    context,
+    widget.lang == 'ru' ? 'Новый урок' : 'New lesson',
+    const SizedBox.shrink(),
+    const [],
+  );
 }

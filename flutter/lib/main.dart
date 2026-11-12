@@ -2238,7 +2238,11 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                         );
                       }
                       if (section == AppSection.account) {
-                        return AccountPage(language: language);
+                        return AccountPage(
+                          language: language,
+                          coach: widget.coach,
+                          kids: profile == 'kids',
+                        );
                       }
                       if (section == AppSection.dataPermissions) {
                         return DataPage(
@@ -3051,7 +3055,9 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       Icons.cloud_outlined,
       0xFF3B82F6,
       accountCopy(language, 'account'),
-      accountCopy(language, 'account.d'),
+      widget.coach == null
+          ? accountCopy(language, 'account.d')
+          : coachLine(language, 'accountMenu'),
       () => showSection(AppSection.account),
     ),
     modeTile(

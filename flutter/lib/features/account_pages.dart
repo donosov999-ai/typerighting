@@ -230,6 +230,7 @@ class _Box extends StatelessWidget {
 
 class _Line extends StatelessWidget {
   const _Line({
+    super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -270,8 +271,17 @@ class _Line extends StatelessWidget {
 
 /// F5: account (honest LOCAL state).
 class AccountPage extends StatelessWidget {
-  const AccountPage({super.key, required this.language});
+  const AccountPage({
+    super.key,
+    required this.language,
+    this.coach,
+    this.kids = false,
+  });
   final String language;
+
+  /// The shared account (teacher cabinet build); null — local-only build.
+  final TypeFreeCoach? coach;
+  final bool kids;
   @override
   Widget build(BuildContext context) {
     String c(String k) => accountCopy(language, k);
@@ -284,35 +294,92 @@ class AccountPage extends StatelessWidget {
       ),
       child: Text(text, style: TextStyle(fontSize: 12, color: scheme.primary)),
     );
+    final auth = coach?.auth;
+    final sync = _Box(
+      child: _Line(
+        icon: Icons.cloud_outlined,
+        title: c('shared'),
+        subtitle: c('shared.d'),
+        trailing: badge(c('off')),
+      ),
+    );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Box(
-              child: _Line(
-                icon: Icons.person_outline,
-                title: c('noacc'),
-                subtitle: c('noacc.d'),
+            if (coach == null || auth == null) ...[
+              _Box(
+                child: _Line(
+                  icon: Icons.person_outline,
+                  title: c('noacc'),
+                  subtitle: c('noacc.d'),
+                ),
               ),
-            ),
-            _Box(
-              child: _Line(
-                icon: Icons.key_outlined,
-                title: c('login'),
-                subtitle: c('login.d'),
-                trailing: badge(c('later')),
+              _Box(
+                child: _Line(
+                  icon: Icons.key_outlined,
+                  title: c('login'),
+                  subtitle: c('login.d'),
+                  trailing: badge(c('later')),
+                ),
               ),
-            ),
-            _Box(
-              child: _Line(
-                icon: Icons.cloud_outlined,
-                title: c('shared'),
-                subtitle: c('shared.d'),
-                trailing: badge(c('off')),
+              sync,
+            ] else if (kids)
+              _Box(
+                child: _Line(
+                  icon: Icons.child_care_outlined,
+                  title: coachLine(language, 'accountTitle'),
+                  subtitle: coachLine(language, 'kids'),
+                ),
+              )
+            else ...[
+              ListenableBuilder(
+                listenable: auth,
+                builder: (context, _) => _Box(
+                  child: auth.signedIn
+                      ? _Line(
+                          key: const ValueKey('account-signed-in'),
+                          icon: Icons.verified_user_outlined,
+                          title:
+                              auth.email ?? coachLine(language, 'accountTitle'),
+                          subtitle: coachLine(language, 'accountHint'),
+                          trailing: Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              FilledButton.icon(
+                                key: const ValueKey('account-open-cabinet'),
+                                onPressed: () =>
+                                    coach!.openTeacher(context, language),
+                                icon: const Icon(Icons.school_outlined),
+                                label: Text(coachLine(language, 'teacher')),
+                              ),
+                              TextButton(
+                                key: const ValueKey('account-sign-out'),
+                                onPressed: () => auth.signOut(),
+                                child: Text(coach!.strings(language).signOut),
+                              ),
+                            ],
+                          ),
+                        )
+                      : _Line(
+                          icon: Icons.person_outline,
+                          title: coachLine(language, 'accountTitle'),
+                          subtitle: coachLine(language, 'accountHint'),
+                          trailing: FilledButton.icon(
+                            key: const ValueKey('account-sign-in'),
+                            onPressed: () =>
+                                coach!.openSignIn(context, language),
+                            icon: const Icon(Icons.login),
+                            label: Text(coachLine(language, 'accountMenu')),
+                          ),
+                        ),
+                ),
               ),
-            ),
+              sync,
+            ],
           ],
         ),
       ),

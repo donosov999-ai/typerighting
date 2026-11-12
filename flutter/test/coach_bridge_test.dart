@@ -500,4 +500,41 @@ void main() {
       typefreeCoachV2Strings('en').roleHint,
     );
   });
+
+  testWidgets('Account page: Google / Apple / e-mail before sign-in; '
+      'e-mail, cabinet and sign-out after', (tester) async {
+    final auth = FakeAuth()..signedIn = false;
+    final coach = TypeFreeCoach(
+      CoachClient(FakeTransport({}), appId: coachAppId),
+      auth: auth,
+      isKids: () => false,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(
+          extensions: [
+            TypeFreeTokens({for (final r in templateRoles) r: Colors.grey}),
+          ],
+        ),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: AccountPage(language: 'en', coach: coach),
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('account-sign-in')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('account-sign-in')));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in with Apple'), findsOneWidget);
+    expect(find.text('Send sign-in link'), findsOneWidget);
+    expect(find.textContaining('no account', findRichText: true), findsNothing);
+    auth.signedIn = true;
+    auth.notifyListeners(); // the sign-in screen closes itself
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in with Apple'), findsNothing);
+    expect(find.text('a@b.c'), findsOneWidget);
+    expect(find.byKey(const ValueKey('account-open-cabinet')), findsOneWidget);
+    expect(find.byKey(const ValueKey('account-sign-out')), findsOneWidget);
+  });
 }

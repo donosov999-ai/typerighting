@@ -196,8 +196,7 @@ class TypeFreeCoach {
     tr: (k) => word(k, language),
   );
 
-  CoachV2Strings v2Strings(String language) =>
-      typefreeCoachV2Strings(language);
+  CoachV2Strings v2Strings(String language) => typefreeCoachV2Strings(language);
   final DateTime Function() _clock;
   ({Set<String> scopes, int since})? _consent;
   DateTime? _checked;
@@ -319,6 +318,26 @@ class TypeFreeCoach {
           ),
         ),
       );
+
+  /// Full-screen sign-in (Google / Apple / e-mail link) in TypeFree's frame;
+  /// closes itself once signed in.
+  Future<void> openSignIn(BuildContext context, String language) {
+    final a = auth;
+    if (a == null) return Future.value();
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (route) => _SignInRoute(
+          auth: a,
+          child: typeFreeCoachFrame(language)(
+            route,
+            coachLine(language, 'accountTitle'),
+            CoachSignIn(auth: a, strings: strings(language)),
+            const [],
+          ),
+        ),
+      ),
+    );
+  }
 
   /// «Student / Teacher» — in the cabinet and in Data and permissions.
   Widget roleSwitch(String language) => ValueListenableBuilder<CoachRole>(
@@ -745,6 +764,36 @@ class _Vault implements AccountVault {
   Future<void> remove(String key) => _storage.delete(key: key);
 }
 
+/// Pops the sign-in screen as soon as the account is signed in.
+class _SignInRoute extends StatefulWidget {
+  const _SignInRoute({required this.auth, required this.child});
+  final CoachAuth auth;
+  final Widget child;
+  @override
+  State<_SignInRoute> createState() => _SignInRouteState();
+}
+
+class _SignInRouteState extends State<_SignInRoute> {
+  @override
+  void initState() {
+    super.initState();
+    widget.auth.addListener(_changed);
+  }
+
+  void _changed() {
+    if (widget.auth.signedIn && mounted) Navigator.of(context).maybePop();
+  }
+
+  @override
+  void dispose() {
+    widget.auth.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// Where unsent trainings wait (TypeFree keeps it in prefs.coachOutbox).
 /// At most [cap] newest events: an old backlog is not worth a teacher's
 /// screen and the store stays small.
@@ -778,6 +827,33 @@ class CoachOutbox {
 
 /// Account → Permissions lines, 7 languages (ru en es de fr it pt).
 const coachCopy = <String, List<String>>{
+  'accountTitle': [
+    'Аккаунт',
+    'Account',
+    'Cuenta',
+    'Konto',
+    'Compte',
+    'Account',
+    'Conta',
+  ],
+  'accountHint': [
+    'Один вход для TypeFree и других приложений семьи: Google, Apple или ссылка на почту. Нужен для кабинета преподавателя.',
+    'One sign-in for TypeFree and the other apps of the family: Google, Apple or an e-mail link. Needed for the teacher cabinet.',
+    'Un acceso para TypeFree y las demás apps de la familia: Google, Apple o un enlace por correo. Necesario para el panel del profesor.',
+    'Eine Anmeldung für TypeFree und die anderen Apps der Familie: Google, Apple oder ein E-Mail-Link. Nötig für den Lehrerbereich.',
+    'Une connexion pour TypeFree et les autres apps de la famille : Google, Apple ou un lien par e-mail. Nécessaire pour l’espace enseignant.',
+    'Un accesso per TypeFree e le altre app della famiglia: Google, Apple o un link via email. Serve per l’area insegnante.',
+    'Um login para o TypeFree e os outros apps da família: Google, Apple ou um link por e-mail. Necessário para o painel do professor.',
+  ],
+  'accountMenu': [
+    'Вход: Google, Apple, почта',
+    'Sign in: Google, Apple, e-mail',
+    'Acceso: Google, Apple, correo',
+    'Anmeldung: Google, Apple, E-Mail',
+    'Connexion : Google, Apple, e-mail',
+    'Accesso: Google, Apple, email',
+    'Login: Google, Apple, e-mail',
+  ],
   'deleteHint': [
     'Удалит общий аккаунт во всех приложениях (PsyGames, Chess & Go, TypeFree, Smart Alarm) и связи с преподавателями. Тренировки на этом устройстве останутся.',
     'Deletes the shared account in all apps (PsyGames, Chess & Go, TypeFree, Smart Alarm) and the links with teachers. Trainings on this device stay.',

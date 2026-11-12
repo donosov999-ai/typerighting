@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -536,5 +538,58 @@ void main() {
     expect(find.text('a@b.c'), findsOneWidget);
     expect(find.byKey(const ValueKey('account-open-cabinet')), findsOneWidget);
     expect(find.byKey(const ValueKey('account-sign-out')), findsOneWidget);
+  });
+
+  testWidgets('own-text step: the teacher writes the text, it goes into '
+      'step data with the language', (tester) async {
+    final coach = TypeFreeCoach(
+      CoachClient(FakeTransport({}), appId: coachAppId),
+      auth: FakeAuth(),
+      isKids: () => false,
+    );
+    Map<String, Object?>? got;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (c) => TextButton(
+            onPressed: () async => got = await coach.editOwnText(
+              c,
+              'ru',
+              const CoachLessonStep(
+                kind: CoachStepKind(
+                  appId: 'typerighting',
+                  ref: 'custom',
+                  title: 'Свой текст',
+                  editableData: true,
+                ),
+              ),
+            ),
+            child: const Text('go'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.text('Свой текст для набора'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('coach-own-text')),
+      '  Съешь же ещё этих мягких булок  ',
+    );
+    await tester.tap(find.byKey(const ValueKey('coach-own-text-save')));
+    await tester.pumpAndSettle();
+    expect(got, {'text': 'Съешь же ещё этих мягких булок', 'language': 'ru'});
+    // 1800 Cyrillic letters still fit the 4 KB step data.
+    expect(
+      utf8
+          .encode(
+            jsonEncode({
+              'text': 'ж' * TypeFreeCoach.ownTextLimit,
+              'language': 'ru',
+            }),
+          )
+          .length,
+      lessThan(4096),
+    );
   });
 }

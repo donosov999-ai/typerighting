@@ -10,6 +10,7 @@
 ///   modes   · practice, course, weak, learn, compete, memorize, recall, exam
 ///   lessons · `course-<id>` (exercise_ref of a course lesson)
 ///   texts   · `<exercise id>` (exercise_ref of a library text)
+///   own     · `custom` + step data {text} (the teacher's text, coach/3.2)
 /// Pure data: no I/O.
 library;
 
@@ -89,6 +90,17 @@ List<CoachStepKind> typefreeStepKinds({
         unit: unit,
       ),
   ];
+  // coach/3.2: the teacher's own text — the editor fills step data
+  // {text, language}; TypeFree sends it as exercise «custom».
+  out.add(
+    CoachStepKind(
+      appId: _app,
+      ref: 'custom',
+      title: tr('custom.title'),
+      group: _group('texts', language),
+      editableData: true,
+    ),
+  );
   final lessons = (course['lessons'] as Map?)?[language];
   if (lessons is List) {
     for (final l in lessons) {

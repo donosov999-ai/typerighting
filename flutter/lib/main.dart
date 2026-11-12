@@ -2906,7 +2906,10 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   /// Teacher cabinet v2: open a step of an assigned lesson in the trainer.
   /// [ref] is a TypeFree mode, `course-<id>` or a library text id
   /// ([coach_steps.dart]); the server counts the training by the same ref.
-  Future<bool> openCoachRef(String ref) async {
+  Future<bool> openCoachRef(
+    String ref, [
+    Map<String, Object?> data = const {},
+  ]) async {
     if (saving) return false;
     final lesson = RegExp(r'^course-(\d+)$').firstMatch(ref);
     switch (ref) {
@@ -2932,6 +2935,17 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         await showSection(AppSection.recall);
       case 'practice':
         await showSection(AppSection.practice);
+      case 'custom':
+        // coach/3.2: the teacher's own text, typed as «Your text».
+        final text = data['text'];
+        if (text is! String || text.trim().isEmpty) return false;
+        await showSection(AppSection.practice);
+        setState(() {
+          weakMode = false;
+          custom = text;
+          index = 0;
+          reset();
+        });
       default:
         final texts = widget.resources.content['catalog']?[language];
         final hit = texts is List
@@ -2954,7 +2968,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     final card = coach.homeCard(
       context,
       language,
-      onOpen: (ref) => unawaited(openCoachRef(ref)),
+      onOpen: (ref, data) => unawaited(openCoachRef(ref, data)),
     );
     if (m == null) return card;
     return Column(

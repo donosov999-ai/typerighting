@@ -46,7 +46,9 @@ void main() {
       );
       final lessons = (resources.course['lessons'] as Map)[lang] as List;
       final texts = (resources.content['catalog'] as Map)[lang] as List;
-      expect(kinds.length, 8 + lessons.length + texts.length, reason: lang);
+      // 8 modes + the teacher's own text + lessons + texts.
+      expect(kinds.length, 9 + lessons.length + texts.length, reason: lang);
+      expect(kinds.firstWhere((k) => k.ref == 'custom').editableData, isTrue);
       expect(kinds.map((k) => k.ref).toSet().length, kinds.length);
       expect(kinds.every((k) => k.appId == 'typerighting'), isTrue);
       expect(
@@ -174,6 +176,16 @@ void main() {
     expect(app.exercises[app.index]['id'], text['id']);
 
     expect(await app.openCoachRef('no-such-ref'), isFalse);
+
+    // coach/3.2: the teacher's own text from step data.
+    expect(await app.openCoachRef('custom'), isFalse); // no text — nothing
+    expect(
+      await app.openCoachRef('custom', {'text': 'текст преподавателя'}),
+      isTrue,
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(app.section, AppSection.practice);
+    expect(app.custom, 'текст преподавателя');
   });
 
   testWidgets('«More» starts with the teacher cabinet when it is on', (

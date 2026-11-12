@@ -315,6 +315,7 @@ class TypeFreeCoach {
             frame: typeFreeCoachFrame(language),
             lang: language,
             header: roleSwitch(language),
+            stepDataEditor: (c, step) => editOwnText(c, language, step),
           ),
         ),
       );
@@ -339,6 +340,31 @@ class TypeFreeCoach {
     );
   }
 
+  /// coach/3.2: the teacher writes the text of an own-text step. Returns
+  /// `{text, language}` (≤ [ownTextLimit] characters, fits the 4 KB step
+  /// data), or null when cancelled.
+  Future<Map<String, Object?>?> editOwnText(
+    BuildContext context,
+    String language,
+    CoachLessonStep step,
+  ) async {
+    final text = await showDialog<String>(
+      context: context,
+      builder: (_) => _OwnTextDialog(
+        language: language,
+        initial: step.data['text'] is String ? step.data['text'] as String : '',
+        strings: v2Strings(language),
+      ),
+    );
+    final t = text?.trim() ?? '';
+    if (t.isEmpty) return null;
+    return {'text': t, 'language': language};
+  }
+
+  /// Characters of the teacher's own text: ≤ 4 KB of step data even in
+  /// Cyrillic (2 bytes a letter) with the JSON around it.
+  static const ownTextLimit = 1800;
+
   /// «Student / Teacher» — in the cabinet and in Data and permissions.
   Widget roleSwitch(String language) => ValueListenableBuilder<CoachRole>(
     valueListenable: role,
@@ -352,11 +378,11 @@ class TypeFreeCoach {
 
   /// The home card. Student — «Assignments from the teacher» (empty
   /// without sign-in or assignments); teacher — the way into the cabinet.
-  /// [onOpen] opens a step's `ref` in the trainer.
+  /// [onOpen] opens a step (`ref` + its data) in the trainer.
   Widget homeCard(
     BuildContext context,
     String language, {
-    required ValueChanged<String> onOpen,
+    required void Function(String ref, Map<String, Object?> data) onOpen,
   }) => ValueListenableBuilder<CoachRole>(
     valueListenable: role,
     builder: (context, r, _) => CoachSkinScope(
@@ -369,7 +395,7 @@ class TypeFreeCoach {
     BuildContext context,
     String language,
     CoachRole r,
-    ValueChanged<String> onOpen,
+    void Function(String ref, Map<String, Object?> data) onOpen,
   ) {
     {
       if (isKids()) return const SizedBox.shrink();
@@ -422,7 +448,8 @@ class TypeFreeCoach {
         auth: auth,
         strings: v2,
         refresh: results,
-        onStart: (task, i) => onOpen(task.lesson.steps[i].kind.ref),
+        onStart: (task, i) =>
+            onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
       );
     }
   }
@@ -764,6 +791,61 @@ class _Vault implements AccountVault {
   Future<void> remove(String key) => _storage.delete(key: key);
 }
 
+/// The teacher's own text for a lesson step; owns its controller so it
+/// outlives the closing animation.
+class _OwnTextDialog extends StatefulWidget {
+  const _OwnTextDialog({
+    required this.language,
+    required this.initial,
+    required this.strings,
+  });
+  final String language, initial;
+  final CoachV2Strings strings;
+  @override
+  State<_OwnTextDialog> createState() => _OwnTextDialogState();
+}
+
+class _OwnTextDialogState extends State<_OwnTextDialog> {
+  late final _ctl = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(coachLine(widget.language, 'ownText')),
+    content: SizedBox(
+      width: 520,
+      child: TextField(
+        key: const ValueKey('coach-own-text'),
+        controller: _ctl,
+        autofocus: true,
+        minLines: 6,
+        maxLines: 12,
+        maxLength: TypeFreeCoach.ownTextLimit,
+        decoration: InputDecoration(
+          hintText: coachLine(widget.language, 'ownTextHint'),
+          border: const OutlineInputBorder(),
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(widget.strings.cancel),
+      ),
+      FilledButton(
+        key: const ValueKey('coach-own-text-save'),
+        onPressed: () => Navigator.of(context).pop(_ctl.text),
+        child: Text(widget.strings.save),
+      ),
+    ],
+  );
+}
+
 /// Pops the sign-in screen as soon as the account is signed in.
 class _SignInRoute extends StatefulWidget {
   const _SignInRoute({required this.auth, required this.child});
@@ -827,6 +909,24 @@ class CoachOutbox {
 
 /// Account → Permissions lines, 7 languages (ru en es de fr it pt).
 const coachCopy = <String, List<String>>{
+  'ownText': [
+    'Свой текст для набора',
+    'Your own text to type',
+    'Tu propio texto para escribir',
+    'Eigener Text zum Abtippen',
+    'Votre propre texte à taper',
+    'Il tuo testo da digitare',
+    'Seu próprio texto para digitar',
+  ],
+  'ownTextHint': [
+    'Вставьте или напишите текст — ученик наберёт его в тренажёре',
+    'Paste or write a text — the student types it in the trainer',
+    'Pega o escribe un texto: el alumno lo escribirá en el entrenador',
+    'Text einfügen oder schreiben – der Schüler tippt ihn im Trainer',
+    'Collez ou écrivez un texte : l’élève le tapera dans l’entraîneur',
+    'Incolla o scrivi un testo: lo studente lo digiterà nell’allenatore',
+    'Cole ou escreva um texto: o aluno vai digitá-lo no treinador',
+  ],
   'accountTitle': [
     'Аккаунт',
     'Account',

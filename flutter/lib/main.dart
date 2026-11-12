@@ -2273,7 +2273,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                             .where((r) => r['historyEligible'] != false)
                             .toList();
                         return CompanionPage(
-                          migrationNotice: migrationNotice(),
+                          migrationNotice: homeNotices(),
                           tr: tr,
                           language: language,
                           streak: utcStreak(
@@ -3003,59 +3003,74 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     onTap: action,
   );
 
-  Widget moreView(BuildContext c) =>
-      menuPage(c, profileCopy(language, 'more.d'), [
-        modeTile(
-          Icons.settings_outlined,
-          0xFF64748B,
-          tr('hub.settings'),
-          settingsCopy(language, 'sound.d'),
-          settings,
-        ),
-        modeTile(
-          Icons.person_outline,
-          0xFF4F8DFD,
-          profileCopy(language, 'title'),
-          profileCopy(language, 'title.d'),
-          () => showSection(AppSection.profileLanguage),
-        ),
-        modeTile(
-          Icons.emoji_events_outlined,
-          0xFFF07B2B,
-          tr('ach.title'),
-          profileCopy(language, 'ach.d'),
-          () {
-            achievementsBack = AppSection.more;
-            showSection(AppSection.achievements);
-          },
-        ),
-        modeTile(
-          Icons.cloud_outlined,
-          0xFF3B82F6,
-          accountCopy(language, 'account'),
-          accountCopy(language, 'account.d'),
-          () => showSection(AppSection.account),
-        ),
-        modeTile(
-          Icons.verified_user_outlined,
-          0xFF22B07D,
-          accountCopy(language, 'data'),
-          accountCopy(language, 'data.d'),
-          () => showSection(AppSection.dataPermissions),
-        ),
-        modeTile(
-          Icons.insights_outlined,
-          0xFF14A3A3,
-          shellText(language, 'progress'),
-          tr('hub.progress.d'),
-          () => showSection(AppSection.progress),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          shellText(language, 'local'),
-          style: Theme.of(c).textTheme.bodySmall,
-        ),
-      ]);
+  Widget moreView(
+    BuildContext c,
+  ) => menuPage(c, profileCopy(language, 'more.d'), [
+    // Teacher cabinet first (Denis 12.11: «не вижу как войти»).
+    if (widget.coach case final coach? when profile != 'kids') ...[
+      modeTile(
+        Icons.school_outlined,
+        0xFF7C5CFC,
+        coachLine(language, 'teacher'),
+        coachLine(language, 'teacherHint'),
+        () => unawaited(coach.openTeacher(c, language)),
+      ),
+      modeTile(
+        Icons.groups_outlined,
+        0xFF8B7CF6,
+        coachLine(language, 'mine'),
+        coachLine(language, 'mineHint'),
+        () => unawaited(coach.openMyCoaches(c, language)),
+      ),
+    ],
+    modeTile(
+      Icons.settings_outlined,
+      0xFF64748B,
+      tr('hub.settings'),
+      settingsCopy(language, 'sound.d'),
+      settings,
+    ),
+    modeTile(
+      Icons.person_outline,
+      0xFF4F8DFD,
+      profileCopy(language, 'title'),
+      profileCopy(language, 'title.d'),
+      () => showSection(AppSection.profileLanguage),
+    ),
+    modeTile(
+      Icons.emoji_events_outlined,
+      0xFFF07B2B,
+      tr('ach.title'),
+      profileCopy(language, 'ach.d'),
+      () {
+        achievementsBack = AppSection.more;
+        showSection(AppSection.achievements);
+      },
+    ),
+    modeTile(
+      Icons.cloud_outlined,
+      0xFF3B82F6,
+      accountCopy(language, 'account'),
+      accountCopy(language, 'account.d'),
+      () => showSection(AppSection.account),
+    ),
+    modeTile(
+      Icons.verified_user_outlined,
+      0xFF22B07D,
+      accountCopy(language, 'data'),
+      accountCopy(language, 'data.d'),
+      () => showSection(AppSection.dataPermissions),
+    ),
+    modeTile(
+      Icons.insights_outlined,
+      0xFF14A3A3,
+      shellText(language, 'progress'),
+      tr('hub.progress.d'),
+      () => showSection(AppSection.progress),
+    ),
+    const SizedBox(height: 8),
+    Text(shellText(language, 'local'), style: Theme.of(c).textTheme.bodySmall),
+  ]);
 
   Widget historyView(BuildContext c) => ProgressPage(
     repository: widget.repository,

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:typefree_flutter_foundation/data/coach_bridge.dart';
 import 'package:typefree_flutter_foundation/data/coach_projection.dart';
 import 'package:typefree_flutter_foundation/data/coach_steps.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
@@ -174,4 +175,49 @@ void main() {
 
     expect(await app.openCoachRef('no-such-ref'), isFalse);
   });
+
+  testWidgets('«More» starts with the teacher cabinet when it is on', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final res = (await tester.runAsync(Resources.load))!;
+    final repo = LocalRepository(MemoryStore());
+    await repo.load();
+    await repo.transaction(
+      (d) => (d['prefs'] as Map).addAll(<String, dynamic>{
+        'pet': false,
+        'profile': 'm',
+        'lang': 'ru',
+      }),
+    );
+    final coach = TypeFreeCoach(
+      CoachClient(_NoServer(), appId: 'typerighting'),
+      isKids: () => false,
+    );
+    await tester.pumpWidget(
+      TypeFreeApp(
+        resources: res,
+        repository: repo,
+        appearance: AppearanceController(
+          res.registry,
+          AppearanceMemory(),
+          existingInstall: true,
+        ),
+        phone: false,
+        coach: coach,
+        initialSection: AppSection.more,
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Кабинет преподавателя'), findsOneWidget);
+    expect(find.text('Мои преподаватели'), findsOneWidget);
+  });
+}
+
+class _NoServer implements CoachTransport {
+  @override
+  Future<Object?> call(String action, Map<String, Object?> payload) async =>
+      throw const CoachException('coach_unavailable');
 }

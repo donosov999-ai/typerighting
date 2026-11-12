@@ -476,4 +476,28 @@ void main() {
     expect(store, isEmpty);
     expect(sent, ['r-1', 'r-2']);
   });
+
+  test('own texts (canon 12.11): TypeFree wording, not games, not the '
+      'package or PsyGames defaults', () {
+    for (final l in ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt']) {
+      final v2 = typefreeCoachV2Strings(l);
+      final base = CoachV2Strings.forLocale(l);
+      expect(v2.roleHint, isNot(base.roleHint), reason: l);
+      expect(v2.fromTeacher, isNot(base.fromTeacher), reason: l);
+      expect(v2.mistakes, isNot(base.mistakes), reason: l);
+      expect(
+        RegExp(
+          r'игр|game|juego|Spiel|jeu|gioc|jogo',
+          caseSensitive: false,
+        ).hasMatch(v2.roleHint),
+        isFalse,
+        reason: l,
+      );
+      expect(typefreeCoachStrings(l).scopeMetrics, isNot(contains('Очки')));
+    }
+    expect(
+      typefreeCoachV2Strings('xx').roleHint,
+      typefreeCoachV2Strings('en').roleHint,
+    );
+  });
 }

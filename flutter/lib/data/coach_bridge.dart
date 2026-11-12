@@ -197,7 +197,7 @@ class TypeFreeCoach {
   );
 
   CoachV2Strings v2Strings(String language) =>
-      CoachV2Strings.forLocale(language);
+      typefreeCoachV2Strings(language);
   final DateTime Function() _clock;
   ({Set<String> scopes, int since})? _consent;
   DateTime? _checked;

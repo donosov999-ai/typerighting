@@ -98,7 +98,7 @@ class _StandState extends State<_Stand> {
         return v is Map ? '${v[_lang] ?? v['en']}' : k;
       },
     );
-    final v2 = CoachV2Strings.forLocale(_lang);
+    final v2 = typefreeCoachV2Strings(_lang);
     return switch (_screen) {
       // 7: cabinet v2 home (groups, assignments) · 8: student's home card.
       7 => TeacherCabinetV2(

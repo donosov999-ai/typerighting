@@ -31,6 +31,7 @@ import '../features/today_page.dart' show shellText;
 import 'coach_projection.dart';
 import 'coach_steps.dart';
 import 'coach_strings.dart';
+import '../design_system/templates.dart' show TypeFreeTokens;
 
 const coachScheme = 'pro.typefree.app';
 
@@ -339,7 +340,19 @@ class TypeFreeCoach {
     required ValueChanged<String> onOpen,
   }) => ValueListenableBuilder<CoachRole>(
     valueListenable: role,
-    builder: (context, r, _) {
+    builder: (context, r, _) => CoachSkinScope(
+      skin: typefreeCoachSkin,
+      child: _homeCard(context, language, r, onOpen),
+    ),
+  );
+
+  Widget _homeCard(
+    BuildContext context,
+    String language,
+    CoachRole r,
+    ValueChanged<String> onOpen,
+  ) {
+    {
       if (isKids()) return const SizedBox.shrink();
       final v2 = v2Strings(language);
       if (r == CoachRole.teacher) {
@@ -392,8 +405,8 @@ class TypeFreeCoach {
         refresh: results,
         onStart: (task, i) => onOpen(task.lesson.steps[i].kind.ref),
       );
-    },
-  );
+    }
+  }
 
   Future<void> openMyCoaches(BuildContext context, String language) async {
     await Navigator.of(context).push<void>(
@@ -635,7 +648,7 @@ CoachFrame typeFreeCoachFrame(String language) =>
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720),
-            child: body,
+            child: CoachSkinScope(skin: typefreeCoachSkin, child: body),
           ),
         ),
       ),
@@ -676,6 +689,42 @@ CoachFrame typeFreeCoachFrame(String language) =>
               ),
             ),
     );
+
+/// TypeFree's «clothes» for the shared cabinet (Denis 12.11: one code, each
+/// app in its own look): cards are TypeFree's raised panels — its surface,
+/// border and 14 px radius from the active template — and statuses take the
+/// template's success / danger / primary colours. Without TypeFree tokens
+/// (tests, foreign theme) — the package default.
+const typefreeCoachSkin = CoachSkin(
+  panel: _typefreePanel,
+  progressColor: _typefreeProgress,
+);
+
+Widget _typefreePanel(BuildContext context, Widget child) {
+  final t = Theme.of(context).extension<TypeFreeTokens>();
+  if (t == null) return defaultCoachPanel(context, child);
+  return Container(
+    margin: const EdgeInsets.only(bottom: 10),
+    decoration: BoxDecoration(
+      color: t['raisedSurface'],
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: t['border']),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: Material(type: MaterialType.transparency, child: child),
+  );
+}
+
+Color? _typefreeProgress(BuildContext context, CoachProgress p) {
+  final t = Theme.of(context).extension<TypeFreeTokens>();
+  if (t == null) return null;
+  return switch (p) {
+    CoachProgress.done => t['success'],
+    CoachProgress.inProgress => t['primary'],
+    CoachProgress.notStarted => t['mutedText'],
+    CoachProgress.overdue => t['danger'],
+  };
+}
 
 /// Session storage: the system keychain (macOS — the legacy keychain, which
 /// an app reaches without a keychain-sharing entitlement).

@@ -207,7 +207,7 @@ packages:
       path: "packages/ecosystem_account"
       relative: true
     source: path
-    version: "0.1.7"
+    version: "0.1.8"
   ecosystem_coach:
     dependency: "direct main"
     description:

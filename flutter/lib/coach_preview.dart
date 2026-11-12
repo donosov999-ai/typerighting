@@ -16,6 +16,9 @@ import 'package:ecosystem_coach/ecosystem_coach.dart';
 import 'package:flutter/material.dart';
 
 import 'data/coach_bridge.dart';
+import 'data/coach_steps.dart';
+import 'data/coach_strings.dart';
+import 'features/today_page.dart' show shellText;
 import 'data/coach_projection.dart';
 import 'design_system/templates.dart';
 import 'main.dart' show Resources, PreferenceStore;
@@ -28,13 +31,23 @@ Future<void> main() async {
     PreferenceStore(),
     existingInstall: true,
   );
-  runApp(_Stand(appearance: appearance, content: resources.content));
+  runApp(
+    _Stand(
+      appearance: appearance,
+      content: resources.content,
+      course: resources.course,
+    ),
+  );
 }
 
 class _Stand extends StatefulWidget {
-  const _Stand({required this.appearance, required this.content});
+  const _Stand({
+    required this.appearance,
+    required this.content,
+    required this.course,
+  });
   final AppearanceController appearance;
-  final Map<String, dynamic> content;
+  final Map<String, dynamic> content, course;
   @override
   State<_Stand> createState() => _StandState();
 }
@@ -69,13 +82,53 @@ class _StandState extends State<_Stand> {
   }
 
   Widget _page() {
-    final strings = _lang == 'ru' ? CoachStrings.ru : CoachStrings.en;
+    final strings = typefreeCoachStrings(_lang);
     final frame = typeFreeCoachFrame(_lang);
     final client = CoachClient(_StandServer(), appId: 'typerighting');
     final signedIn = _StandAuth(signedIn: true);
     String title(CoachEventView e) =>
         coachEventTitle(e, language: _lang, content: widget.content);
+    final catalog = typefreeStepCatalog(
+      language: _lang,
+      content: widget.content,
+      course: widget.course,
+      tr: (k) {
+        if (k == 'mode.practice') return shellText(_lang, 'practice');
+        final v = (widget.content['dict'] as Map?)?[k];
+        return v is Map ? '${v[_lang] ?? v['en']}' : k;
+      },
+    );
+    final v2 = CoachV2Strings.forLocale(_lang);
     return switch (_screen) {
+      // 7: cabinet v2 home (groups, assignments) · 8: student's home card.
+      7 => TeacherCabinetV2(
+        client: client,
+        catalog: catalog,
+        auth: signedIn,
+        strings: strings,
+        v2: v2,
+        frame: frame,
+        lang: _lang,
+      ),
+      8 => frame(
+        context,
+        _lang == 'ru' ? 'Сегодня' : 'Today',
+        CoachSkinScope(
+          skin: typefreeCoachSkin,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              StudentAssignmentsPanel(
+                client: client,
+                catalog: catalog,
+                auth: signedIn,
+                strings: v2,
+              ),
+            ],
+          ),
+        ),
+        const [],
+      ),
       1 => TeacherCabinetScreen(
         client: CoachClient(
           _StandServer(signedIn: false),
@@ -286,6 +339,80 @@ class _StandServer implements CoachTransport {
   Future<Object?> call(String action, Map<String, Object?> payload) async {
     if (!signedIn) throw const CoachException('coach_sign_in_required');
     switch (action) {
+      case 'groups_list':
+        return {
+          'groups': [
+            {
+              'id': 'g1',
+              'name': '7Б',
+              'students': 24,
+              'active_assignments': 2,
+              'idle': 3,
+            },
+            {
+              'id': 'g2',
+              'name': 'Evening group',
+              'students': 9,
+              'active_assignments': 1,
+              'idle': 0,
+            },
+          ],
+        };
+      case 'assignments_list':
+        return {
+          'assignments': [
+            {
+              'id': 'a1',
+              'program_id': 'p1',
+              'title': 'Home row warm-up',
+              'target': '7Б',
+              'due_at': _ago(-60 * 24 * 2),
+              'recurrence': 'weekdays',
+              'steps': [
+                {'ref': 'course-3', 'amount': 1, 'unit': 'times'},
+                {'ref': 'practice', 'amount': 10, 'unit': 'minutes'},
+              ],
+              'counts': {
+                'done': 14,
+                'inProgress': 6,
+                'notStarted': 3,
+                'overdue': 1,
+              },
+            },
+            {
+              'id': 'a2',
+              'program_id': 'p2',
+              'title': 'Typing test 5 min',
+              'target': 'Evening group',
+              'due_at': _ago(-60 * 24 * 5),
+              'recurrence': 'none',
+              'steps': [
+                {'ref': 'exam', 'amount': 5, 'unit': 'minutes'},
+              ],
+              'counts': {'done': 4, 'inProgress': 2, 'notStarted': 3},
+            },
+          ],
+        };
+      case 'student_assignments':
+        return {
+          'assignments': [
+            {
+              'id': 't1',
+              'title': 'Home row warm-up',
+              'coach_name': 'Marina Sokolova',
+              'due_at': _ago(-60 * 24),
+              'steps': [
+                {'ref': 'course-3', 'amount': 1, 'unit': 'times'},
+                {'ref': 'practice', 'amount': 10, 'unit': 'minutes'},
+                {'ref': 'weak', 'amount': 2, 'unit': 'times'},
+              ],
+              'done': [1, 4, 0],
+            },
+          ],
+        };
+      case 'lessons_list':
+      case 'templates_list':
+        return {'lessons': []};
       case 'dashboard':
         return board;
       case 'student_events':

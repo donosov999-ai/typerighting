@@ -954,7 +954,8 @@
         "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
       ],
       "automatedTests": [
-        "test/legacy_account_test.dart"
+        "test/legacy_account_test.dart",
+        "test/legacy_account_api_test.dart"
       ],
       "knownGaps": [
         "Legacy nickname/PIN registration, login, sync, logout and deletion are not connected."
@@ -980,6 +981,7 @@
       ],
       "automatedTests": [
         "test/legacy_account_test.dart",
+        "test/legacy_account_api_test.dart",
         "test/webview_migration_test.dart",
         "test/storage_transfer_test.dart",
         "test/history_import_test.dart"

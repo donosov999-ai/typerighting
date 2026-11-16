@@ -2455,6 +2455,15 @@
       "checkedAt": "2026-11-16T18:09:35+05:00",
       "summary": "13 analyzer issues: 12 info and 1 warning, including an unused test import.",
       "evidence": "docs/parity-evidence/cfb366c/flutter-test-analyze.txt"
+    },
+    {
+      "runId": "flutter-test-0ac4a82",
+      "sourceCommit": "0ac4a828d14c11e7b236cca9a267f51293651648",
+      "command": "flutter test",
+      "status": "pass",
+      "checkedAt": "2026-11-16T23:59:00+05:00",
+      "summary": "320 tests passed in the repeated full suite. The first run's warm-up timing failure passed separately before the repeated full suite.",
+      "evidence": "docs/parity-evidence/0ac4a828d14c11e7b236cca9a267f51293651648/flutter-test.txt"
     }
   ]
 }

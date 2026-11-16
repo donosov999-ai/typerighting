@@ -44,7 +44,7 @@
 | 26 | Недельная лига; compete.ts/net | — | Weekly league is not connected. |
 | 27 | Вызовы по ссылке; compete-net.ts | — | Incoming and outgoing challenges are not connected. |
 | 28 | Тест печати 1/5/10 минут, цель; main.ts | test/exam_parity_test.dart<br>test/exam_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
-| 29 | Сертификат/печать/публикация; cert.ts/main.ts | test/exam_flow_test.dart | Local PNG exists; online certificate registration/public link still needs verification. |
+| 29 | Сертификат/печать/публикация; cert.ts/main.ts | test/online_api_test.dart<br>test/exam_flow_test.dart | Local PNG and desktop/web public certificate sharing are implemented; live provider and native acceptance remain open. |
 | 30 | История/график/серия/цель/прогноз; stats-store.ts | test/progress_metrics_test.dart<br>test/progress_period_test.dart<br>test/legacy_view_test.dart<br>test/history_import_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 31 | Достижения; achievements.ts | test/achievements_page_test.dart<br>test/progress_metrics_test.dart<br>test/legacy_view_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 32 | Скрыть текст/звук/voice/block/keyb/heat/hardkeys/bridge | test/settings_flow_test.dart<br>test/trainer_options_test.dart | Полная нативная/визуальная приёмка не закрыта. |

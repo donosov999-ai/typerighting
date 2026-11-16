@@ -1,12 +1,13 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:typefree_flutter_foundation/main.dart';
 import 'package:typefree_flutter_foundation/data/artifact_export.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
+import 'package:typefree_flutter_foundation/data/online_api.dart';
 import 'package:typefree_flutter_foundation/data/history_import.dart';
 import 'package:typefree_flutter_foundation/data/webview_migration.dart';
 import 'package:typefree_flutter_foundation/features/progress_page.dart'
@@ -18,6 +19,7 @@ import 'package:typefree_flutter_foundation/domain/exam.dart';
 
 import 'storage_transfer_test.dart' show MemoryStore;
 import 'practice_flow_test.dart' show AppearanceMemory;
+import 'online_api_test.dart' show FakeRawTransport, uuid;
 
 Future<void> examKey(
   WidgetTester tester,
@@ -37,38 +39,60 @@ Future<void> examKey(
 }
 
 void main() {
-  testWidgets('exam isolates prior keys while preserving heat and early result', (tester) async {
-    final resources = (await tester.runAsync(Resources.load))!;
-    final repo = LocalRepository(MemoryStore());
-    await repo.transaction((doc) => (doc['prefs'] as Map).addAll(<String, dynamic>{'lang': 'en', 'pet': false, 'motion': false}));
-    final appearance = AppearanceController(resources.registry, AppearanceMemory(), existingInstall: false);
-    final key = GlobalKey<TypeFreeAppState>();
-    var now = 100000;
-    await tester.binding.setSurfaceSize(const Size(1280, 900));
-    await tester.pumpWidget(TypeFreeApp(key: key, initialSection: AppSection.exam, resources: resources, repository: repo, appearance: appearance, clock: () => now));
-    await tester.pump();
-    final page = key.currentState!.examKey.currentState!;
-    final stats = key.currentState!.keyStatistics;
-    stats.record('a', false, now);
-    expect(stats.recorder.length, 1);
-    await tester.ensureVisible(find.byKey(const ValueKey('exam-start')));
-    await tester.tap(find.byKey(const ValueKey('exam-start')));
-    await tester.pump();
-    expect(page.engine, isNotNull);
-    expect(stats.recorder.length, 0);
-    await tester.ensureVisible(find.byKey(const ValueKey('exam-input')));
-    await tester.tap(find.byKey(const ValueKey('exam-input')));
-    now += 100;
-    await examKey(tester, page, page.engine!.typing.expected!, () {});
-    expect(stats.recorder.length, 1);
-    expect(await page.finishAndSave(), true);
-    await tester.pump();
-    expect((repo.data['sessions'] as List).single['len'], 1);
-    expect(jsonDecode(repo.data['legacy']['tr_keystats'])['a']['err'], 1);
-    await tester.pumpWidget(const SizedBox());
-    appearance.dispose();
-    await tester.binding.setSurfaceSize(null);
-  });
+  testWidgets(
+    'exam isolates prior keys while preserving heat and early result',
+    (tester) async {
+      final resources = (await tester.runAsync(Resources.load))!;
+      final repo = LocalRepository(MemoryStore());
+      await repo.transaction(
+        (doc) => (doc['prefs'] as Map).addAll(<String, dynamic>{
+          'lang': 'en',
+          'pet': false,
+          'motion': false,
+        }),
+      );
+      final appearance = AppearanceController(
+        resources.registry,
+        AppearanceMemory(),
+        existingInstall: false,
+      );
+      final key = GlobalKey<TypeFreeAppState>();
+      var now = 100000;
+      await tester.binding.setSurfaceSize(const Size(1280, 900));
+      await tester.pumpWidget(
+        TypeFreeApp(
+          key: key,
+          initialSection: AppSection.exam,
+          resources: resources,
+          repository: repo,
+          appearance: appearance,
+          clock: () => now,
+        ),
+      );
+      await tester.pump();
+      final page = key.currentState!.examKey.currentState!;
+      final stats = key.currentState!.keyStatistics;
+      stats.record('a', false, now);
+      expect(stats.recorder.length, 1);
+      await tester.ensureVisible(find.byKey(const ValueKey('exam-start')));
+      await tester.tap(find.byKey(const ValueKey('exam-start')));
+      await tester.pump();
+      expect(page.engine, isNotNull);
+      expect(stats.recorder.length, 0);
+      await tester.ensureVisible(find.byKey(const ValueKey('exam-input')));
+      await tester.tap(find.byKey(const ValueKey('exam-input')));
+      now += 100;
+      await examKey(tester, page, page.engine!.typing.expected!, () {});
+      expect(stats.recorder.length, 1);
+      expect(await page.finishAndSave(), true);
+      await tester.pump();
+      expect((repo.data['sessions'] as List).single['len'], 1);
+      expect(jsonDecode(repo.data['legacy']['tr_keystats'])['a']['err'], 1);
+      await tester.pumpWidget(const SizedBox());
+      appearance.dispose();
+      await tester.binding.setSurfaceSize(null);
+    },
+  );
 
   testWidgets(
     'real seventh mode, corrections/newline, stable early result, save retry and PNG export outcomes',
@@ -446,6 +470,80 @@ void main() {
       });
     },
   );
+  testWidgets('desktop certificate publishes a public link and copies it', (
+    tester,
+  ) async {
+    final resources = (await tester.runAsync(Resources.load))!;
+    final repo = LocalRepository(MemoryStore());
+    await repo.transaction(
+      (doc) => (doc['prefs'] as Map).addAll(<String, dynamic>{
+        'lang': 'en',
+        'pet': false,
+        'motion': false,
+      }),
+    );
+    final appearance = AppearanceController(
+      resources.registry,
+      AppearanceMemory(),
+      existingInstall: false,
+    );
+    final transport = FakeRawTransport();
+    transport.responses['tr_cert_create'] = uuid;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async => null,
+        );
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null);
+    });
+    var now = 100000;
+    await tester.binding.setSurfaceSize(const Size(1280, 900));
+    await tester.pumpWidget(
+      TypeFreeApp(
+        initialSection: AppSection.exam,
+        resources: resources,
+        repository: repo,
+        appearance: appearance,
+        clock: () => now,
+        online: TypeFreeOnlineService(transport),
+        socialEnabled: true,
+      ),
+    );
+    await tester.pump();
+    final page = tester.state<ExamPageState>(find.byType(ExamPage));
+    await tester.enterText(find.byKey(const ValueKey('exam-name')), 'Alex');
+    await tester.ensureVisible(find.byKey(const ValueKey('exam-start')));
+    await tester.tap(find.byKey(const ValueKey('exam-start')));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const ValueKey('exam-input')));
+    await tester.tap(find.byKey(const ValueKey('exam-input')));
+    await examKey(
+      tester,
+      page,
+      page.engine!.typing.expected!,
+      () => now += 100,
+    );
+    expect(await page.finishAndSave(), true);
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const ValueKey('exam-share')));
+    await tester.tap(find.byKey(const ValueKey('exam-share')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(uuid), findsOneWidget);
+    expect(transport.calls.single['function'], 'tr_cert_create');
+    expect(transport.calls.single['body']['p_nick'], 'Alex');
+    await tester.ensureVisible(find.byKey(const ValueKey('exam-share-copy')));
+    await tester.tap(find.byKey(const ValueKey('exam-share-copy')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(page.copied, isTrue);
+    await tester.pumpWidget(const SizedBox());
+    appearance.dispose();
+    await tester.binding.setSurfaceSize(null);
+    expect(tester.takeException(), isNull);
+  });
+
   test(
     'elapsed certificate time keeps tenths and normalizes the minute boundary',
     () {

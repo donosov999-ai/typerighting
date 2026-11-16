@@ -763,10 +763,11 @@
         "ea87c138-a414-4a00-8a71-ccaf43ddca60"
       ],
       "automatedTests": [
+        "test/online_api_test.dart",
         "test/exam_flow_test.dart"
       ],
       "knownGaps": [
-        "Local PNG exists; online certificate registration/public link still needs verification."
+        "Local PNG and desktop/web public certificate sharing are implemented; live provider and native acceptance remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",

@@ -20,6 +20,7 @@ import 'data/legacy_account.dart';
 import 'data/legacy_account_api.dart';
 import 'data/legacy_account_repository.dart';
 import 'data/session_log.dart';
+import 'data/online_api.dart';
 import 'domain/key_statistics.dart';
 import 'domain/adaptive.dart';
 import 'domain/learning.dart';
@@ -163,6 +164,7 @@ Future<void> main() async {
       enabled: kReleaseMode,
       appVersion: appVersion,
     );
+    final online = TypeFreeOnlineService(SupabaseRawRpcTransport());
     // Teacher cabinet (coach/2) — only in builds with TYPEFREE_COACH.
     Map<dynamic, dynamic> prefsNow() => repo.data['prefs'] as Map;
     final coach = TypeFreeCoach.fromEnvironment(
@@ -230,6 +232,8 @@ Future<void> main() async {
           welcome: needsWelcome(repo.data),
           coach: coach,
           legacyAccount: legacyAccount,
+          online: online,
+          socialEnabled: kIsWeb || !mobile,
           links: coach == null ? null : AppLinks().uriLinkStream,
           appearance: AppearanceController(
             resources.registry,
@@ -333,6 +337,8 @@ class TypeFreeApp extends StatefulWidget {
     this.migrationPending = false,
     this.coach,
     this.legacyAccount,
+    this.online,
+    this.socialEnabled = false,
     this.links,
   });
   final Resources resources;
@@ -359,6 +365,8 @@ class TypeFreeApp extends StatefulWidget {
   /// Teacher cabinet (coach/2) and the app's incoming links; null — off.
   final TypeFreeCoach? coach;
   final LegacyAccountService? legacyAccount;
+  final TypeFreeOnlineService? online;
+  final bool socialEnabled;
   final Stream<Uri>? links;
   @override
   State<TypeFreeApp> createState() => TypeFreeAppState();
@@ -2427,6 +2435,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           key: examKey,
                           initialMinutes: examMinutes,
                           exporter: widget.artifactExporter,
+                          online: widget.online,
+                          socialEnabled: widget.socialEnabled,
                           repository: widget.repository,
                           keyStatistics: keyStatistics,
                           catalog: Map<String, dynamic>.from(

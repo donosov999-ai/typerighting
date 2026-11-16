@@ -1,14 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../audio/typefree_sound.dart';
 import '../data/artifact_export.dart';
 import '../data/key_statistics_store.dart';
 import '../data/local_repository.dart';
+import '../data/online_api.dart';
 import '../design_system/templates.dart';
 import '../domain/exam.dart';
 import '../domain/key_statistics.dart';
@@ -31,6 +33,8 @@ class ExamPage extends StatefulWidget {
     this.clock,
     this.onTyping,
     this.exporter,
+    this.online,
+    this.socialEnabled = false,
     this.initialMinutes = 10,
   });
   final LocalRepository repository;
@@ -43,6 +47,8 @@ class ExamPage extends StatefulWidget {
   final VoidCallback? onTyping;
   final VoidCallback onExit;
   final ArtifactExporter? exporter;
+  final TypeFreeOnlineService? online;
+  final bool socialEnabled;
 
   /// Preselected test length (1, 5 or 10): the home «speed test · 1 minute».
   final int initialMinutes;
@@ -70,6 +76,8 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
   RecordedHistory? captured;
   Map<String, dynamic>? point;
   Uint8List? certificate;
+  bool publishing = false, publishFailed = false, copied = false;
+  String? publicCertificateUrl;
   int now() => widget.clock?.call() ?? DateTime.now().millisecondsSinceEpoch;
   String get nameKey => 'certificateName_${widget.profile}';
   void loadName() {
@@ -129,6 +137,9 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
     captured = null;
     point = null;
     certificate = null;
+    publicCertificateUrl = null;
+    publishFailed = false;
+    copied = false;
     error = null;
     exportStatus = null;
     clearInput();
@@ -406,6 +417,32 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
       if (mounted) setState(() {});
     }
   }
+
+  Future<void> publishCertificate() async {
+    final run = engine, online = widget.online;
+    if (run == null || run.result == null || !saved || online == null) return;
+    setState(() {
+      publishing = true;
+      publishFailed = false;
+      copied = false;
+    });
+    final url = await online.registerCertificate(
+      nick: examName.isEmpty ? nameController.text : examName,
+      discipline: 'exam',
+      language: widget.language,
+      wpm: run.result!.net,
+      accuracy: run.result!.accuracy,
+    );
+    if (!mounted) return;
+    setState(() {
+      publishing = false;
+      publicCertificateUrl = url;
+      publishFailed = url == null;
+    });
+  }
+
+  Future<void> openSocial(Uri uri) =>
+      launchUrl(uri, mode: LaunchMode.externalApplication);
 
   @override
   void dispose() {
@@ -784,6 +821,12 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                       onPressed: exporting ? null : exportCertificate,
                       child: Text(widget.tr('ex.cert')),
                     ),
+                  if (saved && widget.socialEnabled && widget.online != null)
+                    OutlinedButton(
+                      key: const ValueKey('exam-share'),
+                      onPressed: publishing ? null : publishCertificate,
+                      child: Text(widget.tr('share.btn')),
+                    ),
                   OutlinedButton(
                     key: const ValueKey('exam-again'),
                     onPressed: saving || exporting || !saved
@@ -800,10 +843,52 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                   ),
                 ],
               ),
+              if (publishing) const LinearProgressIndicator(),
+              if (publicCertificateUrl != null) ...[
+                SelectableText(publicCertificateUrl!),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    TextButton(
+                      key: const ValueKey('exam-share-copy'),
+                      onPressed: () async {
+                        await Clipboard.setData(
+                          ClipboardData(text: publicCertificateUrl!),
+                        );
+                        if (mounted) setState(() => copied = true);
+                      },
+                      child: Text(
+                        widget.tr(copied ? 'share.copied' : 'share.copy'),
+                      ),
+                    ),
+                    TextButton(
+                      key: const ValueKey('exam-share-telegram'),
+                      onPressed: () => openSocial(
+                        Uri.parse(
+                          'https://t.me/share/url?url=${Uri.encodeComponent(publicCertificateUrl!)}&text=${Uri.encodeComponent(widget.tr('share.text').replaceAll('{wpm}', '${result.net}').replaceAll('{acc}', '${result.accuracy}'))}',
+                        ),
+                      ),
+                      child: const Text('Telegram'),
+                    ),
+                    TextButton(
+                      key: const ValueKey('exam-share-vk'),
+                      onPressed: () => openSocial(
+                        Uri.parse(
+                          'https://vk.com/share.php?url=${Uri.encodeComponent(publicCertificateUrl!)}',
+                        ),
+                      ),
+                      child: const Text('ВКонтакте'),
+                    ),
+                  ],
+                ),
+              ],
+              if (publishFailed) Text(widget.tr('share.fail')),
               if (exporting) const LinearProgressIndicator(),
               if (exportStatus != null) Text(exportStatus!),
               const SizedBox(height: 12),
-              Text(examCopy(widget.language, 'local')),
+              if (!widget.socialEnabled || widget.online == null)
+                Text(examCopy(widget.language, 'local')),
             ],
             if (error != null)
               Text(

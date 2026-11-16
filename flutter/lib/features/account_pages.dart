@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../data/artifact_export.dart';
 import '../data/coach_bridge.dart';
+import '../data/legacy_account_api.dart';
 import '../data/local_repository.dart';
 import '../design_system/templates.dart';
+import 'legacy_account_page.dart';
 import 'progress_page.dart' show exportHistory, progressCopy;
 import 'transfer_page.dart' show transferCopy;
 
-/// F5 «Аккаунт» and F6 «Данные и разрешения» as honest LOCAL states (sheet 06
-/// draws them with «(план Flutter)»): practice works without an account;
-/// sign-in, the shared account, restore and account deletion are not in this
-/// build yet and say so instead of pretending. Export of history works.
+/// F5/F6 keep LOCAL practice independent of accounts. The optional legacy
+/// nickname/PIN service and the separate shared coach account have distinct
+/// credentials and deletion paths. Export and legacy-file restore work locally.
 String accountCopy(String language, String key) {
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
@@ -60,13 +61,13 @@ String accountCopy(String language, String key) {
       'Pode praticar sem conta',
     ],
     'noacc.d': [
-      'Основные тренировки доступны на этом устройстве. Вход и синхронизация в этой версии пока недоступны.',
-      'Core practice is available on this device. Sign-in and sync are not available in this version yet.',
-      'Las prácticas principales están disponibles en este dispositivo. El acceso y la sincronización aún no están disponibles en esta versión.',
-      'Die grundlegenden Übungen sind auf diesem Gerät verfügbar. Anmeldung und Synchronisierung sind in dieser Version noch nicht verfügbar.',
-      'Les exercices principaux sont disponibles sur cet appareil. La connexion et la synchronisation ne sont pas encore disponibles dans cette version.',
-      'Gli esercizi principali sono disponibili su questo dispositivo. Accesso e sincronizzazione non sono ancora disponibili in questa versione.',
-      'As práticas principais estão disponíveis neste dispositivo. O acesso e a sincronização ainda não estão disponíveis nesta versão.',
+      'Основные тренировки доступны на этом устройстве и без входа.',
+      'Core practice is available on this device without signing in.',
+      'Las prácticas principales están disponibles en este dispositivo sin entrar.',
+      'Die grundlegenden Übungen sind auf diesem Gerät auch ohne Anmeldung verfügbar.',
+      'Les exercices principaux sont disponibles sur cet appareil sans connexion.',
+      'Gli esercizi principali sono disponibili su questo dispositivo senza accesso.',
+      'As práticas principais estão disponíveis neste dispositivo sem entrar.',
     ],
     'login': [
       'Вход по нику и PIN',
@@ -78,13 +79,13 @@ String accountCopy(String language, String key) {
       'Entrar com apelido e PIN',
     ],
     'login.d': [
-      'В прежней версии TypeFree доступен вход по нику и PIN. В этой версии вход пока не подключён.',
-      'The previous TypeFree version offers nickname and PIN sign-in. Sign-in is not connected in this version yet.',
-      'La versión anterior de TypeFree permite entrar con apodo y PIN. El acceso aún no está conectado en esta versión.',
-      'Die vorherige TypeFree-Version bietet Anmeldung mit Nick und PIN. Die Anmeldung ist in dieser Version noch nicht verbunden.',
-      'La version précédente de TypeFree propose une connexion par pseudo et PIN. Elle n’est pas encore connectée dans cette version.',
-      'La versione precedente di TypeFree offre l’accesso con nick e PIN. L’accesso non è ancora collegato in questa versione.',
-      'A versão anterior do TypeFree permite entrar com apelido e PIN. O acesso ainda não está ligado nesta versão.',
+      'Синхронизация прогресса TypeFree между устройствами.',
+      'Sync TypeFree progress between devices.',
+      'Sincroniza el progreso de TypeFree entre dispositivos.',
+      'Synchronisiere TypeFree-Fortschritt zwischen Geräten.',
+      'Synchronisez la progression TypeFree entre les appareils.',
+      'Sincronizza i progressi TypeFree tra i dispositivi.',
+      'Sincroniza o progresso do TypeFree entre dispositivos.',
     ],
     'shared': [
       'Единый аккаунт',
@@ -195,13 +196,13 @@ String accountCopy(String language, String key) {
       'Eliminar conta',
     ],
     'delete.d': [
-      'Аккаунта в этой версии нет — удалять нечего. Прогресс на устройстве остаётся вашим.',
-      'There is no account in this version — nothing to delete. Progress on the device stays yours.',
-      'No hay cuenta en esta versión: nada que eliminar. El progreso sigue siendo tuyo.',
-      'In dieser Version gibt es kein Konto — nichts zu löschen. Der Fortschritt bleibt deiner.',
-      'Pas de compte dans cette version — rien à supprimer. Vos progrès restent à vous.',
-      'In questa versione non c’è account: niente da eliminare. I progressi restano tuoi.',
-      'Não há conta nesta versão — nada a eliminar. O progresso continua seu.',
+      'Удаление аккаунта не удаляет локальный прогресс на этом устройстве.',
+      'Deleting an account does not delete local progress on this device.',
+      'Eliminar una cuenta no elimina el progreso local de este dispositivo.',
+      'Das Löschen eines Kontos löscht nicht den lokalen Fortschritt auf diesem Gerät.',
+      'La suppression d’un compte ne supprime pas la progression locale sur cet appareil.',
+      'L’eliminazione di un account non elimina i progressi locali su questo dispositivo.',
+      'Eliminar uma conta não elimina o progresso local neste dispositivo.',
     ],
   };
   final i = langs.indexOf(language);
@@ -275,12 +276,16 @@ class AccountPage extends StatelessWidget {
     super.key,
     required this.language,
     this.coach,
+    this.legacyAccount,
+    this.repository,
     this.kids = false,
   });
   final String language;
 
   /// The shared account (teacher cabinet build); null — local-only build.
   final TypeFreeCoach? coach;
+  final LegacyAccountService? legacyAccount;
+  final LocalRepository? repository;
   final bool kids;
   @override
   Widget build(BuildContext context) {
@@ -317,14 +322,23 @@ class AccountPage extends StatelessWidget {
                   subtitle: c('noacc.d'),
                 ),
               ),
-              _Box(
-                child: _Line(
-                  icon: Icons.key_outlined,
-                  title: c('login'),
-                  subtitle: c('login.d'),
-                  trailing: badge(c('later')),
+              if (legacyAccount != null && repository != null)
+                _Box(
+                  child: LegacyAccountPanel(
+                    service: legacyAccount!,
+                    repository: repository!,
+                    language: language,
+                  ),
+                )
+              else
+                _Box(
+                  child: _Line(
+                    icon: Icons.key_outlined,
+                    title: c('login'),
+                    subtitle: c('login.d'),
+                    trailing: badge(c('later')),
+                  ),
                 ),
-              ),
               sync,
             ] else if (kids)
               _Box(
@@ -387,8 +401,8 @@ class AccountPage extends StatelessWidget {
   }
 }
 
-/// F6: where data lives, permissions (none granted — no service), export
-/// that works, restore/delete that are not in this build.
+/// F6: where data lives, explicit permissions, working export and legacy-file
+/// restore. Account deletion stays with the relevant account adapter.
 class DataPage extends StatefulWidget {
   const DataPage({
     super.key,

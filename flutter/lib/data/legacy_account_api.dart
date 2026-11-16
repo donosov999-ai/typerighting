@@ -94,6 +94,8 @@ class LegacyAccountService {
   final LegacyRpcTransport _transport;
   final LegacyCredentialStore _credentials;
 
+  Future<String?> currentNick() async => (await _credentials.read())?.nick;
+
   Future<LegacyRpcResult> link({
     required String nick,
     required String pin,
@@ -132,7 +134,14 @@ class LegacyAccountService {
     if (credentials == null) {
       return const LegacyRpcResult(ok: false, error: 'no_session');
     }
-    return _sync(credentials, local);
+    final remote = await _transport.call('tr_login', {
+      'p_nick': credentials.nick,
+      'p_pin': credentials.pin,
+    });
+    if (!remote.ok) return remote;
+    final merged = mergeLegacyProgress(remote.progress, local);
+    final saved = await _sync(credentials, merged);
+    return saved.withProgress(merged);
   }
 
   Future<LegacyRpcResult> delete() async {

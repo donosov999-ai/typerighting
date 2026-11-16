@@ -1,0 +1,309 @@
+import 'package:flutter/material.dart';
+
+import '../data/legacy_account_api.dart';
+import '../data/legacy_account_repository.dart';
+import '../data/local_repository.dart';
+
+String legacyAccountCopy(String language, String key) {
+  const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
+  const copy = <String, List<String>>{
+    'title': [
+      'Вход по нику и PIN',
+      'Sign in with nickname and PIN',
+      'Entrar con apodo y PIN',
+      'Anmelden mit Nick und PIN',
+      'Connexion avec pseudo et PIN',
+      'Accesso con nick e PIN',
+      'Entrar com apelido e PIN',
+    ],
+    'nick': ['Ник', 'Nickname', 'Apodo', 'Nick', 'Pseudo', 'Nick', 'Apelido'],
+    'pin': ['PIN', 'PIN', 'PIN', 'PIN', 'PIN', 'PIN', 'PIN'],
+    'register': [
+      'Создать аккаунт',
+      'Create account',
+      'Crear cuenta',
+      'Konto erstellen',
+      'Créer un compte',
+      'Crea account',
+      'Criar conta',
+    ],
+    'signin': [
+      'Войти',
+      'Sign in',
+      'Entrar',
+      'Anmelden',
+      'Se connecter',
+      'Accedi',
+      'Entrar',
+    ],
+    'sync': [
+      'Синхронизировать',
+      'Sync now',
+      'Sincronizar',
+      'Synchronisieren',
+      'Synchroniser',
+      'Sincronizza',
+      'Sincronizar',
+    ],
+    'logout': [
+      'Выйти',
+      'Sign out',
+      'Salir',
+      'Abmelden',
+      'Se déconnecter',
+      'Esci',
+      'Sair',
+    ],
+    'delete': [
+      'Удалить аккаунт',
+      'Delete account',
+      'Eliminar cuenta',
+      'Konto löschen',
+      'Supprimer le compte',
+      'Elimina account',
+      'Eliminar conta',
+    ],
+    'confirmDelete': [
+      'Удалить аккаунт и его облачные данные? Локальный прогресс останется на устройстве.',
+      'Delete the account and its cloud data? Local progress stays on this device.',
+      '¿Eliminar la cuenta y sus datos en la nube? El progreso local permanecerá en este dispositivo.',
+      'Konto und Cloud-Daten löschen? Der lokale Fortschritt bleibt auf diesem Gerät.',
+      'Supprimer le compte et ses données cloud ? La progression locale reste sur cet appareil.',
+      'Eliminare account e dati cloud? I progressi locali restano sul dispositivo.',
+      'Eliminar a conta e os dados na nuvem? O progresso local fica neste dispositivo.',
+    ],
+    'success': [
+      'Готово',
+      'Done',
+      'Listo',
+      'Fertig',
+      'Terminé',
+      'Fatto',
+      'Concluído',
+    ],
+    'failed': [
+      'Не удалось. Проверьте данные и сеть.',
+      'Failed. Check your details and network.',
+      'Error. Comprueba los datos y la red.',
+      'Fehlgeschlagen. Prüfe die Daten und das Netzwerk.',
+      'Échec. Vérifiez les données et le réseau.',
+      'Non riuscito. Controlla i dati e la rete.',
+      'Falhou. Verifica os dados e a rede.',
+    ],
+  };
+  final index = languages.indexOf(language);
+  return copy[key]?[index < 0 ? 1 : index] ?? key;
+}
+
+class LegacyAccountPanel extends StatefulWidget {
+  const LegacyAccountPanel({
+    super.key,
+    required this.service,
+    required this.repository,
+    required this.language,
+  });
+
+  final LegacyAccountService service;
+  final LocalRepository repository;
+  final String language;
+
+  @override
+  State<LegacyAccountPanel> createState() => _LegacyAccountPanelState();
+}
+
+class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
+  final nick = TextEditingController();
+  final pin = TextEditingController();
+  bool busy = false;
+  bool? signedIn;
+  String? status;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.service.currentNick().then((value) {
+      if (!mounted) return;
+      setState(() {
+        signedIn = value != null;
+        nick.text = value ?? '';
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    nick.dispose();
+    pin.dispose();
+    super.dispose();
+  }
+
+  Future<void> run(
+    Future<LegacyRpcResult> Function() action, {
+    bool signedInOnSuccess = true,
+  }) async {
+    if (busy) return;
+    setState(() => busy = true);
+    try {
+      final result = await action();
+      if (result.ok) {
+        await applyLegacyAccountSnapshot(widget.repository, result.progress);
+      }
+      if (!mounted) return;
+      setState(() {
+        busy = false;
+        if (result.ok) signedIn = signedInOnSuccess;
+        status = legacyAccountCopy(
+          widget.language,
+          result.ok ? 'success' : 'failed',
+        );
+        if (result.ok) pin.clear();
+      });
+    } on Object {
+      if (!mounted) return;
+      setState(() {
+        busy = false;
+        status = legacyAccountCopy(widget.language, 'failed');
+      });
+    }
+  }
+
+  Future<void> link(bool register) async {
+    if (nick.text.trim().length < 2 || pin.text.length < 4) {
+      setState(() => status = legacyAccountCopy(widget.language, 'failed'));
+      return;
+    }
+    await run(
+      () => widget.service.link(
+        nick: nick.text.trim(),
+        pin: pin.text,
+        register: register,
+        local: legacyAccountSnapshot(widget.repository),
+      ),
+    );
+  }
+
+  Future<void> delete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(legacyAccountCopy(widget.language, 'confirmDelete')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            key: const ValueKey('legacy-delete-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(legacyAccountCopy(widget.language, 'delete')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await run(widget.service.delete, signedInOnSuccess: false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (signedIn == null) {
+      return const Padding(
+        padding: EdgeInsets.all(16),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          legacyAccountCopy(widget.language, 'title'),
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 10),
+        if (!signedIn!) ...[
+          TextField(
+            key: const ValueKey('legacy-nick'),
+            controller: nick,
+            enabled: !busy,
+            autocorrect: false,
+            decoration: InputDecoration(
+              labelText: legacyAccountCopy(widget.language, 'nick'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            key: const ValueKey('legacy-pin'),
+            controller: pin,
+            enabled: !busy,
+            obscureText: true,
+            autocorrect: false,
+            decoration: InputDecoration(
+              labelText: legacyAccountCopy(widget.language, 'pin'),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton(
+                key: const ValueKey('legacy-login'),
+                onPressed: busy ? null : () => link(false),
+                child: Text(legacyAccountCopy(widget.language, 'signin')),
+              ),
+              OutlinedButton(
+                key: const ValueKey('legacy-register'),
+                onPressed: busy ? null : () => link(true),
+                child: Text(legacyAccountCopy(widget.language, 'register')),
+              ),
+            ],
+          ),
+        ] else ...[
+          Text(nick.text, key: const ValueKey('legacy-current-nick')),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton(
+                key: const ValueKey('legacy-sync'),
+                onPressed: busy
+                    ? null
+                    : () => run(
+                        () => widget.service.autoSync(
+                          legacyAccountSnapshot(widget.repository),
+                        ),
+                      ),
+                child: Text(legacyAccountCopy(widget.language, 'sync')),
+              ),
+              OutlinedButton(
+                key: const ValueKey('legacy-logout'),
+                onPressed: busy
+                    ? null
+                    : () async {
+                        await widget.service.logout();
+                        if (!mounted) return;
+                        setState(() {
+                          signedIn = false;
+                          status = null;
+                        });
+                      },
+                child: Text(legacyAccountCopy(widget.language, 'logout')),
+              ),
+              OutlinedButton(
+                key: const ValueKey('legacy-delete'),
+                onPressed: busy ? null : delete,
+                child: Text(legacyAccountCopy(widget.language, 'delete')),
+              ),
+            ],
+          ),
+        ],
+        if (status != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(status!, key: const ValueKey('legacy-status')),
+          ),
+      ],
+    );
+  }
+}

@@ -955,10 +955,11 @@
       ],
       "automatedTests": [
         "test/legacy_account_test.dart",
-        "test/legacy_account_api_test.dart"
+        "test/legacy_account_api_test.dart",
+        "test/legacy_account_page_test.dart"
       ],
       "knownGaps": [
-        "Legacy nickname/PIN registration, login, sync, logout and deletion are not connected."
+        "Legacy nickname/PIN UI and RPC are implemented; live provider and physical-device acceptance remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",
@@ -982,6 +983,7 @@
       "automatedTests": [
         "test/legacy_account_test.dart",
         "test/legacy_account_api_test.dart",
+        "test/legacy_account_page_test.dart",
         "test/webview_migration_test.dart",
         "test/storage_transfer_test.dart",
         "test/history_import_test.dart"

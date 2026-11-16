@@ -16,6 +16,9 @@ import 'data/platform_store.dart';
 import 'data/local_repository.dart';
 import 'data/artifact_export.dart';
 import 'data/key_statistics_store.dart';
+import 'data/legacy_account.dart';
+import 'data/legacy_account_api.dart';
+import 'data/legacy_account_repository.dart';
 import 'domain/key_statistics.dart';
 import 'domain/adaptive.dart';
 import 'domain/learning.dart';
@@ -147,6 +150,10 @@ Future<void> main() async {
     final resources = await Resources.load();
     final repo = LocalRepository(await openPlatformStore());
     await repo.load();
+    final legacyAccount = LegacyAccountService(
+      SupabaseLegacyRpcTransport(),
+      const SecureLegacyCredentialStore(),
+    );
     // Teacher cabinet (coach/2) — only in builds with TYPEFREE_COACH.
     Map<dynamic, dynamic> prefsNow() => repo.data['prefs'] as Map;
     final coach = TypeFreeCoach.fromEnvironment(
@@ -169,9 +176,10 @@ Future<void> main() async {
             repo.transaction((d) => (d['prefs'] as Map)[CoachOutbox.key] = q),
       ),
     );
-    if (coach != null) {
-      repo.onNewSession = (row) => unawaited(coach.submitSession(row));
-    }
+    repo.onNewSession = (row) {
+      if (coach != null) unawaited(coach.submitSession(row));
+      unawaited(legacyAccount.push(legacyAccountSnapshot(repo)));
+    };
     Map<String, dynamic>? saved;
     final raw = await SharedPreferencesAsync().getString(appearanceKey);
     try {
@@ -189,26 +197,39 @@ Future<void> main() async {
     final macSameId =
         !kIsWeb && sameIdBuild && defaultTargetPlatform == TargetPlatform.macOS;
     final legacyWebview = mobile || macSameId;
-    void start() => runApp(
-      TypeFreeApp(
-        deviceLanguage: languages.contains(device) ? device : 'en',
-        resources: resources,
-        repository: repo,
-        migrationPending: legacyWebview && needsWebviewMigration(repo.data),
-        welcome: needsWelcome(repo.data),
-        coach: coach,
-        links: coach == null ? null : AppLinks().uriLinkStream,
-        appearance: AppearanceController(
-          resources.registry,
-          PreferenceStore(),
-          existingInstall: (repo.data['receipts'] as Map).isNotEmpty,
-          legacyDark: (repo.data['legacy'] as Map)['tr_dark'] == null
-              ? null
-              : (repo.data['legacy'] as Map)['tr_dark'] == '1',
-          saved: saved,
+    Future<void> start() async {
+      try {
+        if (await legacyAccount.currentNick() != null) {
+          final synced = await legacyAccount.autoSync(legacyAccountSnapshot(repo));
+          if (synced.ok) {
+            await applyLegacyAccountSnapshot(repo, synced.progress);
+          }
+        }
+      } on Object {
+        // LOCAL startup remains available when legacy sync is unavailable.
+      }
+      runApp(
+        TypeFreeApp(
+          deviceLanguage: languages.contains(device) ? device : 'en',
+          resources: resources,
+          repository: repo,
+          migrationPending: legacyWebview && needsWebviewMigration(repo.data),
+          welcome: needsWelcome(repo.data),
+          coach: coach,
+          legacyAccount: legacyAccount,
+          links: coach == null ? null : AppLinks().uriLinkStream,
+          appearance: AppearanceController(
+            resources.registry,
+            PreferenceStore(),
+            existingInstall: (repo.data['receipts'] as Map).isNotEmpty,
+            legacyDark: (repo.data['legacy'] as Map)['tr_dark'] == null
+                ? null
+                : (repo.data['legacy'] as Map)['tr_dark'] == '1',
+            saved: saved,
+          ),
         ),
-      ),
-    );
+      );
+    }
     // Same-ID update from the Tauri app: read its WebView storage once.
     if (legacyWebview && needsWebviewMigration(repo.data)) {
       runApp(
@@ -297,6 +318,7 @@ class TypeFreeApp extends StatefulWidget {
     this.deviceLanguage,
     this.migrationPending = false,
     this.coach,
+    this.legacyAccount,
     this.links,
   });
   final Resources resources;
@@ -322,6 +344,7 @@ class TypeFreeApp extends StatefulWidget {
 
   /// Teacher cabinet (coach/2) and the app's incoming links; null — off.
   final TypeFreeCoach? coach;
+  final LegacyAccountService? legacyAccount;
   final Stream<Uri>? links;
   @override
   State<TypeFreeApp> createState() => TypeFreeAppState();
@@ -2241,6 +2264,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                         return AccountPage(
                           language: language,
                           coach: widget.coach,
+                          legacyAccount: widget.legacyAccount,
+                          repository: widget.repository,
                           kids: profile == 'kids',
                         );
                       }

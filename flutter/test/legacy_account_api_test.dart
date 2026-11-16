@@ -113,6 +113,22 @@ void main() {
     expect(transport.calls.map((c) => c['function']), ['tr_login', 'tr_sync']);
   });
 
+  test('push preserves remote keys unknown to this Flutter build', () async {
+    final transport = FakeTransport();
+    transport.responses['tr_login'] = const LegacyRpcResult(
+      ok: true,
+      progress: {'tr_future': 'keep', 'tr_span_best': '8'},
+    );
+    final credentials = MemoryCredentials()
+      ..value = const LegacyCredentials(nick: 'Alex', pin: '1234');
+    final service = LegacyAccountService(transport, credentials);
+    final result = await service.push({'tr_span_best': '12'});
+    expect(result.ok, isTrue);
+    expect(result.progress, {'tr_future': 'keep', 'tr_span_best': '12'});
+    expect(transport.calls.map((c) => c['function']), ['tr_login', 'tr_sync']);
+    expect(transport.calls.last['body']['p_progress'], result.progress);
+  });
+
   test(
     'logout is local; delete clears credentials only on server success',
     () async {

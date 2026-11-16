@@ -1055,9 +1055,11 @@
       "tasks": [
         "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
       ],
-      "automatedTests": [],
+      "automatedTests": [
+        "test/session_log_test.dart"
+      ],
       "knownGaps": [
-        "Legacy session logging, device isolation and offline queue need a Dart parity check."
+        "Session logging, device isolation and offline queue are implemented; live provider and physical-device acceptance remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",

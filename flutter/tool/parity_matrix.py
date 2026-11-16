@@ -52,7 +52,7 @@ TEST_MAP = {
     38: ['legacy_account_test.dart', 'legacy_account_api_test.dart', 'legacy_account_page_test.dart', 'webview_migration_test.dart', 'storage_transfer_test.dart', 'history_import_test.dart'],
     39: ['coach_bridge_test.dart', 'account_pages_test.dart'],
     40: ['coach_bridge_test.dart', 'account_pages_test.dart'],
-    41: [],
+    41: ['session_log_test.dart'],
     42: [],
     43: ['content_selection_test.dart', 'library_page_test.dart'],
     44: ['content_selection_test.dart', 'library_page_test.dart'],
@@ -79,7 +79,7 @@ GAPS = {
     27: ['Incoming and outgoing challenges are not connected.'],
     29: ['Local PNG exists; online certificate registration/public link still needs verification.'],
     37: ['Legacy nickname/PIN UI and RPC are implemented; live provider and physical-device acceptance remain open.'],
-    41: ['Legacy session logging, device isolation and offline queue need a Dart parity check.'],
+    41: ['Session logging, device isolation and offline queue are implemented; live provider and physical-device acceptance remain open.'],
     42: ['Flutter desktop updater is not implemented.'],
     56: ['Automated transfer tests exist; native file dialogs and physical-device update acceptance remain open.'],
 }

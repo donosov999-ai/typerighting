@@ -19,6 +19,7 @@ import 'data/key_statistics_store.dart';
 import 'data/legacy_account.dart';
 import 'data/legacy_account_api.dart';
 import 'data/legacy_account_repository.dart';
+import 'data/session_log.dart';
 import 'domain/key_statistics.dart';
 import 'domain/adaptive.dart';
 import 'domain/learning.dart';
@@ -150,9 +151,17 @@ Future<void> main() async {
     final resources = await Resources.load();
     final repo = LocalRepository(await openPlatformStore());
     await repo.load();
+    const legacyCredentials = SecureLegacyCredentialStore();
     final legacyAccount = LegacyAccountService(
       SupabaseLegacyRpcTransport(),
-      const SecureLegacyCredentialStore(),
+      legacyCredentials,
+    );
+    final sessionLog = SessionLogService(
+      repository: repo,
+      transport: SupabaseLegacyRpcTransport(),
+      credentials: legacyCredentials,
+      enabled: kReleaseMode,
+      appVersion: appVersion,
     );
     // Teacher cabinet (coach/2) — only in builds with TYPEFREE_COACH.
     Map<dynamic, dynamic> prefsNow() => repo.data['prefs'] as Map;
@@ -179,6 +188,7 @@ Future<void> main() async {
     repo.onNewSession = (row) {
       if (coach != null) unawaited(coach.submitSession(row));
       unawaited(legacyAccount.push(legacyAccountSnapshot(repo)));
+      unawaited(sessionLog.record(row).catchError((Object _) {}));
     };
     Map<String, dynamic>? saved;
     final raw = await SharedPreferencesAsync().getString(appearanceKey);
@@ -198,9 +208,12 @@ Future<void> main() async {
         !kIsWeb && sameIdBuild && defaultTargetPlatform == TargetPlatform.macOS;
     final legacyWebview = mobile || macSameId;
     Future<void> start() async {
+      unawaited(sessionLog.flush());
       try {
         if (await legacyAccount.currentNick() != null) {
-          final synced = await legacyAccount.autoSync(legacyAccountSnapshot(repo));
+          final synced = await legacyAccount.autoSync(
+            legacyAccountSnapshot(repo),
+          );
           if (synced.ok) {
             await applyLegacyAccountSnapshot(repo, synced.progress);
           }
@@ -230,6 +243,7 @@ Future<void> main() async {
         ),
       );
     }
+
     // Same-ID update from the Tauri app: read its WebView storage once.
     if (legacyWebview && needsWebviewMigration(repo.data)) {
       runApp(

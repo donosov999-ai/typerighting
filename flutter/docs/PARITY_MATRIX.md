@@ -56,7 +56,7 @@
 | 38 | Объединение истории/рекордов, минимальное bt; account.ts | test/legacy_account_test.dart<br>test/legacy_account_api_test.dart<br>test/legacy_account_page_test.dart<br>test/webview_migration_test.dart<br>test/storage_transfer_test.dart<br>test/history_import_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 39 | Новый общий аккаунт/preview/history grant/CAS; cloud-account.ts | test/coach_bridge_test.dart<br>test/account_pages_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 40 | Shared deletion native capability; native-account-host.ts | test/coach_bridge_test.dart<br>test/account_pages_test.dart | Полная нативная/визуальная приёмка не закрыта. |
-| 41 | Session logging/очередь/device isolation; session-log.ts | — | Legacy session logging, device isolation and offline queue need a Dart parity check. |
+| 41 | Session logging/очередь/device isolation; session-log.ts | test/session_log_test.dart | Session logging, device isolation and offline queue are implemented; live provider and physical-device acceptance remain open. |
 | 42 | Desktop updater; updater.ts | — | Flutter desktop updater is not implemented. |
 | 43 | Три Шестова скрыты на selector + loader; content.ts | test/content_selection_test.dart<br>test/library_page_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 44 | Разрешённые runtime наборы; content.ts,classic,raven,ru | test/content_selection_test.dart<br>test/library_page_test.dart | Полная нативная/визуальная приёмка не закрыта. |

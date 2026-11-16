@@ -52,8 +52,8 @@
 | 34 | Офлайн озвучка RU/EN; voice.ts | test/typefree_sound_test.dart<br>test/settings_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 35 | Тема и профили; profiles.ts,style.css | test/appearance_test.dart<br>test/settings_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 36 | Питомец; pet.ts + общий пакет | test/synapse_panel_test.dart<br>test/appearance_test.dart | Полная нативная/визуальная приёмка не закрыта. |
-| 37 | Старый Ник/PIN, регистрация/вход/синк/logout/delete; account.ts | — | Legacy nickname/PIN registration, login, sync, logout and deletion are not connected. |
-| 38 | Объединение истории/рекордов, минимальное bt; account.ts | test/webview_migration_test.dart<br>test/storage_transfer_test.dart<br>test/history_import_test.dart | Полная нативная/визуальная приёмка не закрыта. |
+| 37 | Старый Ник/PIN, регистрация/вход/синк/logout/delete; account.ts | test/legacy_account_test.dart | Legacy nickname/PIN registration, login, sync, logout and deletion are not connected. |
+| 38 | Объединение истории/рекордов, минимальное bt; account.ts | test/legacy_account_test.dart<br>test/webview_migration_test.dart<br>test/storage_transfer_test.dart<br>test/history_import_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 39 | Новый общий аккаунт/preview/history grant/CAS; cloud-account.ts | test/coach_bridge_test.dart<br>test/account_pages_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 40 | Shared deletion native capability; native-account-host.ts | test/coach_bridge_test.dart<br>test/account_pages_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 41 | Session logging/очередь/device isolation; session-log.ts | — | Legacy session logging, device isolation and offline queue need a Dart parity check. |

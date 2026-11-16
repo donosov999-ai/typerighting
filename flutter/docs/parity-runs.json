@@ -1,0 +1,20 @@
+[
+  {
+    "runId": "flutter-test-cfb366c",
+    "sourceCommit": "cfb366cd09d0aadb83e495a1ec66bd3ba1a27ae1",
+    "command": "flutter test",
+    "status": "pass",
+    "checkedAt": "2026-11-16T18:09:35+05:00",
+    "summary": "294 tests passed on the untouched Flutter source baseline.",
+    "evidence": "docs/parity-evidence/cfb366c/flutter-test-analyze.txt"
+  },
+  {
+    "runId": "flutter-analyze-cfb366c",
+    "sourceCommit": "cfb366cd09d0aadb83e495a1ec66bd3ba1a27ae1",
+    "command": "flutter analyze",
+    "status": "fail",
+    "checkedAt": "2026-11-16T18:09:35+05:00",
+    "summary": "13 analyzer issues: 12 info and 1 warning, including an unused test import.",
+    "evidence": "docs/parity-evidence/cfb366c/flutter-test-analyze.txt"
+  }
+]

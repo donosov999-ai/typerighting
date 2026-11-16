@@ -1,0 +1,2451 @@
+{
+  "schema": "typefree.parity-matrix/1",
+  "purpose": "Traceability and evidence state; task coverage and screenshots do not imply completion.",
+  "sources": {
+    "legacyRelease": "2fa2b77f032e77b759b29b44d223c7f91578597b",
+    "functionParitySha256": "8bbae622fc58dea44092a284163ff12713dd80a21fa81721ea13ae3a28123cf3",
+    "screenAtlasSha256": "6dfcda05d1cc49d23ec512674e86d7b53a23cacf7e77a5d277be46d63cad6fe2"
+  },
+  "requiredAxes": {
+    "languages": [
+      "ru",
+      "en",
+      "es",
+      "de",
+      "fr",
+      "it",
+      "pt"
+    ],
+    "profiles": [
+      "m",
+      "f",
+      "kids"
+    ],
+    "themes": [
+      "light",
+      "dark",
+      "system"
+    ],
+    "textScales": [
+      1.0,
+      2.0
+    ],
+    "platforms": [
+      "macos",
+      "windows",
+      "linux",
+      "android-phone",
+      "android-tablet",
+      "iphone",
+      "ipad"
+    ],
+    "inputLayouts": [
+      "qwerty",
+      "azerty",
+      "qwertz",
+      "auto"
+    ],
+    "network": [
+      "online",
+      "offline",
+      "interrupted"
+    ]
+  },
+  "caseFields": [
+    "caseId",
+    "functionId",
+    "screenId",
+    "sourceCommit",
+    "build",
+    "platform",
+    "device",
+    "language",
+    "profile",
+    "template",
+    "theme",
+    "viewport",
+    "dpr",
+    "textScale",
+    "input",
+    "network",
+    "initialState",
+    "expected",
+    "actual",
+    "result",
+    "evidence",
+    "defect",
+    "checkedAt"
+  ],
+  "functions": [
+    {
+      "id": 1,
+      "requirement": "Онбординг, выбор m/f/kids; profiles.ts, main.ts",
+      "source": "profiles.ts, main.ts",
+      "sourceStatus": "R",
+      "screenRefs": "A1,A6",
+      "module": "profiles",
+      "acceptance": "Старый tr_profile сохраняется; без аккаунта вход доступен",
+      "screens": [
+        "A1",
+        "A6"
+      ],
+      "tasks": [
+        "2fbd9c8e-83a7-4e6a-b5f9-3efd51329772"
+      ],
+      "automatedTests": [
+        "test/today_test.dart",
+        "test/appearance_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 2,
+      "requirement": "RU/EN/ES/DE/FR/IT/PT; i18n.ts",
+      "source": "i18n.ts",
+      "sourceStatus": "R",
+      "screenRefs": "A6",
+      "module": "localization",
+      "acceptance": "Все действующие ключи и подписи, длинные переводы",
+      "screens": [
+        "A6"
+      ],
+      "tasks": [
+        "2fbd9c8e-83a7-4e6a-b5f9-3efd51329772"
+      ],
+      "automatedTests": [
+        "test/device_language_test.dart",
+        "test/course_test.dart",
+        "test/progress_period_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 3,
+      "requirement": "Hub, переходы между 7 режимами; main.ts",
+      "source": "main.ts",
+      "sourceStatus": "R",
+      "screenRefs": "A2,A3,A5",
+      "module": "navigation",
+      "acceptance": "Каждый режим доступен, Back и выход отменяют его таймеры",
+      "screens": [
+        "A2",
+        "A3",
+        "A5"
+      ],
+      "tasks": [
+        "2fbd9c8e-83a7-4e6a-b5f9-3efd51329772"
+      ],
+      "automatedTests": [
+        "test/today_test.dart",
+        "test/speed_home_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 4,
+      "requirement": "Телефон-компаньон и явный вход в полный тренажёр; companion.ts",
+      "source": "companion.ts",
+      "sourceStatus": "R",
+      "screenRefs": "A4",
+      "module": "companion",
+      "acceptance": "Без внешней клавиатуры не запирать тренажёр; BT переключение",
+      "screens": [
+        "A4"
+      ],
+      "tasks": [
+        "2fbd9c8e-83a7-4e6a-b5f9-3efd51329772"
+      ],
+      "automatedTests": [
+        "test/companion_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 5,
+      "requirement": "Обычная печать, построчно/целиком; main.ts,typing.ts",
+      "source": "main.ts,typing.ts",
+      "sourceStatus": "R",
+      "screenRefs": "B1–B3,C3",
+      "module": "typing",
+      "acceptance": "Одинаковая последовательность ввода даёт те же marks/pos/results",
+      "screens": [
+        "B1",
+        "B2",
+        "B3",
+        "C3"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/typing_parity_test.dart",
+        "test/practice_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 6,
+      "requirement": "Ввод/Backspace/Enter/ошибка блокирует или пропускает; typing.ts",
+      "source": "typing.ts",
+      "sourceStatus": "R",
+      "screenRefs": "B1,F3",
+      "module": "typing_engine",
+      "acceptance": "Golden vectors с clock, конец строки/упражнения, исправления",
+      "screens": [
+        "B1",
+        "F3"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/typing_parity_test.dart",
+        "test/typing_missed_test.dart",
+        "test/practice_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 7,
+      "requirement": "WPM, точность, ошибки, длительность; typing.ts",
+      "source": "typing.ts",
+      "sourceStatus": "R",
+      "screenRefs": "B1,C4",
+      "module": "metrics",
+      "acceptance": "WPM=correct/5/min; точность как в исходнике; без подмены знаками/мин",
+      "screens": [
+        "B1",
+        "C4"
+      ],
+      "tasks": [
+        "0d1610d3-5a5b-44b5-bd0d-e1cf62073398"
+      ],
+      "automatedTests": [
+        "test/typing_parity_test.dart",
+        "test/exam_parity_test.dart",
+        "test/progress_metrics_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 8,
+      "requirement": "Полная клавиатура, ожидаемая клавиша, пальцы; keyboard.ts",
+      "source": "keyboard.ts",
+      "sourceStatus": "R",
+      "screenRefs": "B1–B3,J1,J2",
+      "module": "keyboard_guide",
+      "acceptance": "Пять рядов, геометрия и RU/Latin по исходной карте, Shift/символы",
+      "screens": [
+        "B1",
+        "B2",
+        "B3",
+        "J1",
+        "J2"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/keyboard_guide_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 9,
+      "requirement": "QWERTY/AZERTY/QWERTZ/Auto; keyboard.ts,layout-detect.ts",
+      "source": "keyboard.ts,layout-detect.ts",
+      "sourceStatus": "R",
+      "screenRefs": "F3,B1",
+      "module": "input_adapter",
+      "acceptance": "Физические RU/EN/FR/DE, bridge, несовпадение языка",
+      "screens": [
+        "F3",
+        "B1"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/keyboard_guide_test.dart",
+        "test/adaptive_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 10,
+      "requirement": "Без пунктуации; practice-options.ts/main.ts",
+      "source": "practice-options.ts/main.ts",
+      "sourceStatus": "R",
+      "screenRefs": "B1,C4,F3",
+      "module": "practice_options",
+      "acceptance": "Отдельные рекорды plain; оригинал не изменяется",
+      "screens": [
+        "B1",
+        "C4",
+        "F3"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/trainer_options_test.dart",
+        "test/practice_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 11,
+      "requirement": "Только цифры, возврат к прежнему банку",
+      "source": "Только цифры, возврат к прежнему банку",
+      "sourceStatus": "R",
+      "screenRefs": "J2,B1",
+      "module": "practice_options",
+      "acceptance": "Цифровые упражнения, сохранённый предыдущий текстовый банк",
+      "screens": [
+        "J2",
+        "B1"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/digits_toggle_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 12,
+      "requirement": "Сохранение банк/индекс/рекорды",
+      "source": "Сохранение банк/индекс/рекорды",
+      "sourceStatus": "R",
+      "screenRefs": "C1,C4",
+      "module": "progress_repository",
+      "acceptance": "Стабильные bank/exercise IDs; незавершённые старые данные не стирать",
+      "screens": [
+        "C1",
+        "C4"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/practice_flow_test.dart",
+        "test/storage_transfer_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 13,
+      "requirement": "Поток; main.ts",
+      "source": "main.ts",
+      "sourceStatus": "R",
+      "screenRefs": "J1,C4",
+      "module": "flow_session",
+      "acceptance": "Непрерывное упражнение и корректная запись результата",
+      "screens": [
+        "J1",
+        "C4"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/practice_flow_test.dart",
+        "test/trainer_options_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 14,
+      "requirement": "Свой текст пользователя; main.ts",
+      "source": "main.ts",
+      "sourceStatus": "R",
+      "screenRefs": "C5",
+      "module": "custom_practice",
+      "acceptance": "Новый ввод работает без сервера, не раскрывается тренеру",
+      "screens": [
+        "C5"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/practice_flow_test.dart",
+        "test/trainer_options_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 15,
+      "requirement": "Слабые клавиши/восстановление/генерация; stats-store.ts",
+      "source": "stats-store.ts",
+      "sourceStatus": "R",
+      "screenRefs": "C6",
+      "module": "adaptation",
+      "acceptance": "Min samples, вес, затухание/EMA, нет данных ≠ плохой результат",
+      "screens": [
+        "C6"
+      ],
+      "tasks": [
+        "bffa00b8-0790-4206-8525-fa75bffee270"
+      ],
+      "automatedTests": [
+        "test/adaptive_test.dart",
+        "test/adaptive_flow_test.dart",
+        "test/key_statistics_test.dart",
+        "test/migration_heat_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 16,
+      "requirement": "AI-обучение: локальная ngram адаптация; learn.ts,ngram.ts",
+      "source": "learn.ts,ngram.ts",
+      "sourceStatus": "R",
+      "screenRefs": "D1",
+      "module": "adaptive_training",
+      "acceptance": "Обе/левая/правая рука, освоение/темп/ритм, офлайн",
+      "screens": [
+        "D1"
+      ],
+      "tasks": [
+        "a4dc0a83-e2f0-4f9e-a013-1271899dcf92"
+      ],
+      "automatedTests": [
+        "test/learning_parity_test.dart",
+        "test/learning_flow_test.dart",
+        "test/adaptive_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 17,
+      "requirement": "Детское AI: уровни, очки, настроение кота",
+      "source": "Детское AI: уровни, очки, настроение кота",
+      "sourceStatus": "R",
+      "screenRefs": "D3",
+      "module": "kids_adaptive",
+      "acceptance": "Старый уровень сохраняется; правильные правила начисления",
+      "screens": [
+        "D3"
+      ],
+      "tasks": [
+        "a4dc0a83-e2f0-4f9e-a013-1271899dcf92"
+      ],
+      "automatedTests": [
+        "test/learning_flow_test.dart",
+        "test/kids_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 18,
+      "requirement": "Структурированный курс; course.ts",
+      "source": "course.ts",
+      "sourceStatus": "R",
+      "screenRefs": "C2,C3,C4",
+      "module": "course",
+      "acceptance": "Ряды, caps, цифры, пунктуация, звёзды отдельно по языкам",
+      "screens": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/course_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 19,
+      "requirement": "Детский курс карта/урок/итог/пауза; kids.ts",
+      "source": "kids.ts",
+      "sourceStatus": "R",
+      "screenRefs": "D2,J3",
+      "module": "kids_course",
+      "acceptance": "tr_kids, звёзды, мягкий перерыв, обычная практика доступна",
+      "screens": [
+        "D2",
+        "J3"
+      ],
+      "tasks": [
+        "70f10a9c-ed23-4f26-924d-a81fec53c0e6"
+      ],
+      "automatedTests": [
+        "test/kids_parity_test.dart",
+        "test/kids_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 20,
+      "requirement": "Наизусть: источники и длина; memorize.ts",
+      "source": "memorize.ts",
+      "sourceStatus": "R",
+      "screenRefs": "D4",
+      "module": "memorize",
+      "acceptance": "Классика/Ворон и четыре длины как в коде",
+      "screens": [
+        "D4"
+      ],
+      "tasks": [
+        "a86c2d6d-c9c5-4db9-8edb-937542c07649"
+      ],
+      "automatedTests": [
+        "test/memorize_parity_test.dart",
+        "test/memorize_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 21,
+      "requirement": "Наизусть: пять степеней скрытия, промежуточный/финальный итог",
+      "source": "Наизусть: пять степеней скрытия, промежуточный/финальный итог",
+      "sourceStatus": "R",
+      "screenRefs": "D5,J4",
+      "module": "memorize",
+      "acceptance": "full/third/half/first/blind, рестарт и смена отрывка",
+      "screens": [
+        "D5",
+        "J4"
+      ],
+      "tasks": [
+        "a86c2d6d-c9c5-4db9-8edb-937542c07649"
+      ],
+      "automatedTests": [
+        "test/memorize_parity_test.dart",
+        "test/memorize_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 22,
+      "requirement": "Память: показать/скрыть/ввести, лучший span; recall.ts",
+      "source": "recall.ts",
+      "sourceStatus": "R",
+      "screenRefs": "D6,J5,J6",
+      "module": "recall",
+      "acceptance": "Таймер отменяется при выходе; tr_span_best переносится",
+      "screens": [
+        "D6",
+        "J5",
+        "J6"
+      ],
+      "tasks": [
+        "283439cf-000f-493c-8439-3e01407ee242"
+      ],
+      "automatedTests": [
+        "test/recall_parity_test.dart",
+        "test/recall_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 23,
+      "requirement": "Пять соревновательных дисциплин; compete.ts",
+      "source": "compete.ts",
+      "sourceStatus": "R",
+      "screenRefs": "E1",
+      "module": "competition",
+      "acceptance": "alpha_fwd/rev, words, digits, sprint, лучшие по языку",
+      "screens": [
+        "E1"
+      ],
+      "tasks": [
+        "be1afcd2-294f-46dc-adcb-f06f8b372eae"
+      ],
+      "automatedTests": [
+        "test/competition_parity_test.dart",
+        "test/competition_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 24,
+      "requirement": "Гонка, призрак/повтор, результат; compete-net.ts",
+      "source": "compete-net.ts",
+      "sourceStatus": "R/сервис",
+      "screenRefs": "E2,E3,K3",
+      "module": "competition_replay",
+      "acceptance": "Детерминированный повтор, cleanup rAF/timer, недоступный сервис",
+      "screens": [
+        "E2",
+        "E3",
+        "K3"
+      ],
+      "tasks": [
+        "be1afcd2-294f-46dc-adcb-f06f8b372eae"
+      ],
+      "automatedTests": [
+        "test/competition_parity_test.dart",
+        "test/competition_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 25,
+      "requirement": "Рейтинг, nickname submission; leaderboard.ts",
+      "source": "leaderboard.ts",
+      "sourceStatus": "R/сервис",
+      "screenRefs": "K1",
+      "module": "leaderboard",
+      "acceptance": "Вызовы сервиса отдельно; store/kids gate сохраняется",
+      "screens": [
+        "K1"
+      ],
+      "tasks": [
+        "be1afcd2-294f-46dc-adcb-f06f8b372eae"
+      ],
+      "automatedTests": [],
+      "knownGaps": [
+        "Online leaderboard is not connected; local-only tests cannot close this group."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 26,
+      "requirement": "Недельная лига; compete.ts/net",
+      "source": "compete.ts/net",
+      "sourceStatus": "R/сервис",
+      "screenRefs": "K2",
+      "module": "league",
+      "acceptance": "Период/язык/профиль/ошибка сервиса; без выдуманной таблицы",
+      "screens": [
+        "K2"
+      ],
+      "tasks": [
+        "be1afcd2-294f-46dc-adcb-f06f8b372eae"
+      ],
+      "automatedTests": [],
+      "knownGaps": [
+        "Weekly league is not connected."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 27,
+      "requirement": "Вызовы по ссылке; compete-net.ts",
+      "source": "compete-net.ts",
+      "sourceStatus": "R/сервис",
+      "screenRefs": "K3",
+      "module": "challenges",
+      "acceptance": "Входящая ссылка, неверный/просроченный/отсутствующий вызов",
+      "screens": [
+        "K3"
+      ],
+      "tasks": [
+        "be1afcd2-294f-46dc-adcb-f06f8b372eae"
+      ],
+      "automatedTests": [],
+      "knownGaps": [
+        "Incoming and outgoing challenges are not connected."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 28,
+      "requirement": "Тест печати 1/5/10 минут, цель; main.ts",
+      "source": "main.ts",
+      "sourceStatus": "R",
+      "screenRefs": "E4,E5,E6",
+      "module": "exam",
+      "acceptance": "Countdown, досрочный финиш, net/gross формулы без изменений",
+      "screens": [
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "tasks": [
+        "ea87c138-a414-4a00-8a71-ccaf43ddca60"
+      ],
+      "automatedTests": [
+        "test/exam_parity_test.dart",
+        "test/exam_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 29,
+      "requirement": "Сертификат/печать/публикация; cert.ts/main.ts",
+      "source": "cert.ts/main.ts",
+      "sourceStatus": "R/сервис",
+      "screenRefs": "K4",
+      "module": "certificate",
+      "acceptance": "Публичное имя только разрешённый web/desktop путь",
+      "screens": [
+        "K4"
+      ],
+      "tasks": [
+        "ea87c138-a414-4a00-8a71-ccaf43ddca60"
+      ],
+      "automatedTests": [
+        "test/exam_flow_test.dart"
+      ],
+      "knownGaps": [
+        "Local PNG exists; online certificate registration/public link still needs verification."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 30,
+      "requirement": "История/график/серия/цель/прогноз; stats-store.ts",
+      "source": "stats-store.ts",
+      "sourceStatus": "R",
+      "screenRefs": "F1",
+      "module": "progress",
+      "acceptance": "History/streak/forecast follow the source, including the 300-point history cap; verify time zones and dates.",
+      "screens": [
+        "F1"
+      ],
+      "tasks": [
+        "0d1610d3-5a5b-44b5-bd0d-e1cf62073398"
+      ],
+      "automatedTests": [
+        "test/progress_metrics_test.dart",
+        "test/progress_period_test.dart",
+        "test/legacy_view_test.dart",
+        "test/history_import_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 31,
+      "requirement": "Достижения; achievements.ts",
+      "source": "achievements.ts",
+      "sourceStatus": "R",
+      "screenRefs": "F2",
+      "module": "achievements",
+      "acceptance": "Сохранить реальные badge IDs, критерии и unlocked set",
+      "screens": [
+        "F2"
+      ],
+      "tasks": [
+        "0d1610d3-5a5b-44b5-bd0d-e1cf62073398"
+      ],
+      "automatedTests": [
+        "test/achievements_page_test.dart",
+        "test/progress_metrics_test.dart",
+        "test/legacy_view_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 32,
+      "requirement": "Скрыть текст/звук/voice/block/keyb/heat/hardkeys/bridge",
+      "source": "Скрыть текст/звук/voice/block/keyb/heat/hardkeys/bridge",
+      "sourceStatus": "R",
+      "screenRefs": "F3,F4",
+      "module": "settings",
+      "acceptance": "Каждый старый переключатель работает и сохраняется",
+      "screens": [
+        "F3",
+        "F4"
+      ],
+      "tasks": [
+        "54a5f7a3-e4fa-47e3-b236-18090866e20d"
+      ],
+      "automatedTests": [
+        "test/settings_flow_test.dart",
+        "test/trainer_options_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 33,
+      "requirement": "Метроном 60–200 BPM, тест звука; sound.ts",
+      "source": "sound.ts",
+      "sourceStatus": "R",
+      "screenRefs": "F4",
+      "module": "audio",
+      "acceptance": "Нет звука после выхода/пауз; системные ограничения autoplay",
+      "screens": [
+        "F4"
+      ],
+      "tasks": [
+        "54a5f7a3-e4fa-47e3-b236-18090866e20d"
+      ],
+      "automatedTests": [
+        "test/typefree_sound_test.dart",
+        "test/settings_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 34,
+      "requirement": "Офлайн озвучка RU/EN; voice.ts",
+      "source": "voice.ts",
+      "sourceStatus": "R",
+      "screenRefs": "F4",
+      "module": "voice_samples",
+      "acceptance": "ES/DE/FR/IT/PT не обещать пока нет аудио",
+      "screens": [
+        "F4"
+      ],
+      "tasks": [
+        "54a5f7a3-e4fa-47e3-b236-18090866e20d"
+      ],
+      "automatedTests": [
+        "test/typefree_sound_test.dart",
+        "test/settings_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 35,
+      "requirement": "Тема и профили; profiles.ts,style.css",
+      "source": "profiles.ts,style.css",
+      "sourceStatus": "R",
+      "screenRefs": "A6,I6",
+      "module": "design_system",
+      "acceptance": "Сохранить 3 профиля; dark/light; большой текст — новый P слой",
+      "screens": [
+        "A6",
+        "I6"
+      ],
+      "tasks": [
+        "2fbd9c8e-83a7-4e6a-b5f9-3efd51329772"
+      ],
+      "automatedTests": [
+        "test/appearance_test.dart",
+        "test/settings_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 36,
+      "requirement": "Питомец; pet.ts + общий пакет",
+      "source": "pet.ts + общий пакет",
+      "sourceStatus": "R",
+      "screenRefs": "F4",
+      "module": "mascot_adapter",
+      "acceptance": "Существующий канонический движок/пакет, выключение, события",
+      "screens": [
+        "F4"
+      ],
+      "tasks": [
+        "e820238d-8f28-44ce-8751-6c03a9c8905a"
+      ],
+      "automatedTests": [
+        "test/synapse_panel_test.dart",
+        "test/appearance_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 37,
+      "requirement": "Старый Ник/PIN, регистрация/вход/синк/logout/delete; account.ts",
+      "source": "account.ts",
+      "sourceStatus": "R/сервис",
+      "screenRefs": "K5,K6",
+      "module": "legacy_account_adapter",
+      "acceptance": "Не экспортировать PIN в резервную копию; историю не удалять",
+      "screens": [
+        "K5",
+        "K6"
+      ],
+      "tasks": [
+        "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
+      ],
+      "automatedTests": [],
+      "knownGaps": [
+        "Legacy nickname/PIN registration, login, sync, logout and deletion are not connected."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 38,
+      "requirement": "Объединение истории/рекордов, минимальное bt; account.ts",
+      "source": "account.ts",
+      "sourceStatus": "R",
+      "screenRefs": "K6,F1",
+      "module": "progress_merge",
+      "acceptance": "history union по t; максимум stars, минимум bt, не общая max-функция",
+      "screens": [
+        "K6",
+        "F1"
+      ],
+      "tasks": [
+        "0d1610d3-5a5b-44b5-bd0d-e1cf62073398"
+      ],
+      "automatedTests": [
+        "test/webview_migration_test.dart",
+        "test/storage_transfer_test.dart",
+        "test/history_import_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 39,
+      "requirement": "Новый общий аккаунт/preview/history grant/CAS; cloud-account.ts",
+      "source": "cloud-account.ts",
+      "sourceStatus": "C",
+      "screenRefs": "F5,F6",
+      "module": "ecosystem_account",
+      "acceptance": "LOCAL default; вход ≠ consent; OFF/logout/A→B fences не снимать",
+      "screens": [
+        "F5",
+        "F6"
+      ],
+      "tasks": [
+        "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/account_pages_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 40,
+      "requirement": "Shared deletion native capability; native-account-host.ts",
+      "source": "native-account-host.ts",
+      "sourceStatus": "C",
+      "screenRefs": "F6",
+      "module": "native_account_vault",
+      "acceptance": "Недоступно до принятого native SDK; без фиктивного успешного удаления",
+      "screens": [
+        "F6"
+      ],
+      "tasks": [
+        "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/account_pages_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 41,
+      "requirement": "Session logging/очередь/device isolation; session-log.ts",
+      "source": "session-log.ts",
+      "sourceStatus": "R",
+      "screenRefs": "I3,F6",
+      "module": "session_events",
+      "acceptance": "Проверить существующие условия и намерение consent отдельно; не расширять сбор",
+      "screens": [
+        "I3",
+        "F6"
+      ],
+      "tasks": [
+        "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
+      ],
+      "automatedTests": [],
+      "knownGaps": [
+        "Legacy session logging, device isolation and offline queue need a Dart parity check."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 42,
+      "requirement": "Desktop updater; updater.ts",
+      "source": "updater.ts",
+      "sourceStatus": "R",
+      "screenRefs": "A5/I3",
+      "module": "platform_updates",
+      "acceptance": "Отдельно от AppStore/Play; signing, разрешённый update source",
+      "screens": [
+        "A5",
+        "I3"
+      ],
+      "tasks": [
+        "3ad0dfec-2922-4355-b2fb-df27a5f693a6"
+      ],
+      "automatedTests": [],
+      "knownGaps": [
+        "Flutter desktop updater is not implemented."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 43,
+      "requirement": "Три Шестова скрыты на selector + loader; content.ts",
+      "source": "content.ts",
+      "sourceStatus": "R",
+      "screenRefs": "I1",
+      "module": "content_manifest",
+      "acceptance": "abandon/engRus/letterByLetter не запускаются через старую ссылку/ID",
+      "screens": [
+        "I1"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/content_selection_test.dart",
+        "test/library_page_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 44,
+      "requirement": "Разрешённые runtime наборы; content.ts,classic,raven,ru",
+      "source": "content.ts,classic,raven,ru",
+      "sourceStatus": "R",
+      "screenRefs": "C1",
+      "module": "catalog",
+      "acceptance": "Реальные IDs/хеши/строки/источники; считать из manifest, не из картинки",
+      "screens": [
+        "C1"
+      ],
+      "tasks": [
+        "a254cc2f-42fe-4af4-a7fd-f15c8e6000b7"
+      ],
+      "automatedTests": [
+        "test/content_selection_test.dart",
+        "test/library_page_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 45,
+      "requirement": "Приватный выбор готовых плейлистов автора",
+      "source": "Приватный выбор готовых плейлистов автора",
+      "sourceStatus": "C отдельно",
+      "screenRefs": "I1,I2",
+      "module": "private build-tool",
+      "acceptance": "Только Денис, без публичного route; 803 импорта не включать автоматически",
+      "screens": [
+        "I1",
+        "I2"
+      ],
+      "tasks": [
+        "9ba113a6-76e7-41bf-a77d-d6795880292f"
+      ],
+      "automatedTests": [
+        "test/content_selection_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 46,
+      "requirement": "Author manifest → runtime",
+      "source": "Author manifest → runtime",
+      "sourceStatus": "P/задача9ba113a6",
+      "screenRefs": "I2",
+      "module": "catalog_build_pipeline",
+      "acceptance": "Права/язык/возраст/hash проверены; личные records по IDs сохраняются",
+      "screens": [
+        "I2"
+      ],
+      "tasks": [
+        "9ba113a6-76e7-41bf-a77d-d6795880292f"
+      ],
+      "automatedTests": [
+        "test/content_selection_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 47,
+      "requirement": "Тренер: профиль/одноразовый invite",
+      "source": "Тренер: профиль/одноразовый invite",
+      "sourceStatus": "C local",
+      "screenRefs": "H1,L1,L2",
+      "module": "coaching",
+      "acceptance": "Настоящая auth необходима; lookup по email не даёт доступ",
+      "screens": [
+        "H1",
+        "L1",
+        "L2"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/coach_steps_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 48,
+      "requirement": "Принять/отказать/истёкший invite/три scopes",
+      "source": "Принять/отказать/истёкший invite/три scopes",
+      "sourceStatus": "C local",
+      "screenRefs": "G1,I4,L5",
+      "module": "coaching_consent",
+      "acceptance": "Consent version и TTL; optional metrics/errors по умолчанию OFF",
+      "screens": [
+        "G1",
+        "I4",
+        "L5"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 49,
+      "requirement": "Ученики/группы, изоляция тренеров",
+      "source": "Ученики/группы, изоляция тренеров",
+      "sourceStatus": "C local",
+      "screenRefs": "H1,H4,L3",
+      "module": "coaching_groups",
+      "acceptance": "Чужой ученик/группа недоступны сервером, не только скрыты UI",
+      "screens": [
+        "H1",
+        "H4",
+        "L3"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/coach_steps_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 50,
+      "requirement": "Программа из существующих упражнений, порядок/цель/назначение",
+      "source": "Программа из существующих упражнений, порядок/цель/назначение",
+      "sourceStatus": "C local",
+      "screenRefs": "H2,L4,G3",
+      "module": "programs",
+      "acceptance": "Immutable snapshot/hash; настоящие exercises; одиночное и групповое",
+      "screens": [
+        "H2",
+        "L4",
+        "G3"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_steps_test.dart",
+        "test/coach_bridge_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 51,
+      "requirement": "Реальный запуск назначения, сохранение личной истории",
+      "source": "Реальный запуск назначения, сохранение личной истории",
+      "sourceStatus": "C local",
+      "screenRefs": "G2,G3,G4,G5",
+      "module": "assignment_launcher",
+      "acceptance": "Тот же Dart engine/history, не демо-копия",
+      "screens": [
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/coach_steps_test.dart",
+        "test/practice_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 52,
+      "requirement": "Scoped результаты, идемпотентность, комментарии",
+      "source": "Scoped результаты, идемпотентность, комментарии",
+      "sourceStatus": "C local",
+      "screenRefs": "H3,G5",
+      "module": "coaching_results",
+      "acceptance": "eventId, повтор payload, отсутствие разрешения не выдавать за ноль",
+      "screens": [
+        "H3",
+        "G5"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/coach_projection_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 53,
+      "requirement": "Отмена/замена следующих назначений, сохранение прежних итогов",
+      "source": "Отмена/замена следующих назначений, сохранение прежних итогов",
+      "sourceStatus": "C local",
+      "screenRefs": "H4",
+      "module": "assignments",
+      "acceptance": "Новый ID версии; старые queued submissions отвергаются",
+      "screens": [
+        "H4"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/coach_steps_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 54,
+      "requirement": "Отзыв/offline outbox/завершение сопровождения",
+      "source": "Отзыв/offline outbox/завершение сопровождения",
+      "sourceStatus": "C local",
+      "screenRefs": "G6,L6,I3",
+      "module": "consent_outbox",
+      "acceptance": "Revoke первым; unsent purge; после disconnect ни одного позднего upload",
+      "screens": [
+        "G6",
+        "L6",
+        "I3"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 55,
+      "requirement": "Собственные тексты преподавателя, calendar timezone, 7 языков кабинета",
+      "source": "Собственные тексты преподавателя, calendar timezone, 7 языков кабинета",
+      "sourceStatus": "P",
+      "screenRefs": "H4,G3",
+      "module": "teacher_content/schedule",
+      "acceptance": "Существующие задачи d16dee20/4c2331fb/0507d901, не выдавать за готовые",
+      "screens": [
+        "H4",
+        "G3"
+      ],
+      "tasks": [
+        "c3949022-dea7-470d-a02c-27ee1b9f0112"
+      ],
+      "automatedTests": [
+        "test/coach_bridge_test.dart",
+        "test/coach_steps_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 56,
+      "requirement": "Export/import для Flutter + восстановление после прерывания",
+      "source": "Export/import для Flutter + восстановление после прерывания",
+      "sourceStatus": "P",
+      "screenRefs": "I5,F6",
+      "module": "legacy_migration",
+      "acceptance": "Транзакция/idempotency/hash/backup; старое хранилище остаётся",
+      "screens": [
+        "I5",
+        "F6"
+      ],
+      "tasks": [
+        "3ad0dfec-2922-4355-b2fb-df27a5f693a6"
+      ],
+      "automatedTests": [
+        "test/storage_transfer_test.dart",
+        "test/history_import_test.dart",
+        "test/transfer_page_test.dart",
+        "test/webview_migration_test.dart"
+      ],
+      "knownGaps": [
+        "Automated transfer tests exist; native file dialogs and physical-device update acceptance remain open."
+      ],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 57,
+      "requirement": "Loading/empty/error/no provider/offline/account-switch/delete states",
+      "source": "Loading/empty/error/no provider/offline/account-switch/delete states",
+      "sourceStatus": "R+C+P",
+      "screenRefs": "I3–I5,L5,L6,F6,K6",
+      "module": "shared_state_views",
+      "acceptance": "Локальная практика доступна при недоступном облаке",
+      "screens": [
+        "I3",
+        "I4",
+        "I5",
+        "L5",
+        "L6",
+        "F6",
+        "K6"
+      ],
+      "tasks": [
+        "99f35605-ffcb-4123-a8d0-4dbc8b118e4a"
+      ],
+      "automatedTests": [
+        "test/account_pages_test.dart",
+        "test/coach_bridge_test.dart",
+        "test/transfer_page_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 58,
+      "requirement": "Switchable templates; preview/cancel/apply preserve the active session and data.",
+      "source": "DESIGN_TEMPLATE_REF.md; M4",
+      "sourceStatus": "P",
+      "screenRefs": "M4",
+      "module": "design_system",
+      "acceptance": "All functions remain available in every template; switching preserves session, history, focus and consents.",
+      "screens": [
+        "M4"
+      ],
+      "tasks": [
+        "e0f2dc42-4b77-43dd-b681-aa4862c69f28"
+      ],
+      "automatedTests": [
+        "test/appearance_test.dart",
+        "test/settings_flow_test.dart",
+        "test/practice_flow_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    },
+    {
+      "id": 59,
+      "requirement": "Interactive Synapse in the header with grounded results and lifecycle/accessibility rules.",
+      "source": "DESIGN_TEMPLATE_REF.md; shared Synapse adapter",
+      "sourceStatus": "P",
+      "screenRefs": "B1,B2,B3,M1,M2,M3",
+      "module": "synapse_adapter",
+      "acceptance": "Quiet during typing, one grounded reaction per saved result, disabled/reduced-motion/background behavior.",
+      "screens": [
+        "B1",
+        "B2",
+        "B3",
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "tasks": [
+        "e0f2dc42-4b77-43dd-b681-aa4862c69f28"
+      ],
+      "automatedTests": [
+        "test/synapse_panel_test.dart",
+        "test/result_card_test.dart",
+        "test/appearance_test.dart"
+      ],
+      "knownGaps": [],
+      "functionalStatus": "not_assessed",
+      "nativeStatus": "not_run",
+      "acceptanceStatus": "open"
+    }
+  ],
+  "screens": [
+    {
+      "id": "A1",
+      "name": "Добро пожаловать",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-profiles-f6f57b2/A1-welcome/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "A2",
+      "name": "Сегодня",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-repeat-ea99bf9/A2-today/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "A3",
+      "name": "Практика: все 7 режимов",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/A3-practice/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "A4",
+      "name": "Компаньон",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-companion-d09c1b4/A4-companion/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "A5",
+      "name": "Ещё",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "draft",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/A5-more/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "A6",
+      "name": "Профиль и язык",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-profiles-f6f57b2/A6-profile-language/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "B1",
+      "name": "Тренировка desktop",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/02-v2-synapse.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-decisions-dead7be/B1-trainer-desktop/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "B2",
+      "name": "Полная страница тренажёра web",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/02-v2-synapse.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-decisions-dead7be/B2-trainer-web/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "B3",
+      "name": "Тренажёр landscape / внешняя клавиатура",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/02-v2-synapse.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-decisions-dead7be/B3-trainer-landscape/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "C1",
+      "name": "Библиотека плейлистов",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/03.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/C1-library/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "C2",
+      "name": "Курс печати: карта",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/03.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/C2-course-map/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "C3",
+      "name": "Урок",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/03.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-repeat-ea99bf9/C3-lesson/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "C4",
+      "name": "Результат урока",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/03.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-repeat-ea99bf9/C4-lesson-result/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "C5",
+      "name": "Свой текст",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/03.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-library-course-dc28454/C5-custom-text/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "C6",
+      "name": "Слабые клавиши",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/03.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-weakmap-badb450/C6-weak-keys/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "D1",
+      "name": "Адаптивное AI-обучение",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/04.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-modes-de-b44a6ab/D1-learning/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "D2",
+      "name": "Детский курс: карта",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/04.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-kidsmap-885ca13/D2-kids-map/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "D3",
+      "name": "Детское AI-обучение",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/04.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-font-41dec33/D3-kids-learning/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "D4",
+      "name": "Наизусть: выбор и длина",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/04.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-modes-dj-ec41ca1/D4-memorize-setup/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "D5",
+      "name": "Наизусть: этап / переход",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/04.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-memorize-pass-095b9ef/D5-memorize-run/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "D6",
+      "name": "Память: показ и ввод",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/04.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-kids-memory-b4d36ef/D6-recall-show/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "E1",
+      "name": "Пять дисциплин соревнования",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/05.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/E1-competition/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "E2",
+      "name": "Соревнование: ввод",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/05.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/E2-competition-run/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "E3",
+      "name": "Соревнование: результат",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/05.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/E3-competition-result/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "E4",
+      "name": "Тест печати: параметры",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/05.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/E4-exam-setup/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "E5",
+      "name": "Тест печати: ввод",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/05.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/E5-exam-run/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "E6",
+      "name": "Тест печати: результат",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/05.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-draftfix-4988a11/E6-exam-result/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "F1",
+      "name": "Прогресс / пустое состояние",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/06.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-decisions-dead7be/F1-progress/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "F2",
+      "name": "Достижения",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/06.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-draftfix-4988a11/F2-achievements/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "F3",
+      "name": "Настройки ввода",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/06.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-settings-2e40bf5/F3-input-settings/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "F4",
+      "name": "Звук и оформление",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/06.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-settings-f4-ad81586/F4-sound-appearance/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "F5",
+      "name": "LOCAL / общий аккаунт-кандидат",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/06.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-account-data-30cf3ac/F5-account-local/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "F6",
+      "name": "Данные / согласия / удаление аккаунта",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/06.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-account-data-30cf3ac/F6-data-permissions/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "G1",
+      "name": "Приглашение и согласие",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "G2",
+      "name": "Мои задания",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "G3",
+      "name": "Карточка задания",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "G4",
+      "name": "Настоящее упражнение назначения",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "G5",
+      "name": "Результат / ожидание сети / отзыв",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "G6",
+      "name": "Мой тренер / отключение",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "H1",
+      "name": "Преподаватель: ученики / invite",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "H2",
+      "name": "Программа из плейлистов",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "H3",
+      "name": "Разрешённый отчёт / комментарий",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "H4",
+      "name": "Группы / отмена / замена назначения",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "I1",
+      "name": "Приватные плейлисты автора",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-author2-f4917db/I1-author-playlists/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "I2",
+      "name": "Просмотр плейлиста / релизный список",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-author4-e974aa1/I2-playlist-preview/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "I3",
+      "name": "Backend недоступен, LOCAL работает",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "draft",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-transfer-8e165b3/I3-backend-offline/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "I4",
+      "name": "Просроченный код",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "I5",
+      "name": "Flutter импорт: прерывание / повтор",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-transfer-8e165b3/I5-transfer/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "I6",
+      "name": "Светлая тема / доступность",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-repeat-ea99bf9/I6-light-practice/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "J1",
+      "name": "Поток",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/10.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-modes-009977a/J1-flow/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "J2",
+      "name": "Только цифры",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/10.png",
+      "tasks": [
+        "e602a588-2f18-4643-8e24-b0a7f0680565"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-modes-009977a/J2-digits/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "J3",
+      "name": "Детский урок: итог / перерыв",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/10.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-kids-memory-b4d36ef/J3-kids-result/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "J4",
+      "name": "Наизусть: финал",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/10.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-results-9883ec9/J4-memorize-final/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "J5",
+      "name": "Память: старт",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/10.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-header-a814c43/J5-recall-setup/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "J6",
+      "name": "Память: итог",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/10.png",
+      "tasks": [
+        "51793c0f-5f8f-4456-a83f-53a9a82e1f46"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-fixes-0f22554/J6-recall-result/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "K1",
+      "name": "Рейтинг",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "K2",
+      "name": "Недельная лига",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "K3",
+      "name": "Вызов / повтор / ошибка загрузки",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "K4",
+      "name": "Сертификат",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-account-data-30cf3ac/K4-certificate/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "K5",
+      "name": "Старый аккаунт: регистрация",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "K6",
+      "name": "Старый аккаунт: sync/logout/delete",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "L1",
+      "name": "Создать профиль преподавателя",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "L2",
+      "name": "Приглашение / перевыпуск",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "L3",
+      "name": "Создать группу / выбрать учеников",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "L4",
+      "name": "Назначение ученику / группе",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "L5",
+      "name": "Отказ / истёкший код",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "L6",
+      "name": "Завершение сопровождения / revoke",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+      "tasks": [
+        "0b753b64-ee0d-45d5-857f-b3d38d37d504"
+      ],
+      "designSelfStatus": "not_packaged",
+      "latestEvidence": null,
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "M1",
+      "name": "Практика с лицом Синапса сверху",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/13-synapse-templates.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-font-41dec33/M1-practice-face/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "M2",
+      "name": "Панель помощника",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/13-synapse-templates.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-synapse-1e11624/M2-synapse-panel/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "M3",
+      "name": "Реакция на фактический результат",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/13-synapse-templates.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261029-decisions-dead7be/M3-result/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    },
+    {
+      "id": "M4",
+      "name": "Оформление и настройки",
+      "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/13-synapse-templates.png",
+      "tasks": [
+        "ca052f2f-c11a-4160-a581-8e97a4430357"
+      ],
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261028-synapse-1e11624/M4-appearance/REPORT.md",
+      "evidenceAppliesToCurrentSource": false,
+      "denisAcceptance": "not_accepted",
+      "functionalStatus": "not_assessed"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "flutter-test-cfb366c",
+      "sourceCommit": "cfb366cd09d0aadb83e495a1ec66bd3ba1a27ae1",
+      "command": "flutter test",
+      "status": "pass",
+      "checkedAt": "2026-11-16T18:09:35+05:00",
+      "summary": "294 tests passed on the untouched Flutter source baseline.",
+      "evidence": "docs/parity-evidence/cfb366c/flutter-test-analyze.txt"
+    },
+    {
+      "runId": "flutter-analyze-cfb366c",
+      "sourceCommit": "cfb366cd09d0aadb83e495a1ec66bd3ba1a27ae1",
+      "command": "flutter analyze",
+      "status": "fail",
+      "checkedAt": "2026-11-16T18:09:35+05:00",
+      "summary": "13 analyzer issues: 12 info and 1 warning, including an unused test import.",
+      "evidence": "docs/parity-evidence/cfb366c/flutter-test-analyze.txt"
+    }
+  ]
+}

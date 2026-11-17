@@ -1,0 +1,7 @@
+01:10 +335: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/digits_toggle_test.dart: older numeric preference can return to a text bank after restart
+01:10 +336: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: A6 profile, language and theme change from «Профиль и язык»
+01:10 +337: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/digits_toggle_test.dart: digits off restores the previous text bank
+01:11 +338: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: settings pages fit 320 px in seven languages at 100% and 200% text
+01:15 +339: All tests passed!
+---
+2026-11-17T19:21:52Z

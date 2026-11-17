@@ -1,0 +1,97 @@
+{
+  "screen": "H4-group-assignments",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "60265c5",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+    "sha256": "4b45c5b2d9fb6ef5ab7fa3202a0c4f699e465ce2c47179ff9dbae66e7f98316d",
+    "cropXYXY": [
+      760,
+      600,
+      1220,
+      890
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 2.5435
+  },
+  "actual": {
+    "sha256": "ac8c0471d287b3b847b6b37d9db26477a691b519fe1449a42101db01bea40c3d",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=7; управление назначениями и группой"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 738
+  },
+  "rows": [
+    [
+      "Шапка",
+      "Группа + количество учеников",
+      "TeacherCabinetV2",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Ученики и программы",
+      "Таблица: ученик, программа, прогресс",
+      "Список заданий",
+      "мобильная компоновка",
+      "—",
+      "fake stand server",
+      "PASS"
+    ],
+    [
+      "Назначенные программы",
+      "Вкладка назначенных программ",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Действия",
+      "Отмена / замена назначения",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "5ee52ec756f910ec09d58d8704f35c103a3a44f3e169872b9fae6f9937c9dbbc",
+    "overlay-50.png": "b4e406b75d595e35cea17ae6f3c73010a4071eaa978c019a8f3738069ba68559",
+    "comparison-panel.png": "ac75e1cb0f261411177ea7a0355513d23f89c0c19ea40d77a1f8734c5070a8af"
+  }
+}

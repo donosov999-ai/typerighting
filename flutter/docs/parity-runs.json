@@ -520,5 +520,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured H3 student report via coach_preview stand on the iOS simulator.",
     "evidence": "design-acceptance/20261117-current-095b044/H3-student-report/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-60265c5",
+    "sourceCommit": "60265c59982ab9ec91276bf11725a5490820b135",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:21:52Z",
+    "summary": "339 tests passed after adding the H4 capture helper and design-acceptance package.",
+    "evidence": "docs/parity-evidence/60265c5/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-60265c5",
+    "sourceCommit": "60265c59982ab9ec91276bf11725a5490820b135",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:21:52Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/60265c5/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-h4-capture-60265c5",
+    "sourceCommit": "60265c59982ab9ec91276bf11725a5490820b135",
+    "command": "flutter test integration_test/h4_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --dart-define=COACH_SCREEN=7 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:21:52Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured H4 group assignments via coach_preview stand on the iOS simulator.",
+    "evidence": "design-acceptance/20261117-current-60265c5/H4-group-assignments/REPORT.md"
   }
 ]

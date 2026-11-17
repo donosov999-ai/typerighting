@@ -1,0 +1,115 @@
+{
+  "screen": "G2-student-assignments",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "7d29c73",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+    "sha256": "e7b9e433cd73d29f8e64ea949e14880e33b0cc3eabecfb0baf325d4ce83e9fda",
+    "cropXYXY": [
+      510,
+      90,
+      860,
+      590
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.3429
+  },
+  "actual": {
+    "sha256": "6254eb4c3d1a1cfa0c0c71c91a74465b0620914dfb07931b8804ea8b31b40de2",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=8; Мои задания ученика"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1671
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Мои задания» + тренер",
+      "StudentAssignmentsPanel",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Текущая программа",
+      "Название + прогресс",
+      "Данные из _StandServer",
+      "—",
+      "—",
+      "fake stand server",
+      "PASS"
+    ],
+    [
+      "Следующее задание",
+      "Название, список, время, кнопка «Перейти к заданию»",
+      "Карточка задания",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Комментарий тренера",
+      "Текст комментария",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Офлайн-доступ",
+      "«Доступно офлайн»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Нижний тулбар",
+      "Сегодня / Практика / Прогресс / Ещё",
+      "Coach frame bottom bar",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "f4e1f6f618c9cd957a4962970a98718e357b7f3de067d43bf3ab30cafc240a52",
+    "overlay-50.png": "56091670c0699a1aaad3c78b4a9d7189bd30482efaa3290f86c2fc74a601090e",
+    "comparison-panel.png": "298f045fdea148fa3ae0e1065d061d2b257aa3cdce0e4d2363e6b5b297fdc9ec"
+  }
+}

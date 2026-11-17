@@ -1,0 +1,88 @@
+{
+  "screen": "K2-weekly-league",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "55257f6",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [
+      540,
+      30,
+      865,
+      385
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.6
+  },
+  "actual": {
+    "sha256": "05d9c705eca4ca9a958bb2224d37f31beee4922da1f651aef57397e85ad2035d",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Соревнование → Лига; fake league board, 7 строк"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1278
+  },
+  "rows": [
+    [
+      "Шапка и навигация",
+      "TypeFree + вкладки",
+      "AppBar «Соревнование» + NavigationBar",
+      "мобильная компоновка",
+      "—",
+      "адаптивный layout",
+      "PASS"
+    ],
+    [
+      "Заголовок",
+      "«Недельная лига» + пояснение",
+      "onlineTitle из tr('comp.league')",
+      "формулировка/пояснение",
+      "—",
+      "значения словаря; live-provider приёмка не закрыта",
+      "открыто"
+    ],
+    [
+      "Карточки лиги",
+      "Медали, аватары, ник, WPM, точность, упражнения",
+      "ListTile: rank, nick, WPM, accuracy",
+      "нет медалей/аватаров/упражнений",
+      "—",
+      "мобильный ListTile; данные из fake transport",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "230c07b459df50c3adc8fef3a170b2878ef1ecbfb7522c7fa235aaf1e5208d0d",
+    "overlay-50.png": "fdcdfc089f8f819e5fb7fae5cec133eaf203b2f19edb4bb69dc3203c64b7eaa9",
+    "comparison-panel.png": "687bea936ae0ec2f23f3ee8391e83e10d9dfe408f28dd871bed3607aea427950"
+  }
+}

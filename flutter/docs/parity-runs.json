@@ -259,5 +259,34 @@
     "checkedAt": "2026-11-17T17:38:05Z",
     "summary": "No analyzer issues.",
     "evidence": "docs/parity-evidence/58f605f/flutter-analyze.txt"
+  },
+  {
+    "runId": "flutter-test-55257f6",
+    "sourceCommit": "55257f6b33eda58dbe881aaf5a787f28b895cc6f",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:07:45Z",
+    "summary": "339 tests passed after adding K1/K2 capture helpers and design-acceptance packages.",
+    "evidence": "docs/parity-evidence/55257f6/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-55257f6",
+    "sourceCommit": "55257f6b33eda58dbe881aaf5a787f28b895cc6f",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:07:45Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/55257f6/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-k1-k2-capture-55257f6",
+    "sourceCommit": "55257f6b33eda58dbe881aaf5a787f28b895cc6f",
+    "command": "flutter test integration_test/k1_k2_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:07:45Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured K1 leaderboard and K2 weekly league on the iOS simulator with fake online transports.",
+    "evidence": "design-acceptance/20261117-current-55257f6/K1-leaderboard/REPORT.md"
   }
 ]

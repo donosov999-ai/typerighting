@@ -1,0 +1,88 @@
+{
+  "screen": "K1-leaderboard",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "55257f6",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [
+      30,
+      30,
+      355,
+      385
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.6
+  },
+  "actual": {
+    "sha256": "3571ebdcaa8d3428a122f8477ae6ee4d3684471648adfaf1393cf13a8c800138",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Соревнование → Рейтинг; fake leaderboard, 10 строк"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1278
+  },
+  "rows": [
+    [
+      "Шапка и навигация",
+      "TypeFree + вкладки Сегодня/Практика/Прогресс/Ещё",
+      "AppBar «Соревнование» + NavigationBar",
+      "мобильная компоновка",
+      "—",
+      "адаптивный layout; reference — desktop mockup",
+      "PASS"
+    ],
+    [
+      "Заголовок",
+      "«Общий рейтинг» + пояснение",
+      "onlineTitle из tr('comp.leaderboard')",
+      "формулировка/пояснение",
+      "—",
+      "значения словаря; live-provider приёмка не закрыта",
+      "открыто"
+    ],
+    [
+      "Список рейтинга",
+      "Таблица: #, аватар, ник, скорость, точность, упражнения",
+      "ListTile: rank, name, WPM, accuracy",
+      "нет аватаров/упражнений",
+      "—",
+      "мобильный ListTile; данные из fake transport",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "bf823ba832b7cb00bd08a51b0e7854757d16873ce42304ff7ebd6e0c199934ce",
+    "overlay-50.png": "66508b917546ee25b84a08c6576aa85fcf6a38b013583238f0c90962e1783c52",
+    "comparison-panel.png": "a8fe8c8f7a0f0ae843847b74dba217cc45c2d759e7c99dcf4f8d1d70c61cba6d"
+  }
+}

@@ -2477,6 +2477,28 @@
       "checkedAt": "2026-11-16T23:59:00+05:00",
       "summary": "320 tests passed in the repeated full suite. The first run's warm-up timing failure passed separately before the repeated full suite.",
       "evidence": "docs/parity-evidence/0ac4a828d14c11e7b236cca9a267f51293651648/flutter-test.txt"
+    },
+    {
+      "runId": "ios-startup-probe-d51aa88",
+      "sourceCommit": "d51aa88",
+      "command": "flutter test integration_test/ios_startup_probe_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+      "status": "pass",
+      "checkedAt": "2026-11-17T10:06:45+05:00",
+      "platform": "ios-simulator",
+      "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+      "summary": "Native store, secure credential read and bounded main() entry passed.",
+      "evidence": "docs/parity-evidence/d51aa88/ios-startup-probe.txt"
+    },
+    {
+      "runId": "ios-smoke-d51aa88",
+      "sourceCommit": "d51aa88",
+      "command": "flutter test integration_test/ios_smoke_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+      "status": "pass",
+      "checkedAt": "2026-11-17T10:06:45+05:00",
+      "platform": "ios-simulator",
+      "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+      "summary": "First run, native profile persistence, trainer navigation and three typed keys passed with 100% accuracy. Not a physical-device result.",
+      "evidence": "docs/parity-evidence/d51aa88/ios-smoke.txt"
     }
   ]
 }

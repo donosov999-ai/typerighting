@@ -1,0 +1,106 @@
+{
+  "screen": "G5-practice-result",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "15324cf",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+    "sha256": "e7b9e433cd73d29f8e64ea949e14880e33b0cc3eabecfb0baf325d4ce83e9fda",
+    "cropXYXY": [
+      510,
+      600,
+      860,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.3429
+  },
+  "actual": {
+    "sha256": "38e41f9acb4c3a925124df1832fb875474a5cf8c8ec02d60f38ea4d63a77d159",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Практика завершена: ResultCard, сохранено на устройстве"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1337
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Результат»",
+      "ResultCard",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Скорость и точность",
+      "WPM + точность",
+      "Статистика результата",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Сохранение",
+      "«Сохранено на устройстве»",
+      "Статус сохранения",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Ожидание сети",
+      "«Передача ожидает сети»",
+      "—",
+      "не показано",
+      "—",
+      "offline queue не активирована в capture",
+      "открыто"
+    ],
+    [
+      "Комментарий тренера",
+      "«Комментарий от Анны»",
+      "—",
+      "не показано",
+      "—",
+      "coach не подключён в capture",
+      "открыто"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "cdf1e008a7fcdb565e1c124d8fb2cf9621badb09dde797bccef52725e52f070b",
+    "overlay-50.png": "089fcfae870fb7f66d6c959c7627f37c3a29ecd121c32326bb588054478af2a8",
+    "comparison-panel.png": "4ec866e080766455549bca492e384f6739d6bbeaa0a94b74c1e12cb474b2ac16"
+  }
+}

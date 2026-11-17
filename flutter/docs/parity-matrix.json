@@ -2014,8 +2014,8 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "not_packaged",
-      "latestEvidence": null,
+      "designSelfStatus": "draft",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-15324cf/G5-practice-result/REPORT.md",
       "evidenceAppliesToCurrentSource": false,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"

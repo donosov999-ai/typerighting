@@ -1,6 +1,6 @@
 {
   "_": "Причины отсутствия пакета сравнения; актуализировано 17.11.2026 для integration-ветки Kimi. Читает tool/acceptance/index.py. Убрать строку, когда появится пакет.",
-  "G": "Кабинет ученика перенесён в Flutter: lib/coach_preview.dart и coach_steps_test.dart/coach_bridge_test.dart. G1–G4, G6 пакеты добавлены; G5 нужен актуальный пакет reference/actual. Это не приёмка live-provider сценария.",
+  "G": "Кабинет ученика перенесён в Flutter: lib/coach_preview.dart и coach_steps_test.dart/coach_bridge_test.dart. G1–G6 пакеты добавлены. Это не приёмка live-provider сценария.",
   "H": "Кабинет преподавателя перенесён в Flutter: lib/coach_preview.dart и coach_steps_test.dart/coach_bridge_test.dart. H1–H4 пакеты добавлены. Это не приёмка live-provider сценария.",
   "L": "Создание профиля преподавателя, приглашения, группы и отзыв перенесены в Flutter. L1–L6 пакеты добавлены. Отдельная live-provider приёмка не выполнена.",
   "I4": "Просроченный код приглашения реализован в Flutter; нужен актуальный пакет reference/actual и отдельная live-provider приёмка.",

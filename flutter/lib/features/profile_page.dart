@@ -246,6 +246,7 @@ class ProfileCards extends StatelessWidget {
     children: [
       for (final id in profileIds)
         _Option(
+          key: ValueKey('profile-$id'),
           selected: selected == id,
           label: tr('profile.$id'),
           onTap: onPick == null ? null : () => onPick!(id),
@@ -331,6 +332,7 @@ class _Grid extends StatelessWidget {
 /// Selectable card: accent border and a check badge when chosen.
 class _Option extends StatelessWidget {
   const _Option({
+    super.key,
     required this.selected,
     required this.label,
     required this.onTap,
@@ -588,6 +590,7 @@ class _WelcomePageState extends State<WelcomePage> {
                     ),
                     const SizedBox(height: 16),
                     FilledButton(
+                      key: const ValueKey('welcome-continue'),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size.fromHeight(48),
                       ),

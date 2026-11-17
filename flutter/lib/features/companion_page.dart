@@ -81,6 +81,7 @@ class CompanionPage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
+              key: const ValueKey('companion-trainer'),
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(48),
               ),

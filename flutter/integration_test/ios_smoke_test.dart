@@ -3,6 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
 import 'package:typefree_flutter_foundation/data/platform_store.dart';
+import 'package:typefree_flutter_foundation/features/companion_page.dart';
+import 'package:typefree_flutter_foundation/features/library_page.dart';
+import 'package:typefree_flutter_foundation/features/profile_page.dart';
+import 'package:typefree_flutter_foundation/features/settings_pages.dart';
 import 'package:typefree_flutter_foundation/main.dart' as app;
 
 /// Real-device smoke (iOS simulator / Android emulator): the real main() with
@@ -18,10 +22,10 @@ void main() {
     await app.main();
     await _settle(tester, 3);
 
-    if (find.text('Продолжить').evaluate().isNotEmpty) {
-      await tester.tap(find.text('Классический'));
+    if (find.byType(WelcomePage).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('profile-m')));
       await _settle(tester, 1);
-      await tester.tap(find.widgetWithText(FilledButton, 'Продолжить'));
+      await tester.tap(find.byKey(const ValueKey('welcome-continue')));
       await _settle(tester, 1);
     }
 
@@ -31,23 +35,29 @@ void main() {
     expect((reread.data['prefs'] as Map)['profile'], 'm');
     expect(app.needsWelcome(reread.data), false);
 
-    // A phone without a hardware keyboard opens the companion first (source
-    // rule); «Всё равно открыть тренажёр →» goes to the trainer anyway.
-    final anyway = find.text('Всё равно открыть тренажёр →');
-    if (anyway.evaluate().isNotEmpty) {
-      await tester.tap(anyway);
+    if (find.byType(CompanionPage).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('companion-trainer')));
+      await _settle(tester, 1);
+    } else if (find.byType(NavTile).evaluate().isNotEmpty) {
+      await tester.tap(find.byType(NavTile).first);
+      await _settle(tester, 1);
+    } else if (find.byType(NavigationBar).evaluate().isNotEmpty) {
+      await tester.tap(find.byType(NavigationDestination).at(1));
+      await _settle(tester, 1);
+      await tester.tap(find.byType(NavTile).first);
       await _settle(tester, 1);
     }
-    // A device with a hardware keyboard starts on «Сегодня»: go to the menu.
-    if (find.text('Тренировка').evaluate().isEmpty) {
-      await tester.tap(find.text('Практика').last);
+    if (find.byType(LibraryPage).evaluate().isNotEmpty) {
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(LibraryPage),
+              matching: find.byType(InkWell),
+            )
+            .first,
+      );
       await _settle(tester, 1);
     }
-    // Practice menu → «Тренировка» → library card «Русские слова».
-    await tester.tap(find.text('Тренировка').first);
-    await _settle(tester, 1);
-    await tester.tap(find.textContaining('Частые слова').first);
-    await _settle(tester, 1);
     final input = find.byKey(const ValueKey('practice-input'));
     expect(input, findsOneWidget);
     // Type the first three expected keys one by one, as a person does (the

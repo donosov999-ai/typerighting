@@ -1,0 +1,11 @@
+00:00 +0: loading /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/integration_test/ios_origin_diagnostic_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           14,4s
+00:00 +0: read timeout before import starts keeps retry available
+00:00 +1: failed migration write opens app and leaves retry available
+00:00 +2: migration does not launch app while an import write is pending
+00:05 +3: actual migration gate finishes and records read
+00:08 +4: iOS WebView reports whether the old origin is readable
+migration-origin diagnostic: received=true
+00:08 +5: (tearDownAll)
+00:09 +5: All tests passed!

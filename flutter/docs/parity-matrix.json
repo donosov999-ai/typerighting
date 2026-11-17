@@ -2551,6 +2551,28 @@
       "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
       "summary": "All eight modes opened, started and advanced with real typed input: practice, course, learn, compete, memorize, recall, exam, kids.",
       "evidence": "docs/parity-evidence/111e52c/ios-all-modes.txt"
+    },
+    {
+      "runId": "ios-migration-a7a971b",
+      "sourceCommit": "a7a971b",
+      "command": "flutter test integration_test/ios_origin_diagnostic_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:14:00+05:00",
+      "platform": "ios-simulator",
+      "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+      "summary": "Five migration diagnostics passed: read timeout, write failure, pending write, real gate and old-origin WebView read. Synthetic data, not a physical same-ID update.",
+      "evidence": "docs/parity-evidence/a7a971b/ios-migration.txt"
+    },
+    {
+      "runId": "android-migration-a7a971b",
+      "sourceCommit": "a7a971b",
+      "command": "flutter test integration_test/android_origin_diagnostic_test.dart -d emulator-5600",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:14:00+05:00",
+      "platform": "android-emulator",
+      "device": "typefree_phone / emulator-5600 / Android 16 API 36",
+      "summary": "Five migration diagnostics passed: read timeout, write failure, pending write, real gate and old-origin WebView read. Synthetic data, not a physical same-ID update.",
+      "evidence": "docs/parity-evidence/a7a971b/android-migration.txt"
     }
   ]
 }

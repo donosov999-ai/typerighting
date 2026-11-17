@@ -67,5 +67,15 @@
     "checkedAt": "2026-11-17T13:38:50+05:00",
     "summary": "335 tests passed in the complete suite with moderate concurrency.",
     "evidence": "docs/parity-evidence/b10006c/flutter-test.txt"
+  },
+  {
+    "runId": "web-build-acbdbac",
+    "sourceCommit": "acbdbac38b7362503a5dea68bb9e12aa5beca293",
+    "command": "flutter build web --no-web-resources-cdn",
+    "status": "pass",
+    "checkedAt": "2026-11-17T13:42:47+05:00",
+    "platform": "web",
+    "summary": "Release web build passed after conditional FFI isolation; MaterialIcons and CupertinoIcons assets were bundled.",
+    "evidence": "docs/parity-evidence/acbdbac/web-build.txt"
   }
 ]

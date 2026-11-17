@@ -2,6 +2,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -181,6 +182,23 @@ def build_functions(coverage):
     return functions
 
 
+def evidence_is_current(path):
+    if not path:
+        return False
+    manifest_path = Path(path).parent / 'manifest.json'
+    if not manifest_path.is_file():
+        return False
+    source = json.loads(manifest_path.read_text()).get('sourceCommit')
+    if not source:
+        return False
+    result = subprocess.run(
+        ['git', 'diff', '--quiet', source, '--', 'lib', 'assets', 'pubspec.yaml', 'pubspec.lock'],
+        cwd=ROOT,
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
 def build_screens(coverage):
     atlas_path = REFERENCE / 'SCREEN_ATLAS.md'
     atlas = []
@@ -219,7 +237,9 @@ def build_screens(coverage):
             'tasks': [coverage['screenTasks'][sid]],
             'designSelfStatus': status,
             'latestEvidence': str(DOCS.parent / 'design-acceptance' / link.group(1)) if link else None,
-            'evidenceAppliesToCurrentSource': False,
+            'evidenceAppliesToCurrentSource': evidence_is_current(
+                str(DOCS.parent / 'design-acceptance' / link.group(1)) if link else None,
+            ),
             'denisAcceptance': 'not_accepted',
             'functionalStatus': 'not_assessed',
         })
@@ -266,7 +286,8 @@ def build():
               '| ID | Состояние | Самопроверка дизайна | Текущий исходник | Приёмка Дениса |',
               '|---|---|---|---|---|']
     for item in data['screens']:
-        lines.append(f"| {item['id']} | {item['name']} | {item['designSelfStatus']} | evidence stale/not current | not accepted |")
+        current = 'current' if item['evidenceAppliesToCurrentSource'] else 'stale/not current'
+        lines.append(f"| {item['id']} | {item['name']} | {item['designSelfStatus']} | {current} | not accepted |")
     REPORT.write_text('\n'.join(lines) + '\n')
     verify()
 

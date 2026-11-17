@@ -2300,9 +2300,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "not_packaged",
-      "latestEvidence": null,
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "draft",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-acbdbac/K5-legacy-account/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },

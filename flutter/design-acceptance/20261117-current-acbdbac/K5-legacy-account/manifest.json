@@ -1,0 +1,17 @@
+{
+  "screen": "K5-legacy-account",
+  "status": "черновик — мобильная компоновка отличается от desktop reference",
+  "sourceCommit": "acbdbac38b7362503a5dea68bb9e12aa5beca293",
+  "platform": "flutter-web release in Kimi Code built-in browser",
+  "device": "responsive 390x844 requested; 332x717 CSS viewport reported by browser",
+  "dpr": 2,
+  "language": "ru",
+  "profile": "m",
+  "theme": "system/light",
+  "textScale": 1,
+  "reference": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png#K5",
+  "actual": "actual.png",
+  "sideBySide": "comparison-panel.png",
+  "overlay": "overlay.png",
+  "denisAcceptance": "not_accepted"
+}

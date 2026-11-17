@@ -51,3 +51,4 @@
 - E5 · готово к согласованию · 20261028-header-a814c43/E5-exam-run
 - E6 · готово к согласованию · 20261028-draftfix-4988a11/E6-exam-result
 - K4 · готово к согласованию · 20261028-account-data-30cf3ac/K4-certificate
+- K5 · черновик — мобильная компоновка отличается от desktop reference · 20261117-current-acbdbac/K5-legacy-account

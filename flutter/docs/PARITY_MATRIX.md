@@ -80,74 +80,74 @@
 
 | ID | Состояние | Самопроверка дизайна | Текущий исходник | Приёмка Дениса |
 |---|---|---|---|---|
-| A1 | Добро пожаловать | ready_for_review | evidence stale/not current | not accepted |
-| A2 | Сегодня | ready_for_review | evidence stale/not current | not accepted |
-| A3 | Практика: все 7 режимов | ready_for_review | evidence stale/not current | not accepted |
-| A4 | Компаньон | ready_for_review | evidence stale/not current | not accepted |
-| A5 | Ещё | draft | evidence stale/not current | not accepted |
-| A6 | Профиль и язык | ready_for_review | evidence stale/not current | not accepted |
-| B1 | Тренировка desktop | ready_for_review | evidence stale/not current | not accepted |
-| B2 | Полная страница тренажёра web | ready_for_review | evidence stale/not current | not accepted |
-| B3 | Тренажёр landscape / внешняя клавиатура | ready_for_review | evidence stale/not current | not accepted |
-| C1 | Библиотека плейлистов | ready_for_review | evidence stale/not current | not accepted |
-| C2 | Курс печати: карта | ready_for_review | evidence stale/not current | not accepted |
-| C3 | Урок | ready_for_review | evidence stale/not current | not accepted |
-| C4 | Результат урока | ready_for_review | evidence stale/not current | not accepted |
-| C5 | Свой текст | ready_for_review | evidence stale/not current | not accepted |
-| C6 | Слабые клавиши | ready_for_review | evidence stale/not current | not accepted |
-| D1 | Адаптивное AI-обучение | ready_for_review | evidence stale/not current | not accepted |
-| D2 | Детский курс: карта | ready_for_review | evidence stale/not current | not accepted |
-| D3 | Детское AI-обучение | ready_for_review | evidence stale/not current | not accepted |
-| D4 | Наизусть: выбор и длина | ready_for_review | evidence stale/not current | not accepted |
-| D5 | Наизусть: этап / переход | ready_for_review | evidence stale/not current | not accepted |
-| D6 | Память: показ и ввод | ready_for_review | evidence stale/not current | not accepted |
-| E1 | Пять дисциплин соревнования | ready_for_review | evidence stale/not current | not accepted |
-| E2 | Соревнование: ввод | ready_for_review | evidence stale/not current | not accepted |
-| E3 | Соревнование: результат | ready_for_review | evidence stale/not current | not accepted |
-| E4 | Тест печати: параметры | ready_for_review | evidence stale/not current | not accepted |
-| E5 | Тест печати: ввод | ready_for_review | evidence stale/not current | not accepted |
-| E6 | Тест печати: результат | ready_for_review | evidence stale/not current | not accepted |
-| F1 | Прогресс / пустое состояние | ready_for_review | evidence stale/not current | not accepted |
-| F2 | Достижения | ready_for_review | evidence stale/not current | not accepted |
-| F3 | Настройки ввода | ready_for_review | evidence stale/not current | not accepted |
-| F4 | Звук и оформление | ready_for_review | evidence stale/not current | not accepted |
-| F5 | LOCAL / общий аккаунт-кандидат | ready_for_review | evidence stale/not current | not accepted |
-| F6 | Данные / согласия / удаление аккаунта | ready_for_review | evidence stale/not current | not accepted |
-| G1 | Приглашение и согласие | not_packaged | evidence stale/not current | not accepted |
-| G2 | Мои задания | not_packaged | evidence stale/not current | not accepted |
-| G3 | Карточка задания | not_packaged | evidence stale/not current | not accepted |
-| G4 | Настоящее упражнение назначения | not_packaged | evidence stale/not current | not accepted |
-| G5 | Результат / ожидание сети / отзыв | not_packaged | evidence stale/not current | not accepted |
-| G6 | Мой тренер / отключение | not_packaged | evidence stale/not current | not accepted |
-| H1 | Преподаватель: ученики / invite | not_packaged | evidence stale/not current | not accepted |
-| H2 | Программа из плейлистов | not_packaged | evidence stale/not current | not accepted |
-| H3 | Разрешённый отчёт / комментарий | not_packaged | evidence stale/not current | not accepted |
-| H4 | Группы / отмена / замена назначения | not_packaged | evidence stale/not current | not accepted |
-| I1 | Приватные плейлисты автора | ready_for_review | evidence stale/not current | not accepted |
-| I2 | Просмотр плейлиста / релизный список | ready_for_review | evidence stale/not current | not accepted |
-| I3 | Backend недоступен, LOCAL работает | draft | evidence stale/not current | not accepted |
-| I4 | Просроченный код | not_packaged | evidence stale/not current | not accepted |
-| I5 | Flutter импорт: прерывание / повтор | ready_for_review | evidence stale/not current | not accepted |
-| I6 | Светлая тема / доступность | ready_for_review | evidence stale/not current | not accepted |
-| J1 | Поток | ready_for_review | evidence stale/not current | not accepted |
-| J2 | Только цифры | ready_for_review | evidence stale/not current | not accepted |
-| J3 | Детский урок: итог / перерыв | ready_for_review | evidence stale/not current | not accepted |
-| J4 | Наизусть: финал | ready_for_review | evidence stale/not current | not accepted |
-| J5 | Память: старт | ready_for_review | evidence stale/not current | not accepted |
-| J6 | Память: итог | ready_for_review | evidence stale/not current | not accepted |
-| K1 | Рейтинг | not_packaged | evidence stale/not current | not accepted |
-| K2 | Недельная лига | not_packaged | evidence stale/not current | not accepted |
-| K3 | Вызов / повтор / ошибка загрузки | not_packaged | evidence stale/not current | not accepted |
-| K4 | Сертификат | ready_for_review | evidence stale/not current | not accepted |
-| K5 | Старый аккаунт: регистрация | not_packaged | evidence stale/not current | not accepted |
-| K6 | Старый аккаунт: sync/logout/delete | not_packaged | evidence stale/not current | not accepted |
-| L1 | Создать профиль преподавателя | not_packaged | evidence stale/not current | not accepted |
-| L2 | Приглашение / перевыпуск | not_packaged | evidence stale/not current | not accepted |
-| L3 | Создать группу / выбрать учеников | not_packaged | evidence stale/not current | not accepted |
-| L4 | Назначение ученику / группе | not_packaged | evidence stale/not current | not accepted |
-| L5 | Отказ / истёкший код | not_packaged | evidence stale/not current | not accepted |
-| L6 | Завершение сопровождения / revoke | not_packaged | evidence stale/not current | not accepted |
-| M1 | Практика с лицом Синапса сверху | ready_for_review | evidence stale/not current | not accepted |
-| M2 | Панель помощника | ready_for_review | evidence stale/not current | not accepted |
-| M3 | Реакция на фактический результат | ready_for_review | evidence stale/not current | not accepted |
-| M4 | Оформление и настройки | ready_for_review | evidence stale/not current | not accepted |
+| A1 | Добро пожаловать | ready_for_review | stale/not current | not accepted |
+| A2 | Сегодня | ready_for_review | stale/not current | not accepted |
+| A3 | Практика: все 7 режимов | ready_for_review | stale/not current | not accepted |
+| A4 | Компаньон | ready_for_review | stale/not current | not accepted |
+| A5 | Ещё | draft | stale/not current | not accepted |
+| A6 | Профиль и язык | ready_for_review | stale/not current | not accepted |
+| B1 | Тренировка desktop | ready_for_review | stale/not current | not accepted |
+| B2 | Полная страница тренажёра web | ready_for_review | stale/not current | not accepted |
+| B3 | Тренажёр landscape / внешняя клавиатура | ready_for_review | stale/not current | not accepted |
+| C1 | Библиотека плейлистов | ready_for_review | stale/not current | not accepted |
+| C2 | Курс печати: карта | ready_for_review | stale/not current | not accepted |
+| C3 | Урок | ready_for_review | stale/not current | not accepted |
+| C4 | Результат урока | ready_for_review | stale/not current | not accepted |
+| C5 | Свой текст | ready_for_review | stale/not current | not accepted |
+| C6 | Слабые клавиши | ready_for_review | stale/not current | not accepted |
+| D1 | Адаптивное AI-обучение | ready_for_review | stale/not current | not accepted |
+| D2 | Детский курс: карта | ready_for_review | stale/not current | not accepted |
+| D3 | Детское AI-обучение | ready_for_review | stale/not current | not accepted |
+| D4 | Наизусть: выбор и длина | ready_for_review | stale/not current | not accepted |
+| D5 | Наизусть: этап / переход | ready_for_review | stale/not current | not accepted |
+| D6 | Память: показ и ввод | ready_for_review | stale/not current | not accepted |
+| E1 | Пять дисциплин соревнования | ready_for_review | stale/not current | not accepted |
+| E2 | Соревнование: ввод | ready_for_review | stale/not current | not accepted |
+| E3 | Соревнование: результат | ready_for_review | stale/not current | not accepted |
+| E4 | Тест печати: параметры | ready_for_review | stale/not current | not accepted |
+| E5 | Тест печати: ввод | ready_for_review | stale/not current | not accepted |
+| E6 | Тест печати: результат | ready_for_review | stale/not current | not accepted |
+| F1 | Прогресс / пустое состояние | ready_for_review | stale/not current | not accepted |
+| F2 | Достижения | ready_for_review | stale/not current | not accepted |
+| F3 | Настройки ввода | ready_for_review | stale/not current | not accepted |
+| F4 | Звук и оформление | ready_for_review | stale/not current | not accepted |
+| F5 | LOCAL / общий аккаунт-кандидат | ready_for_review | stale/not current | not accepted |
+| F6 | Данные / согласия / удаление аккаунта | ready_for_review | stale/not current | not accepted |
+| G1 | Приглашение и согласие | not_packaged | stale/not current | not accepted |
+| G2 | Мои задания | not_packaged | stale/not current | not accepted |
+| G3 | Карточка задания | not_packaged | stale/not current | not accepted |
+| G4 | Настоящее упражнение назначения | not_packaged | stale/not current | not accepted |
+| G5 | Результат / ожидание сети / отзыв | not_packaged | stale/not current | not accepted |
+| G6 | Мой тренер / отключение | not_packaged | stale/not current | not accepted |
+| H1 | Преподаватель: ученики / invite | not_packaged | stale/not current | not accepted |
+| H2 | Программа из плейлистов | not_packaged | stale/not current | not accepted |
+| H3 | Разрешённый отчёт / комментарий | not_packaged | stale/not current | not accepted |
+| H4 | Группы / отмена / замена назначения | not_packaged | stale/not current | not accepted |
+| I1 | Приватные плейлисты автора | ready_for_review | stale/not current | not accepted |
+| I2 | Просмотр плейлиста / релизный список | ready_for_review | stale/not current | not accepted |
+| I3 | Backend недоступен, LOCAL работает | draft | stale/not current | not accepted |
+| I4 | Просроченный код | not_packaged | stale/not current | not accepted |
+| I5 | Flutter импорт: прерывание / повтор | ready_for_review | stale/not current | not accepted |
+| I6 | Светлая тема / доступность | ready_for_review | stale/not current | not accepted |
+| J1 | Поток | ready_for_review | stale/not current | not accepted |
+| J2 | Только цифры | ready_for_review | stale/not current | not accepted |
+| J3 | Детский урок: итог / перерыв | ready_for_review | stale/not current | not accepted |
+| J4 | Наизусть: финал | ready_for_review | stale/not current | not accepted |
+| J5 | Память: старт | ready_for_review | stale/not current | not accepted |
+| J6 | Память: итог | ready_for_review | stale/not current | not accepted |
+| K1 | Рейтинг | not_packaged | stale/not current | not accepted |
+| K2 | Недельная лига | not_packaged | stale/not current | not accepted |
+| K3 | Вызов / повтор / ошибка загрузки | not_packaged | stale/not current | not accepted |
+| K4 | Сертификат | ready_for_review | stale/not current | not accepted |
+| K5 | Старый аккаунт: регистрация | draft | current | not accepted |
+| K6 | Старый аккаунт: sync/logout/delete | not_packaged | stale/not current | not accepted |
+| L1 | Создать профиль преподавателя | not_packaged | stale/not current | not accepted |
+| L2 | Приглашение / перевыпуск | not_packaged | stale/not current | not accepted |
+| L3 | Создать группу / выбрать учеников | not_packaged | stale/not current | not accepted |
+| L4 | Назначение ученику / группе | not_packaged | stale/not current | not accepted |
+| L5 | Отказ / истёкший код | not_packaged | stale/not current | not accepted |
+| L6 | Завершение сопровождения / revoke | not_packaged | stale/not current | not accepted |
+| M1 | Практика с лицом Синапса сверху | ready_for_review | stale/not current | not accepted |
+| M2 | Панель помощника | ready_for_review | stale/not current | not accepted |
+| M3 | Реакция на фактический результат | ready_for_review | stale/not current | not accepted |
+| M4 | Оформление и настройки | ready_for_review | stale/not current | not accepted |

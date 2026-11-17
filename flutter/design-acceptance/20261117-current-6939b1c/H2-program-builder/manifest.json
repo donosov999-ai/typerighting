@@ -1,0 +1,97 @@
+{
+  "screen": "H2-program-builder",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "6939b1c",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+    "sha256": "4b45c5b2d9fb6ef5ab7fa3202a0c4f699e465ce2c47179ff9dbae66e7f98316d",
+    "cropXYXY": [
+      760,
+      90,
+      1220,
+      380
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 2.5435
+  },
+  "actual": {
+    "sha256": "ebe07dac9e5237be55d9c457732d6a5ad0ff5418f35f73b6fcfe996f16476129",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=7; конструктор программы из плейлистов"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 738
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Новая программа»",
+      "TeacherCabinetV2",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Выбор плейлиста",
+      "Плейлист + описание + количество упражнений",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Параметры программы",
+      "Сложность, пунктуация, точность, скорость",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Состав плейлиста",
+      "Список упражнений",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "96ccd3a71dee81f29554d6546f8ede4d7f66dec37aa634795c73050da57d37e4",
+    "overlay-50.png": "2bfc8a743cb3a3bed729162aa5b31e5e33caa15ffe2dda3a6cdddd08014507eb",
+    "comparison-panel.png": "fcfd68c8ae21383e5ef167a8e82b56455c3e419f62d3b9540cdc0c7b532ca294"
+  }
+}

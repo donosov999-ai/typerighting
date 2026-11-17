@@ -462,5 +462,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured H1 teacher students screen via coach_preview stand on the iOS simulator.",
     "evidence": "design-acceptance/20261117-current-6cf0d04/H1-teacher-students/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-6939b1c",
+    "sourceCommit": "6939b1c68a5420ab631807f9509908d8d1d5ac9c",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:06:25Z",
+    "summary": "339 tests passed after adding the H2 capture helper and design-acceptance package. The first run hit the known speed_home warm-up timing flake; the isolated file and the repeated full suite passed.",
+    "evidence": "docs/parity-evidence/6939b1c/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-6939b1c",
+    "sourceCommit": "6939b1c68a5420ab631807f9509908d8d1d5ac9c",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:06:25Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/6939b1c/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-h2-capture-6939b1c",
+    "sourceCommit": "6939b1c68a5420ab631807f9509908d8d1d5ac9c",
+    "command": "flutter test integration_test/h2_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --dart-define=COACH_SCREEN=7 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:06:25Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured H2 program builder via coach_preview stand on the iOS simulator.",
+    "evidence": "design-acceptance/20261117-current-6939b1c/H2-program-builder/REPORT.md"
   }
 ]

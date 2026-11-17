@@ -147,17 +147,16 @@ class Resources {
   }
 }
 
-Future<void> main() async {
+Future<void> main({LegacyAccountService? legacyAccountOverride}) async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     final resources = await Resources.load();
     final repo = LocalRepository(await openPlatformStore());
     await repo.load();
     const legacyCredentials = SecureLegacyCredentialStore();
-    final legacyAccount = LegacyAccountService(
-      SupabaseLegacyRpcTransport(),
-      legacyCredentials,
-    );
+    final legacyAccount =
+        legacyAccountOverride ??
+        LegacyAccountService(SupabaseLegacyRpcTransport(), legacyCredentials);
     final sessionLog = SessionLogService(
       repository: repo,
       transport: SupabaseLegacyRpcTransport(),
@@ -219,22 +218,26 @@ Future<void> main() async {
     final macSameId =
         !kIsWeb && sameIdBuild && defaultTargetPlatform == TargetPlatform.macOS;
     final legacyWebview = mobile || macSameId;
-    Future<void> start() async {
-      unawaited(sessionLog.flush());
+    final appKey = GlobalKey<TypeFreeAppState>();
+    Future<void> syncLegacy() async {
       try {
-        if (await legacyAccount.currentNick() != null) {
-          final synced = await legacyAccount.autoSync(
-            legacyAccountSnapshot(repo),
-          );
-          if (synced.ok) {
-            await applyLegacyAccountSnapshot(repo, synced.progress);
-          }
-        }
+        if (await legacyAccount.currentNick() == null) return;
+        final synced = await legacyAccount.autoSync(
+          legacyAccountSnapshot(repo),
+        );
+        if (!synced.ok) return;
+        await applyLegacyAccountSnapshot(repo, synced.progress);
+        appKey.currentState?.refreshFromSync();
       } on Object {
         // LOCAL startup remains available when legacy sync is unavailable.
       }
+    }
+
+    void start() {
+      unawaited(sessionLog.flush());
       runApp(
         TypeFreeApp(
+          key: appKey,
           deviceLanguage: languages.contains(device) ? device : 'en',
           resources: resources,
           repository: repo,
@@ -257,6 +260,7 @@ Future<void> main() async {
           ),
         ),
       );
+      unawaited(syncLegacy());
     }
 
     // Same-ID update from the Tauri app: read its WebView storage once.
@@ -734,6 +738,64 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         setState(() {});
       }
     });
+  }
+
+  void refreshFromSync() {
+    if (!mounted || (session.startedAt != null && !session.finished)) return;
+    final p = widget.repository.data['prefs'] as Map;
+    final oldPrefs = widget.repository.data['legacy'] as Map;
+    setState(() {
+      language = languages.contains(p['lang']) ? p['lang'] as String : language;
+      profile = ['m', 'f', 'kids'].contains(p['profile'])
+          ? p['profile'] as String
+          : profile;
+      bank = availableBank(widget.resources.content, language, bank);
+      layout = ['auto', 'qwerty', 'azerty', 'qwertz'].contains(p['layout'])
+          ? p['layout'] as String
+          : layout;
+      textBank = _availableTextBank(
+        widget.resources.content,
+        language,
+        (p['textBank'] as String?) ?? textBank,
+      );
+      index = (p['index'] as num?)?.toInt() ?? index;
+      plain = p['plain'] == true;
+      flow = p['flow'] == true;
+      block = p['block'] != false;
+      bridge = p['bridge'] != false;
+      pet = p['pet'] != false;
+      motion = p['motion'] != false;
+      showKeyboard = p['keyboard'] != false;
+      showHeat = p['heat'] == true;
+      hardKeys = p['hardkeys'] == true;
+      hidePattern = p['hide'] is bool
+          ? p['hide'] as bool
+          : oldPrefs['tr_hide'] == '1';
+      soundOn = p['sound'] is bool
+          ? p['sound'] as bool
+          : oldPrefs['tr_sound'] != '0';
+      voiceOn = p['voice'] is bool
+          ? p['voice'] as bool
+          : oldPrefs['tr_voice'] == '1';
+      metroOn = p['metronome'] is bool
+          ? p['metronome'] as bool
+          : oldPrefs['tr_metro'] == '1';
+      metroBpm =
+          ((p['bpm'] as num?) ??
+                  num.tryParse('${oldPrefs['tr_metro_bpm'] ?? ''}') ??
+                  metroBpm)
+              .toInt()
+              .clamp(60, 200);
+      textSize = [.9, 1.0, 1.15].contains(p['textSize'])
+          ? (p['textSize'] as num).toDouble()
+          : textSize;
+    });
+    final level = oldPrefs['tr_kids_ai_lvl'];
+    learningAdaptation = LearningAdaptation(
+      kidsLevel: level is String ? (jsonDecode(level) as num).toInt() : 0,
+    );
+    final recallBest = num.tryParse(oldPrefs['tr_span_best']?.toString() ?? '');
+    recallAdaptation = RecallAdaptation(bestSpan: max(3, recallBest ?? 3));
   }
 
   void createAssistant() {

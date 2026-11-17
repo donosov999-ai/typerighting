@@ -723,5 +723,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured L6 revoke permissions via coach_preview stand on the iOS simulator.",
     "evidence": "design-acceptance/20261117-current-6001736/L6-revoke-permissions/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-2c44fdc",
+    "sourceCommit": "2c44fdcefda29f17386f85e25b6ef161e0edfafa",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T20:31:38Z",
+    "summary": "339 tests passed after adding the G4 capture helper and design-acceptance package.",
+    "evidence": "docs/parity-evidence/2c44fdc/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-2c44fdc",
+    "sourceCommit": "2c44fdcefda29f17386f85e25b6ef161e0edfafa",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T20:31:38Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/2c44fdc/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g4-capture-2c44fdc",
+    "sourceCommit": "2c44fdcefda29f17386f85e25b6ef161e0edfafa",
+    "command": "flutter test integration_test/g4_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T20:31:38Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured G4 practice run on the iOS simulator after typing 12 characters.",
+    "evidence": "design-acceptance/20261117-current-2c44fdc/G4-practice-run/REPORT.md"
   }
 ]

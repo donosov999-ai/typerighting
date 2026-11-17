@@ -1,0 +1,97 @@
+{
+  "screen": "G4-practice-run",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "2c44fdc",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+    "sha256": "e7b9e433cd73d29f8e64ea949e14880e33b0cc3eabecfb0baf325d4ce83e9fda",
+    "cropXYXY": [
+      130,
+      600,
+      480,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.3429
+  },
+  "actual": {
+    "sha256": "a26f73fe6e8452b699cacef838549a1e32a7f94eaec1d2b7d10398bfe5e6f1d8",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Практика: ввод 12 символов, тёмная тема"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1337
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Практика» + таймер",
+      "AppBar + PracticeHeader",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Текст задания",
+      "Строки текста",
+      "PatternView",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Статистика",
+      "WPM, точность, время",
+      "StatTiles",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Клавиатура",
+      "Экранная клавиатура",
+      "KeyboardGuide",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "846615fcd08efd90865f0e343af3e04bc1baf837e3ca90d986a8df6a27cc3660",
+    "overlay-50.png": "2296f130d1cf4bb04789651ce82abbc0cf50c04dce6c40fac347d5e8b31964fc",
+    "comparison-panel.png": "8259936dffd0ea3d220cfb2dba921328f16ccf071572dd82be62e99c0374972f"
+  }
+}

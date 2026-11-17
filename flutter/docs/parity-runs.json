@@ -375,5 +375,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured G2 student assignments screen via coach_preview stand on the iOS simulator.",
     "evidence": "design-acceptance/20261117-current-7d29c73/G2-student-assignments/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-0efe639",
+    "sourceCommit": "0efe6391c90462ceedccc61e69f91fbdf34087a5",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:42:02Z",
+    "summary": "339 tests passed after adding the G3 capture helper and design-acceptance package.",
+    "evidence": "docs/parity-evidence/0efe639/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-0efe639",
+    "sourceCommit": "0efe6391c90462ceedccc61e69f91fbdf34087a5",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:42:02Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/0efe639/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g3-capture-0efe639",
+    "sourceCommit": "0efe6391c90462ceedccc61e69f91fbdf34087a5",
+    "command": "flutter test integration_test/g3_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --dart-define=COACH_SCREEN=3 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:42:02Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured G3 assignment card via coach_preview stand on the iOS simulator.",
+    "evidence": "design-acceptance/20261117-current-0efe639/G3-assignment-card/REPORT.md"
   }
 ]

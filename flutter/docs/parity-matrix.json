@@ -2615,6 +2615,16 @@
       "platform": "android-emulator",
       "summary": "6/6 migration diagnostics passed, including explicit safe exit from a stalled write without a completion flag or duplicate onDone.",
       "evidence": "docs/parity-evidence/275f539/android-migration-recovery.txt"
+    },
+    {
+      "runId": "macos-background-sync-5f2dc66",
+      "sourceCommit": "5f2dc66215d637f8ddba749b65b2047ed2e16f08",
+      "command": "flutter test integration_test/ios_background_sync_test.dart -d macos",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:38:12+05:00",
+      "platform": "macos",
+      "summary": "The app opened while the fake legacy login was still pending; releasing it applied the remote progress. No real network was used.",
+      "evidence": "docs/parity-evidence/5f2dc66/macos-background-sync.txt"
     }
   ]
 }

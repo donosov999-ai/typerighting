@@ -12,6 +12,7 @@ import 'package:synapse_pet/synapse_pet.dart';
 
 import 'data/coach_bridge.dart';
 import 'data/content_selection.dart';
+import 'data/desktop_update.dart';
 import 'data/platform_store.dart';
 import 'data/local_repository.dart';
 import 'data/artifact_export.dart';
@@ -206,6 +207,12 @@ Future<void> main() async {
         !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
             defaultTargetPlatform == TargetPlatform.iOS);
+    final updater = kIsWeb || mobile
+        ? null
+        : DesktopUpdateService(
+            currentVersion: appVersion,
+            platform: updatePlatformKey(),
+          );
     // The desktop Tauri app (com.odv999.typerighting, no sandbox) keeps its
     // progress in the WKWebView store of that bundle ID; the same-ID macOS
     // build reads it the way iOS does (origin tauri://localhost).
@@ -236,6 +243,7 @@ Future<void> main() async {
           coach: coach,
           legacyAccount: legacyAccount,
           online: online,
+          updater: updater,
           socialEnabled: kIsWeb || !mobile,
           links: coach == null && mobile ? null : AppLinks().uriLinkStream,
           appearance: AppearanceController(
@@ -341,6 +349,7 @@ class TypeFreeApp extends StatefulWidget {
     this.coach,
     this.legacyAccount,
     this.online,
+    this.updater,
     this.socialEnabled = false,
     this.links,
   });
@@ -369,6 +378,7 @@ class TypeFreeApp extends StatefulWidget {
   final TypeFreeCoach? coach;
   final LegacyAccountService? legacyAccount;
   final TypeFreeOnlineService? online;
+  final DesktopUpdateService? updater;
   final bool socialEnabled;
   final Stream<Uri>? links;
   @override
@@ -556,6 +566,36 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     return v is Map ? (v[language] ?? v['en'] ?? key).toString() : key;
   }
 
+  Future<void> checkDesktopUpdate() async {
+    final service = widget.updater;
+    if (service == null) return;
+    final update = await service.check();
+    if (!mounted || update == null) return;
+    final dialogContext = navigatorKey.currentContext;
+    if (dialogContext == null || !dialogContext.mounted) return;
+    final accepted = await showDialog<bool>(
+      context: dialogContext,
+      builder: (dialog) => AlertDialog(
+        content: Text(
+          '${tr('upd.available').replaceAll('{ver}', update.version)}'
+          '${update.notes.isEmpty ? '' : '\n\n${tr('upd.notes')}\n${update.notes}'}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            key: const ValueKey('desktop-update-download'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(updateCopy(language, 'download')),
+          ),
+        ],
+      ),
+    );
+    if (accepted == true) await service.download(update);
+  }
+
   void handleIncomingLink(Uri uri) {
     final challenge = uri.queryParameters['challenge'];
     if (widget.socialEnabled &&
@@ -581,7 +621,10 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       onError: (Object _) {},
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) handleIncomingLink(Uri.base);
+      if (mounted) {
+        handleIncomingLink(Uri.base);
+        unawaited(checkDesktopUpdate());
+      }
     });
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     appForeground = lifecycle == null || lifecycle == AppLifecycleState.resumed;

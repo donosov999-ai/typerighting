@@ -53,7 +53,7 @@ TEST_MAP = {
     39: ['coach_bridge_test.dart', 'account_pages_test.dart'],
     40: ['coach_bridge_test.dart', 'account_pages_test.dart'],
     41: ['session_log_test.dart'],
-    42: [],
+    42: ['desktop_update_test.dart'],
     43: ['content_selection_test.dart', 'library_page_test.dart'],
     44: ['content_selection_test.dart', 'library_page_test.dart'],
     45: ['content_selection_test.dart'],
@@ -80,7 +80,7 @@ GAPS = {
     29: ['Local PNG and desktop/web public certificate sharing are implemented; live provider and native acceptance remain open.'],
     37: ['Legacy nickname/PIN UI and RPC are implemented; live provider and physical-device acceptance remain open.'],
     41: ['Session logging, device isolation and offline queue are implemented; live provider and physical-device acceptance remain open.'],
-    42: ['Flutter desktop updater is not implemented.'],
+    42: ['Manifest check, platform selection and explicit HTTPS download are implemented; signed automatic install/relaunch remain open.'],
     56: ['Automated transfer tests exist; native file dialogs and physical-device update acceptance remain open.'],
 }
 

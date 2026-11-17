@@ -1091,9 +1091,11 @@
       "tasks": [
         "3ad0dfec-2922-4355-b2fb-df27a5f693a6"
       ],
-      "automatedTests": [],
+      "automatedTests": [
+        "test/desktop_update_test.dart"
+      ],
       "knownGaps": [
-        "Flutter desktop updater is not implemented."
+        "Manifest check, platform selection and explicit HTTPS download are implemented; signed automatic install/relaunch remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",

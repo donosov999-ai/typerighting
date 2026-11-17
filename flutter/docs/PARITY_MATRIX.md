@@ -57,7 +57,7 @@
 | 39 | Новый общий аккаунт/preview/history grant/CAS; cloud-account.ts | test/coach_bridge_test.dart<br>test/account_pages_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 40 | Shared deletion native capability; native-account-host.ts | test/coach_bridge_test.dart<br>test/account_pages_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 41 | Session logging/очередь/device isolation; session-log.ts | test/session_log_test.dart | Session logging, device isolation and offline queue are implemented; live provider and physical-device acceptance remain open. |
-| 42 | Desktop updater; updater.ts | — | Flutter desktop updater is not implemented. |
+| 42 | Desktop updater; updater.ts | test/desktop_update_test.dart | Manifest check, platform selection and explicit HTTPS download are implemented; signed automatic install/relaunch remain open. |
 | 43 | Три Шестова скрыты на selector + loader; content.ts | test/content_selection_test.dart<br>test/library_page_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 44 | Разрешённые runtime наборы; content.ts,classic,raven,ru | test/content_selection_test.dart<br>test/library_page_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 45 | Приватный выбор готовых плейлистов автора | test/content_selection_test.dart | Полная нативная/визуальная приёмка не закрыта. |

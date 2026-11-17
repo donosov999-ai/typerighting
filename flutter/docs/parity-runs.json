@@ -121,5 +121,16 @@
     "device": "typefree_phone / emulator-5600 / Android 16 API 36",
     "summary": "Five migration diagnostics passed: read timeout, write failure, pending write, real gate and old-origin WebView read. Synthetic data, not a physical same-ID update.",
     "evidence": "docs/parity-evidence/a7a971b/android-migration.txt"
+  },
+  {
+    "runId": "ios-migration-notice-b53294f",
+    "sourceCommit": "b53294f",
+    "command": "flutter test integration_test/ios_migration_notice_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+    "status": "pass",
+    "checkedAt": "2026-11-17T14:21:06+05:00",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "A simulated migration read timeout showed the home warning and opened Progress. The corresponding Android notice test was not run because the AVD hit its disk-space gate.",
+    "evidence": "docs/parity-evidence/b53294f/ios-migration-notice.txt"
   }
 ]

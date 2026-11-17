@@ -1,0 +1,106 @@
+{
+  "screen": "L1-teacher-profile",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "46c4858",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+    "sha256": "d2e5f3e8cb7e178ba57668a7248114d0b3b520d340d785f3a560c50a598e9de2",
+    "cropXYXY": [
+      140,
+      40,
+      470,
+      540
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.5455
+  },
+  "actual": {
+    "sha256": "9975f99da16fdbd988ccac7ad180019be9be8c2718602ddf75571aac04d2476b",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=1; профиль преподавателя / sign-in"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1773
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Профиль преподавателя»",
+      "TeacherCabinetScreen (signed-out)",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Имя",
+      "Поле «Ваше имя»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Описание",
+      "Краткое описание",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Предупреждение",
+      "Некоторые сервисы недоступны",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Сохранение",
+      "«Сохранить профиль»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "1058bef5eda233ed39dab606aab55757aa1ee2901e1cc5342cf6f9690e8369cb",
+    "overlay-50.png": "93fd903aa45ffbb3f8fbc7a377b0cc985036075e63c5ddfc0719415ef1591611",
+    "comparison-panel.png": "aeaba5415f52483c786106ecb69f2734a51979d6d5600a8655417a31b4faf7fb"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "screen": "L6-revoke-permissions",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "6001736",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+    "sha256": "d2e5f3e8cb7e178ba57668a7248114d0b3b520d340d785f3a560c50a598e9de2",
+    "cropXYXY": [
+      1010,
+      600,
+      1340,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.5455
+  },
+  "actual": {
+    "sha256": "ad05de5658a4f3b82514293b66c9775f8761f223e2a7195d00265adaba1e2153",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=6; завершение сопровождения / отзыв разрешений"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1418
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Завершить сопровождение»",
+      "My teachers / revoke",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Отзываемые разрешения",
+      "Список разрешений",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Сохранённые данные",
+      "Пояснение о сохранении данных",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Офлайн",
+      "Запрос в очередь при отсутствии сети",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Действие",
+      "«Отозвать разрешения»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "095ff0058ef10a73c565419a62289f3aec5c2e96f142ab14ef0a598ff7947423",
+    "overlay-50.png": "638bcf447e81a5baf8731c65f0ae36d084d8c01fcdfcebb51060124167159d8c",
+    "comparison-panel.png": "975c8b4adc3fd52cc25692b9b3a4e055c79887a3d930e44498dc1ec1c6ceef13"
+  }
+}

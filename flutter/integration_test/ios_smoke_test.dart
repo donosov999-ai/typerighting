@@ -38,7 +38,8 @@ void main() {
     if (find.byType(CompanionPage).evaluate().isNotEmpty) {
       await tester.tap(find.byKey(const ValueKey('companion-trainer')));
       await _settle(tester, 1);
-    } else if (find.byType(NavTile).evaluate().isNotEmpty) {
+    }
+    if (find.byType(NavTile).evaluate().isNotEmpty) {
       await tester.tap(find.byType(NavTile).first);
       await _settle(tester, 1);
     } else if (find.byType(NavigationBar).evaluate().isNotEmpty) {
@@ -48,14 +49,7 @@ void main() {
       await _settle(tester, 1);
     }
     if (find.byType(LibraryPage).evaluate().isNotEmpty) {
-      await tester.tap(
-        find
-            .descendant(
-              of: find.byType(LibraryPage),
-              matching: find.byType(InkWell),
-            )
-            .first,
-      );
+      await tester.tap(find.byKey(const ValueKey('library-classic')));
       await _settle(tester, 1);
     }
     final input = find.byKey(const ValueKey('practice-input'));

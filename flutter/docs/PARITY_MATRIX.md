@@ -4,7 +4,7 @@
 
 `PASS` автотеста, наличие пакета сравнения и готовность к согласованию — разные уровни. Ни один экран не считается принятым Денисом без отдельного подтверждения.
 
-Функции: 59/59. Экраны: 71/71. Прогоны: 14.
+Функции: 59/59. Экраны: 71/71. Прогоны: 16.
 
 ## Обязательные оси
 
@@ -139,7 +139,7 @@
 | K2 | Недельная лига | not_packaged | stale/not current | not accepted |
 | K3 | Вызов / повтор / ошибка загрузки | not_packaged | stale/not current | not accepted |
 | K4 | Сертификат | ready_for_review | stale/not current | not accepted |
-| K5 | Старый аккаунт: регистрация | draft | current | not accepted |
+| K5 | Старый аккаунт: регистрация | draft | stale/not current | not accepted |
 | K6 | Старый аккаунт: sync/logout/delete | not_packaged | stale/not current | not accepted |
 | L1 | Создать профиль преподавателя | not_packaged | stale/not current | not accepted |
 | L2 | Приглашение / перевыпуск | not_packaged | stale/not current | not accepted |

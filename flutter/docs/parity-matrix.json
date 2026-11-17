@@ -2302,7 +2302,7 @@
       ],
       "designSelfStatus": "draft",
       "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-acbdbac/K5-legacy-account/REPORT.md",
-      "evidenceAppliesToCurrentSource": true,
+      "evidenceAppliesToCurrentSource": false,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2595,6 +2595,26 @@
       "device": "macOS 26.6.2 arm64 / debug candidate",
       "summary": "Native macOS build, profile persistence and trainer input passed. No store signing or same-ID installation was performed.",
       "evidence": "docs/parity-evidence/6a7b41d/macos-smoke.txt"
+    },
+    {
+      "runId": "ios-migration-recovery-275f539",
+      "sourceCommit": "275f53944eede8952831dfeb99f2e6f7a43ae0cb",
+      "command": "flutter test integration_test/ios_origin_diagnostic_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:30:56+05:00",
+      "platform": "ios-simulator",
+      "summary": "6/6 migration diagnostics passed, including explicit safe exit from a stalled write without a completion flag or duplicate onDone.",
+      "evidence": "docs/parity-evidence/275f539/ios-migration-recovery.txt"
+    },
+    {
+      "runId": "android-migration-recovery-275f539",
+      "sourceCommit": "275f53944eede8952831dfeb99f2e6f7a43ae0cb",
+      "command": "flutter test integration_test/android_origin_diagnostic_test.dart -d emulator-5600",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:30:56+05:00",
+      "platform": "android-emulator",
+      "summary": "6/6 migration diagnostics passed, including explicit safe exit from a stalled write without a completion flag or duplicate onDone.",
+      "evidence": "docs/parity-evidence/275f539/android-migration-recovery.txt"
     }
   ]
 }

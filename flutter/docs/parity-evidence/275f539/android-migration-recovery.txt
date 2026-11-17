@@ -1,0 +1,13 @@
+00:00 +0: loading /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/integration_test/android_origin_diagnostic_test.dart
+Running Gradle task 'assembleDebug'...                             15,7s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          391ms
+00:00 +0: read timeout before import starts keeps retry available
+00:00 +1: failed migration write opens app and leaves retry available
+00:00 +2: migration does not launch app while an import write is pending
+00:05 +3: stalled write offers a safe explicit exit without completion flag
+00:09 +4: actual migration gate finishes and records read
+00:12 +5: Android WebView reports whether the old origin is readable
+migration-origin diagnostic: received=true
+00:12 +6: (tearDownAll)
+00:12 +6: All tests passed!

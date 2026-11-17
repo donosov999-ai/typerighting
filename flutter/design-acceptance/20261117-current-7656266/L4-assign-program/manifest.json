@@ -1,0 +1,106 @@
+{
+  "screen": "L4-assign-program",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "7656266",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+    "sha256": "d2e5f3e8cb7e178ba57668a7248114d0b3b520d340d785f3a560c50a598e9de2",
+    "cropXYXY": [
+      140,
+      600,
+      470,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.5455
+  },
+  "actual": {
+    "sha256": "ac8c0471d287b3b847b6b37d9db26477a691b519fe1449a42101db01bea40c3d",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=7; назначение программы ученику/группе"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1418
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Назначить программу»",
+      "TeacherCabinetV2 assignments",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Программа",
+      "Выбор программы + версия",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Кому назначить",
+      "Ученик / группа",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Параметры",
+      "Цель, срок, проверка",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Действие",
+      "«Назначить программу»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "ec6743eccdda14a4bfcc2cf3c85a4c1a554d8a9312c2fed7cb816955347d9603",
+    "overlay-50.png": "d241740ce83e6d8a5d23a8986c6b673b914d09c1638ce93ba9b9ef7f93e12628",
+    "comparison-panel.png": "f12435f76332e0cb5c773c3d3b1c9f0120aca37224a02b0dab7b5aa03846af3a"
+  }
+}

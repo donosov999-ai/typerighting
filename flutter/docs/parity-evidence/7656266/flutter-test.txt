@@ -1,0 +1,7 @@
+02:08 +335: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: settings pages fit 320 px in seven languages at 100% and 200% text
+02:08 +336: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: settings pages fit 320 px in seven languages at 100% and 200% text
+02:09 +337: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: settings pages fit 320 px in seven languages at 100% and 200% text
+02:10 +338: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: settings pages fit 320 px in seven languages at 100% and 200% text
+02:14 +339: All tests passed!
+---
+2026-11-17T19:59:51Z

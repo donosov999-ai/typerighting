@@ -636,5 +636,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured L3 groups via coach_preview stand on the iOS simulator.",
     "evidence": "design-acceptance/20261117-current-6d34267/L3-groups/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-7656266",
+    "sourceCommit": "765626628076e7be92f517042a3b73f3fde8f918",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:59:51Z",
+    "summary": "339 tests passed after adding the L4 capture helper and design-acceptance package.",
+    "evidence": "docs/parity-evidence/7656266/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-7656266",
+    "sourceCommit": "765626628076e7be92f517042a3b73f3fde8f918",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:59:51Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/7656266/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-l4-capture-7656266",
+    "sourceCommit": "765626628076e7be92f517042a3b73f3fde8f918",
+    "command": "flutter test integration_test/l4_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --dart-define=COACH_SCREEN=7 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T19:59:51Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured L4 assign program via coach_preview stand on the iOS simulator.",
+    "evidence": "design-acceptance/20261117-current-7656266/L4-assign-program/REPORT.md"
   }
 ]

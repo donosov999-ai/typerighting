@@ -2510,6 +2510,15 @@
       "device": "typefree_phone / emulator-5600 / Android 16 API 36",
       "summary": "Build/retry was blocked by disk exhaustion; the final runner stalled before Gradle after the emulator timed out. No Android native PASS is claimed.",
       "evidence": "docs/parity-evidence/7cec2f5/android-smoke-blocked.txt"
+    },
+    {
+      "runId": "flutter-test-b10006c",
+      "sourceCommit": "b10006c",
+      "command": "flutter test -j 2 --ignore-timeouts",
+      "status": "pass",
+      "checkedAt": "2026-11-17T13:38:50+05:00",
+      "summary": "335 tests passed in the complete suite with moderate concurrency.",
+      "evidence": "docs/parity-evidence/b10006c/flutter-test.txt"
     }
   ]
 }

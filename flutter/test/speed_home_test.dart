@@ -209,8 +209,15 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pump();
       expect(app.session.finished, isTrue);
-      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.runAsync(() async {
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while (app.saving && DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 1));
+        }
+      });
       await tester.pump();
+      expect(app.error, isNull);
+      expect(app.saving, isFalse, reason: 'the native store write must finish');
       final sessions = repo.data['sessions'] as List;
       expect(sessions, hasLength(1));
       expect((sessions.single as Map)['exercise'], 'warmup');

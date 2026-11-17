@@ -143,7 +143,7 @@
 | K6 | Старый аккаунт: sync/logout/delete | draft | current | not accepted |
 | L1 | Создать профиль преподавателя | draft | current | not accepted |
 | L2 | Приглашение / перевыпуск | draft | current | not accepted |
-| L3 | Создать группу / выбрать учеников | not_packaged | stale/not current | not accepted |
+| L3 | Создать группу / выбрать учеников | draft | current | not accepted |
 | L4 | Назначение ученику / группе | not_packaged | stale/not current | not accepted |
 | L5 | Отказ / истёкший код | not_packaged | stale/not current | not accepted |
 | L6 | Завершение сопровождения / revoke | not_packaged | stale/not current | not accepted |

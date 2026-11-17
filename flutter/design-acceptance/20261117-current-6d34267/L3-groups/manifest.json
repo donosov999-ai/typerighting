@@ -1,0 +1,88 @@
+{
+  "screen": "L3-groups",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "6d34267",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+    "sha256": "d2e5f3e8cb7e178ba57668a7248114d0b3b520d340d785f3a560c50a598e9de2",
+    "cropXYXY": [
+      1010,
+      40,
+      1340,
+      540
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.5455
+  },
+  "actual": {
+    "sha256": "ac8c0471d287b3b847b6b37d9db26477a691b519fe1449a42101db01bea40c3d",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=7; группы преподавателя"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1773
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Группы» + «Создать группу»",
+      "TeacherCabinetV2 groups",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Список групп",
+      "Название + количество учеников",
+      "Группы из _StandServer",
+      "—",
+      "—",
+      "fake stand server",
+      "PASS"
+    ],
+    [
+      "Добавление учеников",
+      "Чек-лист учеников + «Добавить»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "0d8cd4b4e4f5d48a90184922520c420dec2c23a32b77d4b47b33c1f178f362a2",
+    "overlay-50.png": "e828065a69611aa958f98cdd14ad8cabc7a19bbbf7d2268d0f719127655f4f4f",
+    "comparison-panel.png": "5f9f42052bf62d5a3a64c2ac9c635dbacd60dac40b55988f77f298a211c24964"
+  }
+}

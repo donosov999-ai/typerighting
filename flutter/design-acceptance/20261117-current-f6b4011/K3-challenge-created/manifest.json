@@ -1,0 +1,97 @@
+{
+  "screen": "K3-challenge-created",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "f6b4011",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [
+      1050,
+      30,
+      1500,
+      385
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 2.6
+  },
+  "actual": {
+    "sha256": "4282a69479bb8501554c5c6ec5a50711b803b5abf464754122680b72bfdefafd",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Соревнование → Спринт завершён → Вызов создан; секретная ссылка показана"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 923
+  },
+  "rows": [
+    [
+      "Шапка и навигация",
+      "TypeFree + вкладки",
+      "AppBar «Тест-соревнование» + NavigationBar",
+      "мобильная компоновка",
+      "—",
+      "адаптивный layout",
+      "PASS"
+    ],
+    [
+      "Создание вызова",
+      "Отдельный экран «Вызов друга» с параметрами (упражнение, длительность, сложность)",
+      "Кнопка «Вызов» в результатах соревнования",
+      "другой UX-поток",
+      "—",
+      "вызов создаётся из CompetitionPage после сохранения результата",
+      "открыто"
+    ],
+    [
+      "Секретная ссылка",
+      "Показана после создания",
+      "challengeUrl + кнопки копирования/открытия",
+      "совпадает по функции",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Загрузка и ошибки",
+      "«Загрузка задания…», «Не удалось загрузить вызов»",
+      "onlineBusy / onlineFailed в CompetitionPage",
+      "не показаны в этом состоянии",
+      "—",
+      "состояния реализованы, здесь не активны",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "34e95c2234dcb28a1c53dfe8420f7c1fd8f47a6b10be63a9f1a381b81c01e8c0",
+    "overlay-50.png": "3f2f9dd4515a396f261214cacf62db98b7faf9cf66ba19c4200ee3f8fcd0764a",
+    "comparison-panel.png": "98058be216ffe261788a69a4c8bb1777c9e02ff2fdd0f7fd980384db8677e596"
+  }
+}

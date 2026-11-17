@@ -140,7 +140,7 @@
 | K3 | Вызов / повтор / ошибка загрузки | not_packaged | stale/not current | not accepted |
 | K4 | Сертификат | ready_for_review | stale/not current | not accepted |
 | K5 | Старый аккаунт: регистрация | draft | stale/not current | not accepted |
-| K6 | Старый аккаунт: sync/logout/delete | not_packaged | stale/not current | not accepted |
+| K6 | Старый аккаунт: sync/logout/delete | draft | current | not accepted |
 | L1 | Создать профиль преподавателя | not_packaged | stale/not current | not accepted |
 | L2 | Приглашение / перевыпуск | not_packaged | stale/not current | not accepted |
 | L3 | Создать группу / выбрать учеников | not_packaged | stale/not current | not accepted |

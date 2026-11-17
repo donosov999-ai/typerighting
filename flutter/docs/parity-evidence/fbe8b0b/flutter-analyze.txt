@@ -1,0 +1,4 @@
+Analyzing flutter...
+No issues found! (ran in 2.4s)
+---
+2026-11-17T17:30:10Z

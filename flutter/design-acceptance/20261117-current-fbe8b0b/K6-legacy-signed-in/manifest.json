@@ -1,0 +1,106 @@
+{
+  "screen": "K6-legacy-signed-in",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "fbe8b0b",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [
+      980,
+      540,
+      1280,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.9
+  },
+  "actual": {
+    "sha256": "75d66ab6060ce7198c62c576216e9fbdb395a5febc3357b0093caa2c4c50dacd",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Ещё → Аккаунт; signed-in, nick ПечатныйПуть, iPhone 17e simulator"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1794
+  },
+  "rows": [
+    [
+      "Шапка и навигация",
+      "TypeFree + вкладки Сегодня/Практика/Прогресс/Ещё",
+      "то же",
+      "совпадает",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Заголовок",
+      "иконка + «Аккаунт»",
+      "то же",
+      "совпадает",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Текущий ник",
+      "«ПечатныйПуть»",
+      "то же",
+      "совпадает",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Действия signed-in",
+      "Синхронизировать / Выйти / Удалить аккаунт",
+      "то же",
+      "совпадает",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Диалог удаления",
+      "показан на reference как отдельное состояние",
+      "не открыт в этом capture",
+      "не совпадает",
+      "—",
+      "состояние реализовано (legacy_account_page_test.dart); здесь только основной экран",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "f0f5387ee24b3844ab675bc2f4a7bf0e77a55a927879ca03c6fe0fd965c60ead",
+    "overlay-50.png": "b004c63065bff5cb3654f951cf3bb0bd664bbee97d07951bba740f521de2fe4c",
+    "comparison-panel.png": "a8d8180473dfbb3aac87c07bf8403f1dba21cfb8a17ad6d6a07f517c24add1ae"
+  }
+}

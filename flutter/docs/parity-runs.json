@@ -212,5 +212,34 @@
     "device": "typefree_phone / emulator-5600 / Android 16 API 36",
     "summary": "All eight modes opened, started and advanced with real typed input on the native Android candidate. Emulator result, not physical hardware or live-provider acceptance.",
     "evidence": "docs/parity-evidence/9bcb0e0/android-all-modes.txt"
+  },
+  {
+    "runId": "flutter-test-fbe8b0b",
+    "sourceCommit": "fbe8b0b69af5e0b9d180a2fd8266034660dd5e93",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T17:30:04Z",
+    "summary": "335 tests passed after removing the temporary K6 widget capture and adding the iOS integration capture helper.",
+    "evidence": "docs/parity-evidence/fbe8b0b/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-fbe8b0b",
+    "sourceCommit": "fbe8b0b69af5e0b9d180a2fd8266034660dd5e93",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T17:30:10Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/fbe8b0b/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-k6-capture-fbe8b0b",
+    "sourceCommit": "fbe8b0b69af5e0b9d180a2fd8266034660dd5e93",
+    "command": "flutter test integration_test/k6_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T17:30:10Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured the signed-in legacy account screen (K6) on the iOS simulator and produced the design-acceptance package.",
+    "evidence": "design-acceptance/20261117-current-fbe8b0b/K6-legacy-signed-in/REPORT.md"
   }
 ]

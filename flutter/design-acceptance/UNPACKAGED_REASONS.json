@@ -8,5 +8,5 @@
   "K2": "Недельная лига реализована для desktop/web; нужен актуальный пакет reference/actual и live-provider приёмка.",
   "K3": "Вызов, повтор и ошибка загрузки реализованы для desktop/web; нужны актуальные пакеты reference/actual и live-provider/deep-link приёмка.",
   "K5": "Старый аккаунт: регистрация реализована с fake API в автотестах; live-provider и physical-device приёмка не выполнялись.",
-  "K6": "Старый аккаунт: sync/logout/delete реализованы с fake API в автотестах; нужен актуальный пакет reference/actual, live-provider и physical-device приёмка."
+  "K6": "Старый аккаунт: sync/logout/delete реализованы с fake API в автотестах; пакет reference/actual добавлен, live-provider и physical-device приёмка не выполнены."
 }

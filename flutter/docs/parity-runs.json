@@ -317,5 +317,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured K3 challenge-created state on the iOS simulator after a completed sprint and fake challenge creation.",
     "evidence": "design-acceptance/20261117-current-f6b4011/K3-challenge-created/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-e570e91",
+    "sourceCommit": "e570e91e7b5e6870c148a2d9c24d4143bde1036e",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:28:05Z",
+    "summary": "339 tests passed after adding the G1 capture helper and design-acceptance package.",
+    "evidence": "docs/parity-evidence/e570e91/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-e570e91",
+    "sourceCommit": "e570e91e7b5e6870c148a2d9c24d4143bde1036e",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:28:05Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/e570e91/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g1-capture-e570e91",
+    "sourceCommit": "e570e91e7b5e6870c148a2d9c24d4143bde1036e",
+    "command": "flutter test integration_test/g1_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --dart-define=COACH_SCREEN=5 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-17T18:28:05Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured G1 invite/consent screen via coach_preview stand on the iOS simulator.",
+    "evidence": "design-acceptance/20261117-current-e570e91/G1-invite-consent/REPORT.md"
   }
 ]

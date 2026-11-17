@@ -1,0 +1,1 @@
+String updatePlatformKey() => 'unsupported';

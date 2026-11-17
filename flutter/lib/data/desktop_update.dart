@@ -1,24 +1,15 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
+export 'update_platform_stub.dart'
+    if (dart.library.ffi) 'update_platform_native.dart';
+
 const updateManifestUrl =
     'https://github.com/donosov999-ai/typerighting/releases/latest/download/latest.json';
-
-String updatePlatformKey() {
-  final arm = Abi.current().toString().contains('arm64');
-  return switch (defaultTargetPlatform) {
-    TargetPlatform.macOS => arm ? 'darwin-aarch64' : 'darwin-x86_64',
-    TargetPlatform.windows => 'windows-x86_64',
-    TargetPlatform.linux => 'linux-x86_64',
-    _ => 'unsupported',
-  };
-}
 
 int compareVersions(String first, String second) {
   final a = first.split('.').map(int.tryParse).toList();

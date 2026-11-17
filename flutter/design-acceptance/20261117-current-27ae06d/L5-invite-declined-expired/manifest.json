@@ -1,0 +1,97 @@
+{
+  "screen": "L5-invite-declined-expired",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "27ae06d",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/12.png",
+    "sha256": "d2e5f3e8cb7e178ba57668a7248114d0b3b520d340d785f3a560c50a598e9de2",
+    "cropXYXY": [
+      510,
+      600,
+      840,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.5455
+  },
+  "actual": {
+    "sha256": "55984c304630ef1b4a8fcee4ab995c6e8f18009403604e6ed04dab9fa07fe5b3",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=5; приглашение: отказ / истёкший код"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1418
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Приглашение»",
+      "AcceptInviteScreen",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Отказ",
+      "«Вы отказались от приглашения»",
+      "—",
+      "не показано",
+      "—",
+      "состояние отказа не активировано в stand",
+      "открыто"
+    ],
+    [
+      "Истёкший код",
+      "«Срок действия кода истёк»",
+      "—",
+      "не показано",
+      "—",
+      "состояние истёкшего кода не активировано в stand",
+      "открыто"
+    ],
+    [
+      "Самостоятельная практика",
+      "«Продолжить самостоятельную практику»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "645e0f82afc88a54dea91513b86a6c467aa8ffb8da45889ab5cae2c88af3a452",
+    "overlay-50.png": "8ced75a5e28d0b3c17d11436366e77486678069f97c21bd4fdf36c04fa19f3bf",
+    "comparison-panel.png": "79c86432d3a91d4e203ab0c568b8504a8d3db28c4eb0b58d361bfa1595757cfd"
+  }
+}

@@ -121,7 +121,7 @@
 | G6 | Мой тренер / отключение | draft | current | not accepted |
 | H1 | Преподаватель: ученики / invite | draft | current | not accepted |
 | H2 | Программа из плейлистов | draft | current | not accepted |
-| H3 | Разрешённый отчёт / комментарий | not_packaged | stale/not current | not accepted |
+| H3 | Разрешённый отчёт / комментарий | draft | current | not accepted |
 | H4 | Группы / отмена / замена назначения | not_packaged | stale/not current | not accepted |
 | I1 | Приватные плейлисты автора | ready_for_review | stale/not current | not accepted |
 | I2 | Просмотр плейлиста / релизный список | ready_for_review | stale/not current | not accepted |

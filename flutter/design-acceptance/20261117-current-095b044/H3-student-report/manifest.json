@@ -1,0 +1,106 @@
+{
+  "screen": "H3-student-report",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "095b044",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+    "sha256": "4b45c5b2d9fb6ef5ab7fa3202a0c4f699e465ce2c47179ff9dbae66e7f98316d",
+    "cropXYXY": [
+      30,
+      600,
+      490,
+      890
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 2.5435
+  },
+  "actual": {
+    "sha256": "5ed2e1b31a3b6f07d043a0d2c90e7fa31ce20f13bf38c24aaa2a94bb8c8d23cb",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=3; отчёт ученика с доступными данными и комментарием"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 738
+  },
+  "rows": [
+    [
+      "Шапка",
+      "Имя ученика, группа, дата",
+      "StudentDetailScreen",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Сводка",
+      "Выполнено заданий, средняя скорость, точность",
+      "Данные из _StandServer",
+      "—",
+      "—",
+      "fake stand server",
+      "PASS"
+    ],
+    [
+      "История занятий",
+      "Таблица результатов",
+      "Список тренировок",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Ошибки и примечания",
+      "Вкладки Ошибки / Примечания",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Комментарий преподавателя",
+      "Текст комментария",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "8bad5d5eb63ad8f64d19350c38236db329c22bedabfd6f1fd63e9abf4231ce70",
+    "overlay-50.png": "1b5e9734696ca40946a08bc7fda1efdaa3396521f903f1317b8dcc0a09422af4",
+    "comparison-panel.png": "ca7d50c1147e687e9c935c56dc4ef83a0fb5c0ac721f1cfb5452264912ed038c"
+  }
+}

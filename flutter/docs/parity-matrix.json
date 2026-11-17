@@ -2625,6 +2625,45 @@
       "platform": "macos",
       "summary": "The app opened while the fake legacy login was still pending; releasing it applied the remote progress. No real network was used.",
       "evidence": "docs/parity-evidence/5f2dc66/macos-background-sync.txt"
+    },
+    {
+      "runId": "flutter-test-9bcb0e0",
+      "sourceCommit": "9bcb0e04d671dc754e568c5ad331d6dac50f7e08",
+      "command": "flutter test -j 2 --timeout=5m",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:51:45+05:00",
+      "summary": "335 tests passed. The save assertion now waits for the actual asynchronous repository write with a five-second bound instead of one event-loop yield.",
+      "evidence": "docs/parity-evidence/9bcb0e0/flutter-test.txt"
+    },
+    {
+      "runId": "flutter-analyze-9bcb0e0",
+      "sourceCommit": "9bcb0e04d671dc754e568c5ad331d6dac50f7e08",
+      "command": "flutter analyze",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:51:45+05:00",
+      "summary": "No analyzer issues.",
+      "evidence": "docs/parity-evidence/9bcb0e0/flutter-analyze.txt"
+    },
+    {
+      "runId": "web-build-9bcb0e0",
+      "sourceCommit": "9bcb0e04d671dc754e568c5ad331d6dac50f7e08",
+      "command": "flutter build web --no-web-resources-cdn",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:51:45+05:00",
+      "platform": "web",
+      "summary": "Release web build passed. This run used the same lib, assets and dependencies as 9bcb0e0; the immediately following commit changed only a test and design index.",
+      "evidence": "docs/parity-evidence/9bcb0e0/web-build.txt"
+    },
+    {
+      "runId": "android-all-modes-9bcb0e0",
+      "sourceCommit": "9bcb0e04d671dc754e568c5ad331d6dac50f7e08",
+      "command": "flutter test integration_test/modes_smoke_test.dart -d emulator-5600 --timeout=5m",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:51:45+05:00",
+      "platform": "android-emulator",
+      "device": "typefree_phone / emulator-5600 / Android 16 API 36",
+      "summary": "All eight modes opened, started and advanced with real typed input on the native Android candidate. Emulator result, not physical hardware or live-provider acceptance.",
+      "evidence": "docs/parity-evidence/9bcb0e0/android-all-modes.txt"
     }
   ]
 }

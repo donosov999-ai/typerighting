@@ -1,0 +1,16 @@
+00:00 +0: loading /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/integration_test/modes_smoke_test.dart
+Running Gradle task 'assembleDebug'...                             18,3s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          314ms
+00:00 +0: every mode opens, starts and takes real keys
+MODES
+practice · opened=true · typed=true
+course · opened=true · typed=true
+learn · opened=true · typed=true
+compete · opened=true · typed=true
+memorize · opened=true · typed=true
+recall · opened=true · typed=true
+exam · opened=true · typed=true
+kids · opened=true · typed=true
+00:50 +1: (tearDownAll)
+00:51 +1: All tests passed!

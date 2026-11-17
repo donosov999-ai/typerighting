@@ -77,5 +77,16 @@
     "platform": "web",
     "summary": "Release web build passed after conditional FFI isolation; MaterialIcons and CupertinoIcons assets were bundled.",
     "evidence": "docs/parity-evidence/acbdbac/web-build.txt"
+  },
+  {
+    "runId": "android-smoke-5fe23f5",
+    "sourceCommit": "5fe23f53eed81c11693b30923dc8d59bbd0e16dc",
+    "command": "flutter test integration_test/ios_smoke_test.dart -d emulator-5600",
+    "status": "pass",
+    "checkedAt": "2026-11-17T14:07:17+05:00",
+    "platform": "android-emulator",
+    "device": "typefree_phone / emulator-5600 / Android 16 API 36",
+    "summary": "Profile persisted, companion → practice menu → library-classic → trainer and three typed keys passed. Emulator result, not physical hardware.",
+    "evidence": "docs/parity-evidence/5fe23f5/android-smoke.txt"
   }
 ]

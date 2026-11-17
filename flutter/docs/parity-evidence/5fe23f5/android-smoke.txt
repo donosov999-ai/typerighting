@@ -1,0 +1,9 @@
+00:00 +0: loading /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/integration_test/ios_smoke_test.dart
+Running Gradle task 'assembleDebug'...                             12,6s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          305ms
+00:00 +0: first run → profile persisted natively → trainer typed
+SMOKE section=AppSection.practice, companion=false
+SMOKE texts=[Classics 📖, Exercise 1 of 2, Back, Next, WPM · speed, accuracy, errors, time, Type here, Keyboard input, The keyboard scrolls sideways and follows the next key. Turn the device to see all of it., Practice, Today, Practice, Progress, More]
+00:10 +1: (tearDownAll)
+00:11 +1: All tests passed!

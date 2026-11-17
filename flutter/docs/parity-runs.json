@@ -132,5 +132,16 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "A simulated migration read timeout showed the home warning and opened Progress. The corresponding Android notice test was not run because the AVD hit its disk-space gate.",
     "evidence": "docs/parity-evidence/b53294f/ios-migration-notice.txt"
+  },
+  {
+    "runId": "macos-smoke-6a7b41d",
+    "sourceCommit": "6a7b41d",
+    "command": "flutter test integration_test/ios_smoke_test.dart -d macos",
+    "status": "pass",
+    "checkedAt": "2026-11-17T14:23:06+05:00",
+    "platform": "macos",
+    "device": "macOS 26.6.2 arm64 / debug candidate",
+    "summary": "Native macOS build, profile persistence and trainer input passed. No store signing or same-ID installation was performed.",
+    "evidence": "docs/parity-evidence/6a7b41d/macos-smoke.txt"
   }
 ]

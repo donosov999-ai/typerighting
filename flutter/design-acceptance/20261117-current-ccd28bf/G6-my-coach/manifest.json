@@ -1,0 +1,106 @@
+{
+  "screen": "G6-my-coach",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "ccd28bf",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/07.png",
+    "sha256": "e7b9e433cd73d29f8e64ea949e14880e33b0cc3eabecfb0baf325d4ce83e9fda",
+    "cropXYXY": [
+      1020,
+      600,
+      1370,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.3429
+  },
+  "actual": {
+    "sha256": "ad05de5658a4f3b82514293b66c9775f8761f223e2a7195d00265adaba1e2153",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=6; Мой тренер / отключение"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1337
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Мой тренер» + статус подключения",
+      "My teachers / coach screen",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Тренер",
+      "Фото, имя, описание",
+      "Данные из _StandServer",
+      "—",
+      "—",
+      "fake stand server",
+      "PASS"
+    ],
+    [
+      "Доступ к данным",
+      "Задания / метрики / ошибки",
+      "Список разрешений",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Отключение",
+      "«Отключить тренера» + пояснение",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Самостоятельная практика",
+      "«Заниматься самостоятельно»",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "6fc37d6075ececcdc0b05305ea20de9ad1198d45265a3400024c2b2fb0a6f179",
+    "overlay-50.png": "c2633796d1d0122c2f014b99c97386e12678167aa7bda67604459ee96aded09d",
+    "comparison-panel.png": "2898c90e32fd76cd0562a74a38d4776cdaef625e3824596874db993a31c1ac25"
+  }
+}

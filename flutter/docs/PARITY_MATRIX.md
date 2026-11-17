@@ -118,7 +118,7 @@
 | G3 | Карточка задания | draft | current | not accepted |
 | G4 | Настоящее упражнение назначения | not_packaged | stale/not current | not accepted |
 | G5 | Результат / ожидание сети / отзыв | not_packaged | stale/not current | not accepted |
-| G6 | Мой тренер / отключение | not_packaged | stale/not current | not accepted |
+| G6 | Мой тренер / отключение | draft | current | not accepted |
 | H1 | Преподаватель: ученики / invite | not_packaged | stale/not current | not accepted |
 | H2 | Программа из плейлистов | not_packaged | stale/not current | not accepted |
 | H3 | Разрешённый отчёт / комментарий | not_packaged | stale/not current | not accepted |

@@ -3,9 +3,12 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/key_statistics_store.dart';
 import '../data/local_repository.dart';
+import '../data/online_api.dart';
 import '../design_system/templates.dart';
 import '../domain/competition.dart';
 import '../domain/key_statistics.dart';
@@ -25,6 +28,8 @@ class CompetitionPage extends StatefulWidget {
     required this.onSaved,
     this.clock,
     this.onTyping,
+    this.online,
+    this.socialEnabled = false,
   });
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
@@ -34,6 +39,8 @@ class CompetitionPage extends StatefulWidget {
   final VoidCallback onExit;
   final VoidCallback? onTyping;
   final int Function()? clock;
+  final TypeFreeOnlineService? online;
+  final bool socialEnabled;
   final Future<void> Function(Map<String, dynamic>, List<Map<String, dynamic>>)
   onSaved;
   @override
@@ -41,8 +48,14 @@ class CompetitionPage extends StatefulWidget {
 }
 
 class CompetitionPageState extends State<CompetitionPage> {
-  final entry = TextEditingController(), focus = FocusNode();
+  final entry = TextEditingController(),
+      focus = FocusNode(),
+      nickController = TextEditingController();
   CompetitionSession? engine;
+  bool onlineBusy = false, onlineFailed = false, copied = false;
+  String onlineTitle = '', challengeUrl = '', challengeFrom = '';
+  num? challengeTarget;
+  List<Map<String, dynamic>> onlineRows = [];
   String previous = '', id = '';
   bool ignore = false, saving = false, saved = false;
   String? error;
@@ -117,6 +130,12 @@ class CompetitionPageState extends State<CompetitionPage> {
   void initState() {
     super.initState();
     entry.addListener(edit);
+    final prefs = widget.repository.data['prefs'] as Map;
+    nickController.text =
+        (prefs['certificateName_${widget.profile}'] ??
+                prefs['legacyCertificateName'] ??
+                'Anon')
+            .toString();
   }
 
   @override
@@ -145,6 +164,13 @@ class CompetitionPageState extends State<CompetitionPage> {
     widget.keyStatistics.recorder.discardSession();
     ghostTimer?.cancel();
     setState(() {
+      onlineTitle = '';
+      onlineRows = [];
+      challengeUrl = '';
+      challengeTarget = null;
+      challengeFrom = '';
+      onlineFailed = false;
+      copied = false;
       id =
           'compete-${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(0x7fffffff)}';
       ghost = replay == null
@@ -320,6 +346,7 @@ class CompetitionPageState extends State<CompetitionPage> {
         } catch (_) {
           /* Optional companion. */
         }
+        unawaited(submitLeague());
       }
       return true;
     } catch (_) {
@@ -331,6 +358,179 @@ class CompetitionPageState extends State<CompetitionPage> {
     }
   }
 
+  Future<void> openChallenge(String id) async {
+    final online = widget.online;
+    if (online == null || onlineBusy) return;
+    setState(() {
+      onlineBusy = true;
+      onlineFailed = false;
+    });
+    final challenge = await online.challenge(id);
+    final discipline = challenge?['discipline'];
+    if (challenge == null || !competitionDisciplines.contains(discipline)) {
+      if (mounted) {
+        setState(() {
+          onlineBusy = false;
+          onlineFailed = true;
+        });
+      }
+      return;
+    }
+    final replayId = challenge['replay_id'];
+    final replay = replayId is String && replayId.isNotEmpty
+        ? await online.replay(replayId)
+        : null;
+    start(discipline as String, replay: replay);
+    if (!mounted) return;
+    setState(() {
+      challengeTarget = challenge['target_wpm'] as num?;
+      challengeFrom = challenge['from_nick']?.toString() ?? '';
+      onlineBusy = false;
+    });
+  }
+
+  Future<void> submitLeague() async {
+    final online = widget.online, result = point;
+    if (online == null ||
+        result == null ||
+        !widget.socialEnabled ||
+        widget.profile == 'kids') {
+      return;
+    }
+    await online.submitLeague(
+      nick: nickController.text.trim().isEmpty
+          ? 'Anon'
+          : nickController.text.trim(),
+      discipline: result['exercise'] as String,
+      language: result['contentLanguage'] as String,
+      wpm: result['wpm'] as num,
+      accuracy: result['accuracy'] as num,
+    );
+  }
+
+  Future<void> openLeaderboard() async {
+    final online = widget.online;
+    if (online == null || onlineBusy) return;
+    setState(() {
+      onlineBusy = true;
+      onlineFailed = false;
+    });
+    final discipline = point?['exercise'] as String? ?? 'sprint';
+    final language =
+        point?['contentLanguage'] as String? ??
+        competitionLanguage(widget.language);
+    final rows = await online.leaderboard(
+      discipline: discipline,
+      language: language,
+    );
+    if (!mounted) return;
+    setState(() {
+      onlineRows = rows;
+      onlineTitle = widget.tr('comp.leaderboard');
+      onlineBusy = false;
+    });
+  }
+
+  Future<void> openLeague() async {
+    final online = widget.online;
+    if (online == null || onlineBusy) return;
+    setState(() {
+      onlineBusy = true;
+      onlineFailed = false;
+    });
+    final discipline = point?['exercise'] as String? ?? 'sprint';
+    final language =
+        point?['contentLanguage'] as String? ??
+        competitionLanguage(widget.language);
+    final rows = await online.leagueBoard(
+      discipline: discipline,
+      language: language,
+    );
+    if (!mounted) return;
+    setState(() {
+      onlineRows = rows;
+      onlineTitle = widget.tr('comp.league');
+      onlineBusy = false;
+    });
+  }
+
+  Future<void> publishLeaderboard() async {
+    final online = widget.online, result = point;
+    if (online == null ||
+        result == null ||
+        onlineBusy ||
+        !widget.socialEnabled ||
+        widget.profile == 'kids') {
+      return;
+    }
+    final nick = nickController.text.trim();
+    if (nick.length < 2) {
+      setState(() => onlineFailed = true);
+      return;
+    }
+    setState(() {
+      onlineBusy = true;
+      onlineFailed = false;
+    });
+    final ok = await online.submitLeaderboard({
+      'name': nick,
+      'discipline': result['exercise'],
+      'lang': result['contentLanguage'],
+      'wpm': result['wpm'],
+      'accuracy': result['accuracy'],
+      'ms': result['elapsedMs'],
+    });
+    if (!mounted) return;
+    if (ok) {
+      await widget.repository.transaction((doc) {
+        (doc['prefs'] as Map)['certificateName_${widget.profile}'] = nick;
+      });
+      onlineBusy = false;
+      await openLeaderboard();
+    } else {
+      setState(() {
+        onlineBusy = false;
+        onlineFailed = true;
+      });
+    }
+  }
+
+  Future<void> createChallenge() async {
+    final online = widget.online, result = point;
+    if (online == null || result == null || onlineBusy) return;
+    setState(() {
+      onlineBusy = true;
+      onlineFailed = false;
+      copied = false;
+    });
+    final replayId = await online.saveReplay(
+      nick: nickController.text.trim().isEmpty
+          ? 'Anon'
+          : nickController.text.trim(),
+      discipline: result['exercise'] as String,
+      language: result['contentLanguage'] as String,
+      wpm: result['wpm'] as num,
+      accuracy: result['accuracy'] as num,
+      timeline: result['timeline'] as List,
+    );
+    final id = await online.createChallenge(
+      nick: nickController.text.trim().isEmpty
+          ? 'Anon'
+          : nickController.text.trim(),
+      discipline: result['exercise'] as String,
+      language: result['contentLanguage'] as String,
+      target: result['wpm'] as num,
+      accuracy: result['accuracy'] as num,
+      replayId: replayId,
+    );
+    if (!mounted) return;
+    setState(() {
+      challengeUrl = id == null ? '' : TypeFreeOnlineService.challengeUrl(id);
+      onlineFailed = id == null;
+      onlineBusy = false;
+    });
+  }
+
   @override
   void dispose() {
     if (engine != null && engine!.result == null) {
@@ -339,6 +539,7 @@ class CompetitionPageState extends State<CompetitionPage> {
     ghostTimer?.cancel();
     entry.removeListener(edit);
     entry.dispose();
+    nickController.dispose();
     focus.dispose();
     super.dispose();
   }
@@ -358,7 +559,31 @@ class CompetitionPageState extends State<CompetitionPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (race == null) ...[
-              Text(widget.tr('compete.intro.store')),
+              Text(
+                widget.tr(
+                  widget.socialEnabled
+                      ? 'compete.intro'
+                      : 'compete.intro.store',
+                ),
+              ),
+              if (widget.socialEnabled && widget.online != null)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton(
+                      key: const ValueKey('competition-board'),
+                      onPressed: onlineBusy ? null : openLeaderboard,
+                      child: Text(widget.tr('comp.leaderboard')),
+                    ),
+                    if (widget.profile != 'kids')
+                      OutlinedButton(
+                        key: const ValueKey('competition-league'),
+                        onPressed: onlineBusy ? null : openLeague,
+                        child: Text(widget.tr('comp.league')),
+                      ),
+                  ],
+                ),
               if (widget.language != 'en' && widget.language != 'ru')
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
@@ -666,6 +891,22 @@ class CompetitionPageState extends State<CompetitionPage> {
                 ),
                 if (saving) const LinearProgressIndicator(),
                 if (saved) Text(competitionCopy(widget.language, 'saved')),
+                if (saved && challengeTarget != null)
+                  Text(
+                    '${widget.tr(result.wpm > challengeTarget! ? 'comp.beat' : 'comp.short').replaceAll('{nick}', challengeFrom)} · $challengeTarget WPM',
+                  ),
+                if (saved && widget.socialEnabled && widget.profile != 'kids')
+                  SizedBox(
+                    width: 260,
+                    child: TextField(
+                      key: const ValueKey('competition-nick'),
+                      controller: nickController,
+                      maxLength: 24,
+                      decoration: InputDecoration(
+                        labelText: widget.tr('acc.nick'),
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 12,
@@ -687,9 +928,79 @@ class CompetitionPageState extends State<CompetitionPage> {
                         onPressed: () => start(race.discipline, replay: point),
                         child: Text(competitionCopy(widget.language, 'ghost')),
                       ),
+                    if (saved &&
+                        widget.socialEnabled &&
+                        widget.profile != 'kids') ...[
+                      OutlinedButton(
+                        key: const ValueKey('competition-publish'),
+                        onPressed: onlineBusy ? null : publishLeaderboard,
+                        child: Text(widget.tr('comp.publish')),
+                      ),
+                      OutlinedButton(
+                        key: const ValueKey('competition-challenge'),
+                        onPressed: onlineBusy ? null : createChallenge,
+                        child: Text(widget.tr('comp.challenge')),
+                      ),
+                      OutlinedButton(
+                        key: const ValueKey('competition-league-result'),
+                        onPressed: onlineBusy ? null : openLeague,
+                        child: Text(widget.tr('comp.league')),
+                      ),
+                    ],
+                    if (saved && widget.socialEnabled)
+                      OutlinedButton(
+                        key: const ValueKey('competition-board-result'),
+                        onPressed: onlineBusy ? null : openLeaderboard,
+                        child: Text(widget.tr('comp.leaderboard')),
+                      ),
                   ],
                 ),
               ],
+            ],
+            if (onlineBusy) const LinearProgressIndicator(),
+            if (onlineFailed) Text(widget.tr('share.fail')),
+            if (challengeUrl.isNotEmpty) ...[
+              SelectableText(challengeUrl),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton(
+                    key: const ValueKey('competition-challenge-copy'),
+                    onPressed: () async {
+                      await Clipboard.setData(
+                        ClipboardData(text: challengeUrl),
+                      );
+                      if (mounted) setState(() => copied = true);
+                    },
+                    child: Text(
+                      widget.tr(copied ? 'share.copied' : 'share.copy'),
+                    ),
+                  ),
+                  TextButton(
+                    key: const ValueKey('competition-challenge-open'),
+                    onPressed: () => launchUrl(
+                      Uri.parse(challengeUrl),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: const Text('↗'),
+                  ),
+                ],
+              ),
+            ],
+            if (onlineTitle.isNotEmpty) ...[
+              Text(onlineTitle, style: Theme.of(context).textTheme.titleMedium),
+              for (var i = 0; i < onlineRows.length; i++)
+                ListTile(
+                  dense: true,
+                  key: ValueKey('competition-online-row-$i'),
+                  leading: Text('${onlineRows[i]['rank'] ?? i + 1}'),
+                  title: Text(
+                    '${onlineRows[i]['name'] ?? onlineRows[i]['nick'] ?? '—'}',
+                  ),
+                  trailing: Text(
+                    '${onlineRows[i]['wpm'] ?? 0} WPM · ${onlineRows[i]['accuracy'] ?? 0}%',
+                  ),
+                ),
             ],
             if (error != null)
               Text(
@@ -697,7 +1008,8 @@ class CompetitionPageState extends State<CompetitionPage> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             const SizedBox(height: 20),
-            Text(competitionCopy(widget.language, 'local')),
+            if (!widget.socialEnabled || widget.online == null)
+              Text(competitionCopy(widget.language, 'local')),
           ],
         ),
       ),

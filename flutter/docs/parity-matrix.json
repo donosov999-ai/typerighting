@@ -650,7 +650,8 @@
       ],
       "automatedTests": [
         "test/competition_parity_test.dart",
-        "test/competition_flow_test.dart"
+        "test/competition_flow_test.dart",
+        "test/competition_online_test.dart"
       ],
       "knownGaps": [],
       "functionalStatus": "not_assessed",
@@ -671,9 +672,12 @@
       "tasks": [
         "be1afcd2-294f-46dc-adcb-f06f8b372eae"
       ],
-      "automatedTests": [],
+      "automatedTests": [
+        "test/online_api_test.dart",
+        "test/competition_online_test.dart"
+      ],
       "knownGaps": [
-        "Online leaderboard is not connected; local-only tests cannot close this group."
+        "Leaderboard publish/read is implemented; live provider and native acceptance remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",
@@ -693,9 +697,12 @@
       "tasks": [
         "be1afcd2-294f-46dc-adcb-f06f8b372eae"
       ],
-      "automatedTests": [],
+      "automatedTests": [
+        "test/online_api_test.dart",
+        "test/competition_online_test.dart"
+      ],
       "knownGaps": [
-        "Weekly league is not connected."
+        "Weekly league submit/read is implemented; live provider and native acceptance remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",
@@ -715,9 +722,12 @@
       "tasks": [
         "be1afcd2-294f-46dc-adcb-f06f8b372eae"
       ],
-      "automatedTests": [],
+      "automatedTests": [
+        "test/online_api_test.dart",
+        "test/competition_online_test.dart"
+      ],
       "knownGaps": [
-        "Incoming and outgoing challenges are not connected."
+        "Incoming and outgoing challenges are implemented; deep-link and live-provider acceptance remain open."
       ],
       "functionalStatus": "not_assessed",
       "nativeStatus": "not_run",

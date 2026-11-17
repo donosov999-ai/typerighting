@@ -1,7 +1,6 @@
-# TypeFree Flutter · isolated local candidate · 25 October 2026
+# TypeFree Flutter · isolated integration candidate
 
-This is a working ordinary-practice and structured-course slice, not a replacement for TypeFree 2.60.4.
-Baseline: 2fa2b77f032e77b759b29b44d223c7f91578597b. Old src and installed user data remain untouched.
+This is the local Flutter migration of TypeFree. Legacy release baseline: `2fa2b77f032e77b759b29b44d223c7f91578597b` (TypeFree 2.60.4). The Tauri sources and installed user data are not a development target.
 
 ## Run locally
 
@@ -15,28 +14,33 @@ flutter analyze
 flutter run -d macos
 ```
 
-The helper freezes the owner candidate outside this public checkout and verifies its recorded hashes on reuse. The ignored pubspec_overrides.yaml points to that local snapshot. No private Synapse artwork/source is committed here. This dependency setup is for this machine only; CI/release requires the owner's accepted, accessible package revision. Do not silently substitute a different pet or vendor the private package into the public repository.
+The helper freezes the owner candidate outside this public checkout and verifies its recorded hashes on reuse. The ignored `pubspec_overrides.yaml` points to that local snapshot. No private Synapse artwork/source is committed here. Do not substitute another pet or vendor the private package into the public repository.
 
-Web: `flutter build web --no-web-resources-cdn`, serve build/web on loopback. Web assets include the shared private runtime; do not publish this build without the release review/authorization.
-macOS candidate ID: pro.typefree.candidate.typefreeFlutterFoundation, distinct from the installed app. Generated icons/entitlements/platform packaging are not store-ready.
+Web: `flutter build web --no-web-resources-cdn`, serve `build/web` on loopback. Web assets include the shared private runtime; do not publish this build without release review/authorization.
 
-## Working scope
+## Current implementation
 
-Ordinary practice uses canonical source content for seven languages (159 exercise variants), physical keyboard geometry/maps, digits, no-punctuation mode, flow, custom text and blocking/bridge options. Three Shestov banks are excluded from both catalogue and selection. The Dart engine matches 47 exported TS event traces (2,827 events). This is not the entire original course library.
+- Seven main modes, 33 kids levels, three profiles, seven interface languages, two switchable templates, course/adaptive statistics, achievements, settings and offline audio.
+- Legacy WebView migration, conflict-preserving recovery, history export/import and transactional local storage.
+- Legacy nickname/PIN account with secure credential storage, merge rules, startup/after-session sync and deletion.
+- Offline `tr_sessions` queue with stable device identity and idempotent retry.
+- Desktop/web online leaderboard, weekly league, challenges and certificate sharing. Mobile store social features remain disabled; local practice works without sign-in or network.
 
-Two templates each support light/dark/system appearance. The actual practice widget retains its session/timing/text when appearance changes. At 1280x720 the full five-row keyboard, controls and completion actions fit; narrow screens scroll without shrinking the whole UI. Long text scrolls inside its own viewport.
+The executable inventory is `docs/parity-matrix.json`; the readable report is `docs/PARITY_MATRIX.md`.
 
-Header: canonical shared head image opens the actual shared animated Synapse panel; header portrait is static. Shared advisor receives a fact only after a real eligible result is saved. No LLM service, invented care score or network backend is configured. Reduced motion disables the panel ticker. Shared package remains a local owner candidate, not an accepted production dependency.
+```sh
+python3 tool/parity_matrix.py build
+python3 tool/parity_matrix.py
+python3 tool/verify_transfer_scope.py
+```
 
-Candidate history/preferences use separate local storage (typefree.flutter.candidate.v1); appearance uses a separate preference key. Native writes use pending/backup/rename, web uses a single document write. Transaction tests cover failures, retry and duplicate result IDs. No original account credentials or original app containers are accessed.
+The matrix covers 59 function groups and 71 design states. Task coverage, automated tests, native verification, visual comparison and Denis's acceptance are separate levels. It does not declare migration complete.
 
-## Migration boundary and remaining work
+## Remaining release gates
 
-Local-transfer envelope implements explicit allowlist/checksum/atomic receipt/conflict checks. It is tested on fixtures only. A native, separately named macOS WKWebsiteDataStore was seeded with synthetic data in one process and read in a second process, then transferred into the real Dart file store and reloaded. Run `python3 tool/run_webkit_fixture.py`; evidence docs/webkit-fixture-proof-20261025.json. This is not a packaged Tauri-to-Flutter update proof. NO real Tauri WebView-to-Flutter extraction, installed-app update, native crash recovery or migration of real users has been validated. The progress page now displays a frozen imported archive separately from new sessions, with archived records/stars/achievements. It does not invent profile/language/exercise identity absent in the old history. Raw archives remain unchanged when new history is capped. Missing supported preferences are adapted without overwriting an existing choice. Never replace the installed app from this candidate.
+- Physical iOS/Android/desktop checks, same-ID updates with real legacy data, interrupted writes and native file dialogs.
+- Fresh reference/actual/overlay packages for the current build, all required language/profile/theme/viewport variants and Denis's design decision.
+- Flutter desktop updater and signed release-channel verification.
+- Live provider acceptance without synthetic data, store signing, version/build and release approval.
 
-Structured course: 19 canonical lessons for each of seven languages, source-matching generated content (133 golden cases), per-line blocking input, stars/unlock and transactional save/retry. Source course reports last-line WPM/accuracy; stars use total errors. New per-key EMA/heatmap measurements are not yet wired, so full course parity is still pending.
-
-Not ported yet: AI/competition/memory/recall/exam/kids flows, full statistics/achievements, help/audio/export settings and all route localization. Account/coach candidates remain separate; no fake auth, pupils or reports. Author playlist editor remains private and is not shipped. See F1_COURSE_HANDOFF_20261025.md and STAGE_HANDOFF_20261025.md and the design migration plan.
-
-Design reference: /Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/DESIGN_TEMPLATE_REF.md
-Migration plan: /Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/FLUTTER_MIGRATION_PLAN.md
+The candidate is not a production release. Do not publish Flutter sources to the current public repository and do not run store upload scripts without explicit authorization.

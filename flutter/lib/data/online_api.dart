@@ -45,12 +45,100 @@ class SupabaseRawRpcTransport implements RawRpcTransport {
   }
 }
 
+abstract class LeaderboardTransport {
+  Future<bool> submit(Map<String, dynamic> row);
+  Future<List<dynamic>> top(String discipline, String language, int limit);
+}
+
+class SupabaseLeaderboardTransport implements LeaderboardTransport {
+  SupabaseLeaderboardTransport({http.Client? client})
+    : _client = client ?? http.Client(),
+      _ownsClient = client == null;
+
+  static const _origin = 'https://iuvvheeocobhiothfgei.supabase.co';
+  static const _publishableKey =
+      'sb_publishable_A2vJ5DjemTZIKrKX6XGqvQ_WaiuAkk1';
+
+  final http.Client _client;
+  final bool _ownsClient;
+
+  Map<String, String> get _headers => {
+    'apikey': _publishableKey,
+    'Authorization': 'Bearer $_publishableKey',
+    'Content-Type': 'application/json',
+  };
+
+  @override
+  Future<bool> submit(Map<String, dynamic> row) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_origin/rest/v1/typing_leaderboard'),
+            headers: {..._headers, 'Prefer': 'return=minimal'},
+            body: jsonEncode(row),
+          )
+          .timeout(const Duration(seconds: 15));
+      return response.statusCode >= 200 && response.statusCode < 300;
+    } on Object {
+      return false;
+    }
+  }
+
+  @override
+  Future<List<dynamic>> top(
+    String discipline,
+    String language,
+    int limit,
+  ) async {
+    try {
+      final response = await _client
+          .get(
+            Uri.parse('$_origin/rest/v1/typing_leaderboard').replace(
+              queryParameters: {
+                'discipline': 'eq.$discipline',
+                'lang': 'eq.$language',
+                'order': 'wpm.desc',
+                'limit': '$limit',
+              },
+            ),
+            headers: _headers,
+          )
+          .timeout(const Duration(seconds: 15));
+      if (response.statusCode < 200 || response.statusCode >= 300) return [];
+      final value = jsonDecode(response.body);
+      return value is List ? value : [];
+    } on Object {
+      return [];
+    }
+  }
+
+  void dispose() {
+    if (_ownsClient) _client.close();
+  }
+}
+
 class TypeFreeOnlineService {
-  const TypeFreeOnlineService(this._transport);
+  const TypeFreeOnlineService(this._transport, [this._leaderboard]);
 
   static const _origin = 'https://iuvvheeocobhiothfgei.supabase.co';
 
   final RawRpcTransport _transport;
+  final LeaderboardTransport? _leaderboard;
+
+  Future<bool> submitLeaderboard(Map<String, dynamic> row) =>
+      _leaderboard?.submit(row) ?? Future.value(false);
+
+  Future<List<Map<String, dynamic>>> leaderboard({
+    required String discipline,
+    required String language,
+    int limit = 10,
+  }) async {
+    final rows = await _leaderboard?.top(discipline, language, limit) ?? [];
+    return [
+      for (final row in rows)
+        if (row is Map) Map<String, dynamic>.from(row),
+    ];
+  }
 
   Future<String?> saveReplay({
     required String nick,

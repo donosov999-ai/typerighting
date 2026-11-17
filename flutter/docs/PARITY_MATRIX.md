@@ -39,10 +39,10 @@
 | 21 | Наизусть: пять степеней скрытия, промежуточный/финальный итог | test/memorize_parity_test.dart<br>test/memorize_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 22 | Память: показать/скрыть/ввести, лучший span; recall.ts | test/recall_parity_test.dart<br>test/recall_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 23 | Пять соревновательных дисциплин; compete.ts | test/competition_parity_test.dart<br>test/competition_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
-| 24 | Гонка, призрак/повтор, результат; compete-net.ts | test/competition_parity_test.dart<br>test/competition_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
-| 25 | Рейтинг, nickname submission; leaderboard.ts | — | Online leaderboard is not connected; local-only tests cannot close this group. |
-| 26 | Недельная лига; compete.ts/net | — | Weekly league is not connected. |
-| 27 | Вызовы по ссылке; compete-net.ts | — | Incoming and outgoing challenges are not connected. |
+| 24 | Гонка, призрак/повтор, результат; compete-net.ts | test/competition_parity_test.dart<br>test/competition_flow_test.dart<br>test/competition_online_test.dart | Полная нативная/визуальная приёмка не закрыта. |
+| 25 | Рейтинг, nickname submission; leaderboard.ts | test/online_api_test.dart<br>test/competition_online_test.dart | Leaderboard publish/read is implemented; live provider and native acceptance remain open. |
+| 26 | Недельная лига; compete.ts/net | test/online_api_test.dart<br>test/competition_online_test.dart | Weekly league submit/read is implemented; live provider and native acceptance remain open. |
+| 27 | Вызовы по ссылке; compete-net.ts | test/online_api_test.dart<br>test/competition_online_test.dart | Incoming and outgoing challenges are implemented; deep-link and live-provider acceptance remain open. |
 | 28 | Тест печати 1/5/10 минут, цель; main.ts | test/exam_parity_test.dart<br>test/exam_flow_test.dart | Полная нативная/визуальная приёмка не закрыта. |
 | 29 | Сертификат/печать/публикация; cert.ts/main.ts | test/online_api_test.dart<br>test/exam_flow_test.dart | Local PNG and desktop/web public certificate sharing are implemented; live provider and native acceptance remain open. |
 | 30 | История/график/серия/цель/прогноз; stats-store.ts | test/progress_metrics_test.dart<br>test/progress_period_test.dart<br>test/legacy_view_test.dart<br>test/history_import_test.dart | Полная нативная/визуальная приёмка не закрыта. |

@@ -16,6 +16,32 @@ class FakeRawTransport implements RawRpcTransport {
   }
 }
 
+class FakeLeaderboard implements LeaderboardTransport {
+  final submitted = <Map<String, dynamic>>[];
+  String? discipline, language;
+  int? limit;
+
+  @override
+  Future<bool> submit(Map<String, dynamic> row) async {
+    submitted.add(row);
+    return true;
+  }
+
+  @override
+  Future<List<dynamic>> top(
+    String discipline,
+    String language,
+    int limit,
+  ) async {
+    this.discipline = discipline;
+    this.language = language;
+    this.limit = limit;
+    return [
+      {'name': 'A', 'wpm': 65},
+    ];
+  }
+}
+
 const uuid = '12345678-1234-4123-8123-123456789012';
 
 void main() {
@@ -126,6 +152,19 @@ void main() {
       );
     },
   );
+
+  test('leaderboard uses the separate table transport', () async {
+    final table = FakeLeaderboard();
+    final service = TypeFreeOnlineService(FakeRawTransport(), table);
+    expect(await service.submitLeaderboard({'name': 'A', 'wpm': 65}), isTrue);
+    expect(table.submitted.single, {'name': 'A', 'wpm': 65});
+    expect(await service.leaderboard(discipline: 'sprint', language: 'en'), [
+      {'name': 'A', 'wpm': 65},
+    ]);
+    expect(table.discipline, 'sprint');
+    expect(table.language, 'en');
+    expect(table.limit, 10);
+  });
 
   test(
     'raw Supabase transport decodes scalar UUID and returns null on errors',

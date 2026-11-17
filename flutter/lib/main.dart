@@ -164,7 +164,10 @@ Future<void> main() async {
       enabled: kReleaseMode,
       appVersion: appVersion,
     );
-    final online = TypeFreeOnlineService(SupabaseRawRpcTransport());
+    final online = TypeFreeOnlineService(
+      SupabaseRawRpcTransport(),
+      SupabaseLeaderboardTransport(),
+    );
     // Teacher cabinet (coach/2) — only in builds with TYPEFREE_COACH.
     Map<dynamic, dynamic> prefsNow() => repo.data['prefs'] as Map;
     final coach = TypeFreeCoach.fromEnvironment(
@@ -234,7 +237,7 @@ Future<void> main() async {
           legacyAccount: legacyAccount,
           online: online,
           socialEnabled: kIsWeb || !mobile,
-          links: coach == null ? null : AppLinks().uriLinkStream,
+          links: coach == null && mobile ? null : AppLinks().uriLinkStream,
           appearance: AppearanceController(
             resources.registry,
             PreferenceStore(),
@@ -362,7 +365,7 @@ class TypeFreeApp extends StatefulWidget {
   final String? deviceLanguage;
   final bool migrationPending;
 
-  /// Teacher cabinet (coach/2) and the app's incoming links; null — off.
+  /// Optional teacher cabinet and enabled incoming coach/challenge links.
   final TypeFreeCoach? coach;
   final LegacyAccountService? legacyAccount;
   final TypeFreeOnlineService? online;
@@ -553,17 +556,33 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     return v is Map ? (v[language] ?? v['en'] ?? key).toString() : key;
   }
 
+  void handleIncomingLink(Uri uri) {
+    final challenge = uri.queryParameters['challenge'];
+    if (widget.socialEnabled &&
+        challenge != null &&
+        RegExp(r'^[0-9a-f-]{36}$', caseSensitive: false).hasMatch(challenge)) {
+      showSection(AppSection.compete);
+      unawaited(competitionKey.currentState?.openChallenge(challenge));
+      return;
+    }
+    final coach = widget.coach;
+    if (coach != null) {
+      unawaited(
+        coach.handleLink(() => navigatorKey.currentState, uri, language),
+      );
+    }
+  }
+
   @override
   void initState() {
     super.initState();
-    if (widget.coach case final coach?) {
-      coachLinks = widget.links?.listen(
-        (uri) => unawaited(
-          coach.handleLink(() => navigatorKey.currentState, uri, language),
-        ),
-        onError: (Object _) {},
-      );
-    }
+    coachLinks = widget.links?.listen(
+      handleIncomingLink,
+      onError: (Object _) {},
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) handleIncomingLink(Uri.base);
+    });
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     appForeground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     final prefs = widget.repository.data['prefs'] as Map;
@@ -2569,6 +2588,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                       if (section == AppSection.compete) {
                         return CompetitionPage(
                           key: competitionKey,
+                          online: widget.online,
+                          socialEnabled: widget.socialEnabled,
                           repository: widget.repository,
                           keyStatistics: keyStatistics,
                           language: language,

@@ -35,10 +35,10 @@ TEST_MAP = {
     21: ['memorize_parity_test.dart', 'memorize_flow_test.dart'],
     22: ['recall_parity_test.dart', 'recall_flow_test.dart'],
     23: ['competition_parity_test.dart', 'competition_flow_test.dart'],
-    24: ['competition_parity_test.dart', 'competition_flow_test.dart'],
-    25: [],
-    26: [],
-    27: [],
+    24: ['competition_parity_test.dart', 'competition_flow_test.dart', 'competition_online_test.dart'],
+    25: ['online_api_test.dart', 'competition_online_test.dart'],
+    26: ['online_api_test.dart', 'competition_online_test.dart'],
+    27: ['online_api_test.dart', 'competition_online_test.dart'],
     28: ['exam_parity_test.dart', 'exam_flow_test.dart'],
     29: ['online_api_test.dart', 'exam_flow_test.dart'],
     30: ['progress_metrics_test.dart', 'progress_period_test.dart', 'legacy_view_test.dart', 'history_import_test.dart'],
@@ -74,9 +74,9 @@ TEST_MAP = {
 }
 
 GAPS = {
-    25: ['Online leaderboard is not connected; local-only tests cannot close this group.'],
-    26: ['Weekly league is not connected.'],
-    27: ['Incoming and outgoing challenges are not connected.'],
+    25: ['Leaderboard publish/read is implemented; live provider and native acceptance remain open.'],
+    26: ['Weekly league submit/read is implemented; live provider and native acceptance remain open.'],
+    27: ['Incoming and outgoing challenges are implemented; deep-link and live-provider acceptance remain open.'],
     29: ['Local PNG and desktop/web public certificate sharing are implemented; live provider and native acceptance remain open.'],
     37: ['Legacy nickname/PIN UI and RPC are implemented; live provider and physical-device acceptance remain open.'],
     41: ['Session logging, device isolation and offline queue are implemented; live provider and physical-device acceptance remain open.'],

@@ -9,8 +9,8 @@ import '../data/webview_migration.dart';
 /// First launch after the same-ID update from the Tauri app (Android): an
 /// invisible WebView opens the old origin, reads its localStorage and hands
 /// the values to [importWebviewValues]. On a timeout before import or a
-/// WebView error, the app starts and retries on the next launch. Once a write
-/// begins it is awaited; a stalled native write can still block startup.
+/// WebView error, the app starts and retries on the next launch. A stalled
+/// write offers an explicit exit without deleting or marking old data as read.
 class TauriMigrationGate extends StatefulWidget {
   const TauriMigrationGate({
     super.key,
@@ -135,6 +135,31 @@ class _TauriMigrationGateState extends State<TauriMigrationGate> {
                       key: const ValueKey('migration-slow-write'),
                       textAlign: TextAlign.center,
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      migrationRecoveryCopy(
+                        WidgetsBinding
+                            .instance
+                            .platformDispatcher
+                            .locale
+                            .languageCode,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(
+                      key: const ValueKey('migration-open-without-wait'),
+                      onPressed: finish,
+                      child: Text(
+                        migrationOpenCopy(
+                          WidgetsBinding
+                              .instance
+                              .platformDispatcher
+                              .locale
+                              .languageCode,
+                        ),
+                      ),
+                    ),
                   ],
                 ],
               ),
@@ -157,3 +182,27 @@ String migrationSlowCopy(String language) =>
       'pt': 'O salvamento está demorando mais que o normal. Aguarde; seus dados anteriores não foram excluídos.',
     }[language] ??
     'Saving is taking longer than usual. Please wait; your previous data has not been deleted.';
+
+String migrationRecoveryCopy(String language) =>
+    const {
+      'ru': 'Можно открыть приложение сейчас. Прежние данные останутся в старой версии; перенос можно повторить.',
+      'en': 'You can open the app now. Previous data stays in the old version; the transfer can be retried.',
+      'es': 'Puedes abrir la app ahora. Los datos anteriores permanecen en la versión anterior; puedes reintentar el traspaso.',
+      'de': 'Du kannst die App jetzt öffnen. Die bisherigen Daten bleiben in der alten Version; der Transfer lässt sich wiederholen.',
+      'fr': 'Vous pouvez ouvrir l’app maintenant. Les anciennes données restent dans l’ancienne version ; le transfert peut être répété.',
+      'it': 'Puoi aprire l’app ora. I vecchi dati restano nella vecchia versione; il trasferimento può essere ripetuto.',
+      'pt': 'Você pode abrir o app agora. Os dados anteriores ficam na versão antiga; a transferência pode ser repetida.',
+    }[language] ??
+    'You can open the app now. Previous data stays in the old version; the transfer can be retried.';
+
+String migrationOpenCopy(String language) =>
+    const {
+      'ru': 'Открыть приложение',
+      'en': 'Open app',
+      'es': 'Abrir la app',
+      'de': 'App öffnen',
+      'fr': 'Ouvrir l’app',
+      'it': 'Apri l’app',
+      'pt': 'Abrir o app',
+    }[language] ??
+    'Open app';

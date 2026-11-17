@@ -120,6 +120,40 @@ void main() {
     },
   );
 
+  testWidgets(
+    'stalled write offers a safe explicit exit without completion flag',
+    (tester) async {
+      final store = DelayedStore();
+      final repo = LocalRepository(store);
+      var done = 0;
+      await tester.pumpWidget(
+        TauriMigrationGate(
+          repository: repo,
+          origin: tauriIosOrigin,
+          timeout: const Duration(seconds: 3),
+          slowWriteAfter: const Duration(seconds: 1),
+          onDone: () => done++,
+        ),
+      );
+      for (var i = 0; i < 25 && !store.entered.isCompleted; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final webview = tester.widget<WebViewWidget>(find.byType(WebViewWidget));
+      await webview.platform.params.controller.runJavaScript(
+        '''TypeFreeMigration.postMessage(JSON.stringify({ok:true, values:{tr_dark:"1"}}));''',
+      );
+      await tester.pump(const Duration(seconds: 4));
+      final open = find.byKey(const ValueKey('migration-open-without-wait'));
+      expect(open, findsOneWidget);
+      await tester.tap(open);
+      expect(done, 1);
+      expect(needsWebviewMigration(repo.data), true);
+      store.release.complete();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(done, 1);
+    },
+  );
+
   testWidgets('actual migration gate finishes and records read', (
     tester,
   ) async {

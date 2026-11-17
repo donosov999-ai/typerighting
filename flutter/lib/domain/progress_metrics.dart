@@ -17,8 +17,9 @@ class SpeedForecast {
 SpeedForecast? speedForecast(List<num> orderedWpm, num target) {
   final ys = orderedWpm.skip(max(0, orderedWpm.length - 30)).toList(),
       n = min(30, orderedWpm.length);
-  if (!target.isFinite || target <= 0 || n < 5 || ys.last >= target)
+  if (!target.isFinite || target <= 0 || n < 5 || ys.last >= target) {
     return null;
+  }
   num sx = 0, sy = 0, sxx = 0, sxy = 0;
   for (var i = 0; i < n; i++) {
     sx += i;

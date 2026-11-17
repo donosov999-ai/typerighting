@@ -4,7 +4,7 @@ import '../design_system/templates.dart';
 
 /// «Профиль и язык» (A6): profile style, interface language and theme.
 /// Profiles and their captions are the source ones (src/profiles.ts,
-/// profile.<id> keys); the sketch's «Мужской/Женский» are generated captions.
+/// `profile.<id>` keys); the sketch's «Мужской/Женский» are generated captions.
 const profileIds = ['m', 'f', 'kids'];
 const profileEmoji = {'m': '⌨️', 'f': '🌸', 'kids': '🐱'};
 const profileAccent = {

@@ -892,6 +892,7 @@ class _SliderRow extends StatelessWidget {
 
 class NavTile extends StatelessWidget {
   const NavTile({
+    super.key,
     required this.icon,
     required this.accent,
     required this.title,

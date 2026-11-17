@@ -340,7 +340,7 @@ String? fingerHint(
   if (id == null) return null;
   const homes = {'a', 's', 'd', 'f', 'j', 'k', 'l', 'semi'};
   final langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
-  final i = langs.indexOf(language) < 0 ? 1 : langs.indexOf(language);
+  final i = langs.contains(language) ? langs.indexOf(language) : 1;
   if (id == 'space') {
     return const [
       'Большой палец',

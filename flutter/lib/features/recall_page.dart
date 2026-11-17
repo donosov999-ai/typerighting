@@ -783,7 +783,7 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                                   vertical: 4,
                                 ),
                                 child: Text(
-                                  '${nextSetText(result.nextSpan, widget.language)}',
+                                  nextSetText(result.nextSpan, widget.language),
                                 ),
                               ),
                               const SizedBox(height: 4),

@@ -3,12 +3,11 @@
 String? sessionSeriesKey(Map<String, dynamic> row) {
   const fields = ['profile', 'language', 'mode', 'difficulty'];
   if (fields.any((k) => row[k] is! String || (row[k] as String).isEmpty) ||
-      row['historyEligible'] == false)
+      row['historyEligible'] == false) {
     return null;
+  }
   return fields
-      .map(
-        (k) => (row[k] as String).length.toString() + ':' + (row[k] as String),
-      )
+      .map((k) => '${(row[k] as String).length}:${row[k] as String}')
       .join('|');
 }
 

@@ -70,8 +70,9 @@ class _ProgressPageState extends State<ProgressPage> {
   @override
   void didUpdateWidget(covariant ProgressPage old) {
     super.didUpdateWidget(old);
-    if (old.profile != widget.profile || old.language != widget.language)
+    if (old.profile != widget.profile || old.language != widget.language) {
       series = null;
+    }
   }
 
   Future<void> saveTarget() async {
@@ -102,7 +103,7 @@ class _ProgressPageState extends State<ProgressPage> {
         widget.exporter,
         now(),
       );
-      if (mounted)
+      if (mounted) {
         setState(
           () => status = copy(
             result == ArtifactExportOutcome.cancelled
@@ -112,6 +113,7 @@ class _ProgressPageState extends State<ProgressPage> {
                 : 'saved',
           ),
         );
+      }
     } catch (_) {
       if (mounted) setState(() => status = copy('failed'));
     } finally {
@@ -132,7 +134,7 @@ class _ProgressPageState extends State<ProgressPage> {
         Uint8List.fromList(utf8.encode(jsonEncode(envelope))),
         'application/json',
       );
-      if (mounted)
+      if (mounted) {
         setState(
           () => recoveryStatus = copy(
             result == ArtifactExportOutcome.cancelled
@@ -142,6 +144,7 @@ class _ProgressPageState extends State<ProgressPage> {
                 : 'saved',
           ),
         );
+      }
     } catch (_) {
       if (mounted) setState(() => recoveryStatus = copy('failed'));
     } finally {
@@ -150,7 +153,9 @@ class _ProgressPageState extends State<ProgressPage> {
   }
 
   Future<void> useRecoveryName(String name) async {
-    if (name.length > 512 || !['m', 'f', 'kids'].contains(widget.profile)) return;
+    if (name.length > 512 || !['m', 'f', 'kids'].contains(widget.profile)) {
+      return;
+    }
     try {
       await widget.repository.transaction((doc) {
         (doc['prefs'] as Map)['certificateName_${widget.profile}'] = name;
@@ -987,9 +992,12 @@ String progressCopy(String language, String key) {
       'Mostrar mais',
     ],
     'nameRecoveryTitle': [
-      'Сохранённые имена сертификата', 'Saved certificate names',
-      'Nombres de certificado guardados', 'Gespeicherte Zertifikatsnamen',
-      'Noms de certificat enregistrés', 'Nomi del certificato salvati',
+      'Сохранённые имена сертификата',
+      'Saved certificate names',
+      'Nombres de certificado guardados',
+      'Gespeicherte Zertifikatsnamen',
+      'Noms de certificat enregistrés',
+      'Nomi del certificato salvati',
       'Nomes de certificado guardados',
     ],
     'nameRecoveryHint': [
@@ -1002,13 +1010,21 @@ String progressCopy(String language, String key) {
       'Escolha um nome para o perfil atual. As outras cópias e o aviso permanecem.',
     ],
     'nameUse': [
-      'Использовать это имя', 'Use this name', 'Usar este nombre',
-      'Diesen Namen verwenden', 'Utiliser ce nom', 'Usa questo nome', 'Usar este nome',
+      'Использовать это имя',
+      'Use this name',
+      'Usar este nombre',
+      'Diesen Namen verwenden',
+      'Utiliser ce nom',
+      'Usa questo nome',
+      'Usar este nome',
     ],
     'nameSaved': [
-      'Имя сохранено для текущего профиля.', 'Name saved for the current profile.',
-      'Nombre guardado para el perfil actual.', 'Name für das aktuelle Profil gespeichert.',
-      'Nom enregistré pour le profil actuel.', 'Nome salvato per il profilo attuale.',
+      'Имя сохранено для текущего профиля.',
+      'Name saved for the current profile.',
+      'Nombre guardado para el perfil actual.',
+      'Name für das aktuelle Profil gespeichert.',
+      'Nom enregistré pour le profil actuel.',
+      'Nome salvato per il profilo attuale.',
       'Nome guardado para o perfil atual.',
     ],
     'recoverySave': [

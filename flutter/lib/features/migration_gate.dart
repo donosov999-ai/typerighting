@@ -54,8 +54,9 @@ class _TauriMigrationGateState extends State<TauriMigrationGate> {
         importing = true;
         timer?.cancel();
         slowTimer = Timer(widget.slowWriteAfter, () {
-          if (mounted && importing && !finished)
+          if (mounted && importing && !finished) {
             setState(() => slowWrite = true);
+          }
         });
         await importWebviewValues(widget.repository, raw);
       }

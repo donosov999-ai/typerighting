@@ -2499,6 +2499,17 @@
       "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
       "summary": "First run, native profile persistence, trainer navigation and three typed keys passed with 100% accuracy. Not a physical-device result.",
       "evidence": "docs/parity-evidence/d51aa88/ios-smoke.txt"
+    },
+    {
+      "runId": "android-smoke-7cec2f5",
+      "sourceCommit": "7cec2f5fe14a51c003da1e5464f698eed4660d2e",
+      "command": "flutter test integration_test/ios_smoke_test.dart -d emulator-5600",
+      "status": "blocked",
+      "checkedAt": "2026-11-17T10:30:27+05:00",
+      "platform": "android-emulator",
+      "device": "typefree_phone / emulator-5600 / Android 16 API 36",
+      "summary": "Build/retry was blocked by disk exhaustion; the final runner stalled before Gradle after the emulator timed out. No Android native PASS is claimed.",
+      "evidence": "docs/parity-evidence/7cec2f5/android-smoke-blocked.txt"
     }
   ]
 }

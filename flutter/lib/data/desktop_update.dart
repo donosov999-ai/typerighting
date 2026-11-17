@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
+import 'package:cryptography/cryptography.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -10,6 +12,93 @@ export 'update_platform_stub.dart'
 
 const updateManifestUrl =
     'https://github.com/donosov999-ai/typerighting/releases/latest/download/latest.json';
+
+/// Embedded minisign public key from src-tauri/tauri.conf.json (base64 of the
+/// whole minisign public-key file, including the untrusted comment).
+const updatePublicKey =
+    'dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNFMEJCMTNCREFCQzRCMUYKUldRZlM3emFPN0VMUGliMjIvbUhBYkg0STgraC9Lamx5NDlmeUgzczVyYVY5blFJc3NSMWZySCsK';
+
+class MinisignException implements Exception {
+  const MinisignException(this.message);
+  final String message;
+  @override
+  String toString() => 'MinisignException: $message';
+}
+
+/// Parses a minisign public-key file (base64-encoded string as stored in
+/// tauri.conf.json) and returns the raw 32-byte Ed25519 public key.
+Uint8List minisignPublicKeyBytes(String encoded) {
+  final text = utf8.decode(base64Decode(encoded));
+  final lines = text.split('\n');
+  if (lines.length < 2) {
+    throw const MinisignException('Invalid minisign public key format');
+  }
+  final raw = base64Decode(lines[1]);
+  if (raw.length != 42 || raw[0] != 0x45 || raw[1] != 0x64) {
+    throw const MinisignException('Unsupported minisign public key algorithm');
+  }
+  return Uint8List.fromList(raw.sublist(10));
+}
+
+/// Parses a minisign signature file and returns (keyId, signature bytes,
+/// trusted comment).
+({Uint8List keyId, Uint8List signature, String trustedComment})
+minisignParseSignature(String encoded) {
+  final lines = encoded.split('\n');
+  String? trustedComment;
+  String? signatureLine;
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith('trusted comment: ')) {
+      trustedComment = lines[i].substring('trusted comment: '.length);
+      for (var j = i + 1; j < lines.length; j++) {
+        if (lines[j].trim().isNotEmpty) {
+          signatureLine = lines[j].trim();
+          break;
+        }
+      }
+      break;
+    }
+  }
+  if (trustedComment == null || signatureLine == null) {
+    throw const MinisignException('Invalid minisign signature format');
+  }
+  final raw = base64Decode(signatureLine);
+  if (raw.length != 74 || raw[0] != 0x45 || raw[1] != 0x64) {
+    throw const MinisignException('Unsupported minisign signature algorithm');
+  }
+  return (
+    keyId: Uint8List.fromList(raw.sublist(2, 10)),
+    signature: Uint8List.fromList(raw.sublist(10)),
+    trustedComment: trustedComment,
+  );
+}
+
+/// Verifies a minisign signature for [data]. [publicKeyEncoded] is the base64
+/// public-key file (same as [updatePublicKey]); [signatureEncoded] is the
+/// signature file content from latest.json.
+Future<bool> verifyMinisign(
+  String publicKeyEncoded,
+  String signatureEncoded,
+  Uint8List data,
+) async {
+  try {
+    final publicKeyBytes = minisignPublicKeyBytes(publicKeyEncoded);
+    final parsed = minisignParseSignature(signatureEncoded);
+    final publicKey = SimplePublicKey(
+      publicKeyBytes,
+      type: KeyPairType.ed25519,
+    );
+    final signature = Signature(parsed.signature, publicKey: publicKey);
+    final message = Uint8List.fromList([
+      ...data,
+      ...utf8.encode(parsed.trustedComment),
+      0x0a,
+    ]);
+    return await Ed25519().verify(message, signature: signature);
+  } on Object {
+    return false;
+  }
+}
 
 int compareVersions(String first, String second) {
   final a = first.split('.').map(int.tryParse).toList();
@@ -78,6 +167,23 @@ class DesktopUpdateService {
 
   Future<bool> download(DesktopUpdateInfo info) =>
       launchUrl(Uri.parse(info.url), mode: LaunchMode.externalApplication);
+
+  /// Downloads the update artifact and verifies its minisign signature with
+  /// the embedded [updatePublicKey]. Returns the artifact bytes only when the
+  /// signature is valid; returns null on any network or verification failure.
+  Future<Uint8List?> downloadAndVerify(DesktopUpdateInfo info) async {
+    try {
+      final response = await _client
+          .get(Uri.parse(info.url))
+          .timeout(const Duration(seconds: 60));
+      if (response.statusCode != 200) return null;
+      final bytes = response.bodyBytes;
+      final ok = await verifyMinisign(updatePublicKey, info.signature, bytes);
+      return ok ? bytes : null;
+    } on Object {
+      return null;
+    }
+  }
 
   void dispose() {
     if (_ownsClient) _client.close();

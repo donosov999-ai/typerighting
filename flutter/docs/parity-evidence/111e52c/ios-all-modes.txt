@@ -1,0 +1,15 @@
+00:00 +0: loading /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/integration_test/modes_smoke_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           19,2s
+00:00 +0: every mode opens, starts and takes real keys
+MODES
+practice · opened=true · typed=true
+course · opened=true · typed=true
+learn · opened=true · typed=true
+compete · opened=true · typed=true
+memorize · opened=true · typed=true
+recall · opened=true · typed=true
+exam · opened=true · typed=true
+kids · opened=true · typed=true
+00:52 +1: (tearDownAll)
+00:53 +1: All tests passed!

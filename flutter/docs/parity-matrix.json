@@ -2540,6 +2540,17 @@
       "device": "typefree_phone / emulator-5600 / Android 16 API 36",
       "summary": "Profile persisted, companion → practice menu → library-classic → trainer and three typed keys passed. Emulator result, not physical hardware.",
       "evidence": "docs/parity-evidence/5fe23f5/android-smoke.txt"
+    },
+    {
+      "runId": "ios-all-modes-111e52c",
+      "sourceCommit": "111e52c",
+      "command": "flutter test integration_test/modes_smoke_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+      "status": "pass",
+      "checkedAt": "2026-11-17T14:10:56+05:00",
+      "platform": "ios-simulator",
+      "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+      "summary": "All eight modes opened, started and advanced with real typed input: practice, course, learn, compete, memorize, recall, exam, kids.",
+      "evidence": "docs/parity-evidence/111e52c/ios-all-modes.txt"
     }
   ]
 }

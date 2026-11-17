@@ -1,0 +1,97 @@
+{
+  "screen": "H1-teacher-students",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "6cf0d04",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/08.png",
+    "sha256": "4b45c5b2d9fb6ef5ab7fa3202a0c4f699e465ce2c47179ff9dbae66e7f98316d",
+    "cropXYXY": [
+      30,
+      90,
+      490,
+      380
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 2.5435
+  },
+  "actual": {
+    "sha256": "25c98b11ecf80c0980587524be1b963a99f29127835b4d58d6a01cb6a61cf6c3",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=2; кабинет преподавателя со списком учеников"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 738
+  },
+  "rows": [
+    [
+      "Шапка",
+      "TypeFree + профиль преподавателя",
+      "TeacherCabinetScreen",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Приглашение",
+      "Одноразовая ссылка + копирование",
+      "Invite flow",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Список учеников",
+      "Таблица: имя, группа, дата, прогресс, действия",
+      "Список из _StandServer",
+      "мобильная компоновка",
+      "—",
+      "fake stand server",
+      "PASS"
+    ],
+    [
+      "Группы",
+      "Фильтры по группам",
+      "—",
+      "—",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "f6eeea0a0a1135c876a3223d7cff8e499a8547fc5d5bc1fbb3695392ccdf0074",
+    "overlay-50.png": "1d7c0aa6d7874a4e0325ffdc80b6908dc9834b5f55c255c78275317bb0b2d916",
+    "comparison-panel.png": "005e60d7f26708488fcdc2c39615820c30d594ee3f0d2600751049b4c42fabf9"
+  }
+}

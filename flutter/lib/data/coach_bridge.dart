@@ -320,6 +320,29 @@ class TypeFreeCoach {
         ),
       );
 
+  Future<void> openAssignments(
+    BuildContext context,
+    String language, {
+    required void Function(String ref, Map<String, Object?> data) onOpen,
+  }) => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (route) => typeFreeCoachFrame(language)(
+        route,
+        coachLine(language, 'assignmentsMenu'),
+        StudentAssignmentsPanel(
+          client: client,
+          catalog: catalog(language),
+          auth: auth,
+          strings: v2Strings(language),
+          refresh: results,
+          onStart: (task, i) =>
+              onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
+        ),
+        const [],
+      ),
+    ),
+  );
+
   /// Full-screen sign-in (Google / Apple / e-mail link) in TypeFree's frame;
   /// closes itself once signed in.
   Future<void> openSignIn(BuildContext context, String language) {
@@ -1025,6 +1048,24 @@ const coachCopy = <String, List<String>>{
     'Inviter des élèves et voir leurs entraînements',
     'Invita studenti e vedi i loro allenamenti',
     'Convide alunos e veja os treinos deles',
+  ],
+  'assignmentsMenu': [
+    'Мои задания',
+    'My assignments',
+    'Mis tareas',
+    'Meine Aufgaben',
+    'Mes devoirs',
+    'I miei compiti',
+    'Minhas tarefas',
+  ],
+  'assignmentsMenuHint': [
+    'Ваши упражнения и планы',
+    'Your exercises and plans',
+    'Tus ejercicios y planes',
+    'Deine Übungen und Pläne',
+    'Vos exercices et vos plans',
+    'I tuoi esercizi e piani',
+    'Seus exercícios e planos',
   ],
   'mine': [
     'Мои преподаватели',

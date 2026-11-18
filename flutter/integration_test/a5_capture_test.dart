@@ -52,6 +52,11 @@ void main() {
     for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
+    expect(find.text('Мои задания'), findsOneWidget);
+    expect(find.text('Справка'), findsOneWidget);
     await _save(binding, 'a5_actual', _a5Path);
+    await tester.tap(find.text('Справка'));
+    await tester.pump();
+    expect(find.textContaining('Выберите режим'), findsOneWidget);
   });
 }

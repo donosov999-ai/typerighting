@@ -224,7 +224,8 @@ void main() {
     );
     await tester.pump();
     expect(find.text('Кабинет преподавателя'), findsOneWidget);
-    expect(find.text('Мои преподаватели'), findsOneWidget);
+    expect(find.text('Мои задания'), findsOneWidget);
+    expect(find.text('Справка'), findsOneWidget);
   });
 }
 

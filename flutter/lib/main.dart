@@ -421,10 +421,26 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   final progressMessenger = GlobalKey<ScaffoldMessengerState>();
 
   void showCoachUnavailable(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(coachLine(language, 'unavailable'))),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(coachLine(language, 'unavailable'))));
   }
+
+  void showHelp(BuildContext context) => unawaited(
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(helpCopy(language, 'title')),
+        content: Text(helpCopy(language, 'body')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(tr('nav.back')),
+          ),
+        ],
+      ),
+    ),
+  );
 
   RecordedHistory? recordedHistory;
   late KeyboardModel keyboard;
@@ -3222,13 +3238,19 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         },
       ),
       modeTile(
-        Icons.groups_outlined,
-        0xFF8B7CF6,
-        coachLine(language, 'mine'),
-        coachLine(language, 'mineHint'),
+        Icons.assignment_outlined,
+        0xFF14A3A3,
+        coachLine(language, 'assignmentsMenu'),
+        coachLine(language, 'assignmentsMenuHint'),
         () {
           if (widget.coach case final coach?) {
-            unawaited(coach.openMyCoaches(c, language));
+            unawaited(
+              coach.openAssignments(
+                c,
+                language,
+                onOpen: (ref, data) => unawaited(openCoachRef(ref, data)),
+              ),
+            );
           } else {
             showCoachUnavailable(c);
           }
@@ -3269,6 +3291,13 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       () => showSection(AppSection.account),
     ),
     modeTile(
+      Icons.help_outline,
+      0xFF4F8DFD,
+      helpCopy(language, 'title'),
+      helpCopy(language, 'hint'),
+      () => showHelp(c),
+    ),
+    modeTile(
       Icons.verified_user_outlined,
       0xFF22B07D,
       accountCopy(language, 'data'),
@@ -3300,4 +3329,31 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     exporter: widget.artifactExporter,
     clock: widget.clock,
   );
+}
+
+String helpCopy(String language, String key) {
+  const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
+  const values = {
+    'title': ['Справка', 'Help', 'Ayuda', 'Hilfe', 'Aide', 'Aiuto', 'Ajuda'],
+    'hint': [
+      'Ответы на вопросы и поддержка',
+      'Answers and support',
+      'Respuestas y soporte',
+      'Antworten und Support',
+      'Réponses et assistance',
+      'Risposte e supporto',
+      'Respostas e suporte',
+    ],
+    'body': [
+      'Выберите режим на вкладке «Практика» и печатайте по подсказке. Результаты сохраняются на устройстве. Настройки звука, темы, языка и данных находятся в разделе «Ещё».',
+      'Choose a mode in Practice and type along with the prompt. Results stay on your device. Sound, theme, language and data settings are in More.',
+      'Elige un modo en Práctica y escribe siguiendo la guía. Los resultados se guardan en el dispositivo. Los ajustes de sonido, tema, idioma y datos están en Más.',
+      'Wähle einen Modus unter Üben und tippe nach Vorgabe. Ergebnisse bleiben auf dem Gerät. Einstellungen für Ton, Design, Sprache und Daten findest du unter Mehr.',
+      'Choisissez un mode dans Pratique et tapez en suivant le texte. Les résultats restent sur l’appareil. Les réglages du son, du thème, de la langue et des données sont dans Plus.',
+      'Scegli una modalità in Pratica e digita seguendo il testo. I risultati restano sul dispositivo. Le impostazioni di audio, tema, lingua e dati sono in Altro.',
+      'Escolha um modo em Prática e digite seguindo o texto. Os resultados ficam no dispositivo. As configurações de som, tema, idioma e dados estão em Mais.',
+    ],
+  };
+  final i = languages.indexOf(language);
+  return values[key]![i < 0 ? 1 : i];
 }

@@ -1,0 +1,29 @@
+{
+  "screen": "I3-backend-offline",
+  "status": "ready_for_review",
+  "ownerAcceptance": null,
+  "sourceCommit": "aaab3753fdeb0ddcedc6d2f2200182f021d2fa49",
+  "reference": {
+    "path": "design-acceptance/20261028-transfer-8e165b3/I3-backend-offline/reference-sheet.png",
+    "sha256": "2b4fda8fadb490dd4ae5fe68e6a872f840e306449516c9f7c0b6b60d3cc6420f",
+    "cropXYXY": [20, 596, 362, 1016]
+  },
+  "actual": {
+    "sha256": "1edf4c970a6dde3417cdb203e0076c97dd05304be52257cb9ce52ebfa489b868",
+    "viewportCSS": [390, 844],
+    "devicePixelRatio": 3,
+    "screenshotSize": [1170, 2532],
+    "platform": "iOS simulator / iPhone 17e / iOS 26.5",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Сегодня; legacy autoSync вернул error=net"
+  },
+  "method": {"comparisonWidthCSS": 390, "retouch": false, "warp": false, "alpha": 0.5},
+  "outputs": {
+    "side-by-side.png": "d69b46c0ae60e6c7315770dfa43468da08278a76686b76c904fcbb5936fff88d",
+    "overlay-50.png": "6b9254b30052ec10c0fcb24626123381b48f7f774d9ce33405e840665fa159f1",
+    "comparison-panel.png": "d69b46c0ae60e6c7315770dfa43468da08278a76686b76c904fcbb5936fff88d"
+  }
+}

@@ -1124,5 +1124,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "I4 is ready_for_review with expired-invite recovery actions.",
     "evidence": "design-acceptance/20261118-i4-849e86a/I4-expired-invite/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-aaab375",
+    "sourceCommit": "aaab3753fdeb0ddcedc6d2f2200182f021d2fa49",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:25:48Z",
+    "summary": "345 tests passed after adding the real sync-failure offline banner.",
+    "evidence": "docs/parity-evidence/aaab375/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-aaab375",
+    "sourceCommit": "aaab3753fdeb0ddcedc6d2f2200182f021d2fa49",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:25:48Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/aaab375/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-i3-capture-aaab375",
+    "sourceCommit": "aaab3753fdeb0ddcedc6d2f2200182f021d2fa49",
+    "command": "flutter test integration_test/i3_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:25:48Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "I3 is ready_for_review; banner appears after a real net failure and dismisses correctly.",
+    "evidence": "design-acceptance/20261118-i3-aaab375/I3-backend-offline/REPORT.md"
   }
 ]

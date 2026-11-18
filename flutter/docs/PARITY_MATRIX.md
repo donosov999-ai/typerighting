@@ -129,7 +129,7 @@ Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md)
 | H4 | Группы / отмена / замена назначения | draft | current | not accepted |
 | I1 | Приватные плейлисты автора | ready_for_review | stale/not current | not accepted |
 | I2 | Просмотр плейлиста / релизный список | ready_for_review | stale/not current | not accepted |
-| I3 | Backend недоступен, LOCAL работает | draft | stale/not current | not accepted |
+| I3 | Backend недоступен, LOCAL работает | ready_for_review | current | not accepted |
 | I4 | Просроченный код | ready_for_review | current | not accepted |
 | I5 | Flutter импорт: прерывание / повтор | ready_for_review | stale/not current | not accepted |
 | I6 | Светлая тема / доступность | ready_for_review | stale/not current | not accepted |

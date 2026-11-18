@@ -30,6 +30,7 @@ Future<void> main() async {
     resources.registry,
     PreferenceStore(),
     existingInstall: true,
+    legacyDark: true,
   );
   runApp(
     _Stand(

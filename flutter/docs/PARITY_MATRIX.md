@@ -140,7 +140,7 @@ Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md)
 | J5 | Память: старт | ready_for_review | stale/not current | not accepted |
 | J6 | Память: итог | ready_for_review | stale/not current | not accepted |
 | K1 | Рейтинг | ready_for_review | current | not accepted |
-| K2 | Недельная лига | draft | current | not accepted |
+| K2 | Недельная лига | ready_for_review | current | not accepted |
 | K3 | Вызов / повтор / ошибка загрузки | draft | current | not accepted |
 | K4 | Сертификат | ready_for_review | stale/not current | not accepted |
 | K5 | Старый аккаунт: регистрация | draft | stale/not current | not accepted |

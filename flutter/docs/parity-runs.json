@@ -1153,5 +1153,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "I3 is ready_for_review; banner appears after a real net failure and dismisses correctly.",
     "evidence": "design-acceptance/20261118-i3-aaab375/I3-backend-offline/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-98d6573",
+    "sourceCommit": "98d6573dab7fbe64542a660ed8676eea71fa023f",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:41:28Z",
+    "summary": "345 tests passed; G1/G2/G3/G6 remain draft with concrete gaps.",
+    "evidence": "docs/parity-evidence/98d6573/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-98d6573",
+    "sourceCommit": "98d6573dab7fbe64542a660ed8676eea71fa023f",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:41:28Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/98d6573/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g-capture-98d6573",
+    "sourceCommit": "98d6573dab7fbe64542a660ed8676eea71fa023f",
+    "command": "flutter build ios --simulator --debug -t lib/coach_preview.dart (COACH_SCREEN=5,8,3,6)",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:41:28Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Fresh dark captures reject G1/G2/G3/G6 as ready: decline, comments/offline, correct assignment card and independent practice are missing.",
+    "evidence": "design-acceptance/20261118-g-98d6573/G3-assignment-card/REPORT.md"
   }
 ]

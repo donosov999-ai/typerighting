@@ -1066,5 +1066,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "K5 is ready_for_review with a dark-theme registration capture.",
     "evidence": "design-acceptance/20261118-k5-52e2124/K5-legacy-account/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-353aa95",
+    "sourceCommit": "353aa9513cebd78501ed54b08e7205174e4b4c41",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:01:39Z",
+    "summary": "345 tests passed after aligning signed-in account actions and delete dialog.",
+    "evidence": "docs/parity-evidence/353aa95/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-353aa95",
+    "sourceCommit": "353aa9513cebd78501ed54b08e7205174e4b4c41",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:01:39Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/353aa95/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-k5-k6-capture-353aa95",
+    "sourceCommit": "353aa9513cebd78501ed54b08e7205174e4b4c41",
+    "command": "flutter test integration_test/k5_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:01:39Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "K6 signed-in and delete-confirm captures are ready_for_review.",
+    "evidence": "design-acceptance/20261118-k6-353aa95/K6-legacy-signed-in/REPORT.md"
   }
 ]

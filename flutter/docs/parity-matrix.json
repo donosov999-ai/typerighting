@@ -2313,9 +2313,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-fbe8b0b/K6-legacy-signed-in/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-k6-353aa95/K6-legacy-signed-in/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },

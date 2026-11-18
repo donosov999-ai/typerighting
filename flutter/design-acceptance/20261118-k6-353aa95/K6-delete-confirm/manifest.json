@@ -1,0 +1,29 @@
+{
+  "screen": "K6-delete-confirm",
+  "status": "ready_for_review",
+  "ownerAcceptance": null,
+  "sourceCommit": "353aa9513cebd78501ed54b08e7205174e4b4c41",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [1220, 760, 1480, 1000]
+  },
+  "actual": {
+    "sha256": "e485e7d8de1e60df748fa367811b3e6600a0cac6b8f1e7d71e2a9e54089cb2cf",
+    "viewportCSS": [390, 844],
+    "devicePixelRatio": 3,
+    "screenshotSize": [1170, 2532],
+    "platform": "iOS simulator / iPhone 17e / iOS 26.5",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Старый аккаунт: подтверждение удаления"
+  },
+  "method": {"comparisonWidthCSS": 390, "retouch": false, "warp": false, "alpha": 0.5},
+  "outputs": {
+    "side-by-side.png": "372694b2473adc3921f4e878f46ec9d054d88bfe2efcbb1e804fb23a85dac538",
+    "overlay-50.png": "ed944cf004fbc4e6f13f99e131353dda0868f3b4c703ed925f54b6fca6ddedfc",
+    "comparison-panel.png": "372694b2473adc3921f4e878f46ec9d054d88bfe2efcbb1e804fb23a85dac538"
+  }
+}

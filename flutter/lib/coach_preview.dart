@@ -241,6 +241,37 @@ class _StandState extends State<_Stand> {
         onSave: (_) async {},
         onAssign: (_) async {},
       ),
+      16 => TeacherCabinetScreen(
+        client: CoachClient(
+          _StandServer(noProfile: true),
+          appId: 'typerighting',
+        ),
+        auth: signedIn,
+        strings: strings,
+        frame: frame,
+      ),
+      15 => AssignLessonScreen(
+        lesson: CoachLesson(
+          title: 'Русские слова',
+          goal: '30 WPM · 90% точности',
+          steps: [
+            catalog.step({
+              'ref': 'course-3',
+              'amount': 1,
+              'unit': 'times',
+            }, 'typerighting'),
+            catalog.step({
+              'ref': 'practice',
+              'amount': 5,
+              'unit': 'minutes',
+            }, 'typerighting'),
+          ],
+        ),
+        targets: {'group:g1': '7Б', 'student:anna': 'Аня Петрова'},
+        strings: v2,
+        frame: frame,
+        onAssign: (_, _, _) async {},
+      ),
       4 => TeacherCabinetScreen(
         client: client,
         auth: signedIn,
@@ -334,6 +365,7 @@ class _StandServer implements CoachTransport {
     this.signedIn = true,
     this.ownText = false,
     this.expired = false,
+    this.noProfile = false,
   });
 
   /// Student card with the teacher's own-text step (coach/3.2).
@@ -344,6 +376,7 @@ class _StandServer implements CoachTransport {
 
   /// Signed out: the real transport refuses every call before the network.
   final bool signedIn;
+  final bool noProfile;
   static final _now = DateTime.now().toUtc();
   static String _ago(int minutes) =>
       _now.subtract(Duration(minutes: minutes)).toIso8601String();
@@ -624,7 +657,7 @@ class _StandServer implements CoachTransport {
       case 'templates_list':
         return {'lessons': []};
       case 'dashboard':
-        return board;
+        return noProfile ? {...board, 'profile': <String, Object?>{}} : board;
       case 'student_events':
         if (payload['app_id'] == 'psygames') {
           return {

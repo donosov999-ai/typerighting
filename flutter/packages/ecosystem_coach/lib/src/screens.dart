@@ -547,7 +547,7 @@ class _AcceptInviteScreenState extends State<AcceptInviteScreen> {
     'birth_data',
     'charts',
   }.where(widget.scopes.contains).toSet();
-  bool _consent = false;
+  bool _consent = false, _declined = false;
   late final _name = TextEditingController(text: widget.studentName);
 
   @override
@@ -595,6 +595,38 @@ class _AcceptInviteScreenState extends State<AcceptInviteScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.strings;
+    if (_declined) {
+      return widget.frame(
+        context,
+        s.acceptTitle,
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.person_off_outlined, size: 48),
+                const SizedBox(height: 16),
+                Text(
+                  s.declineConfirmed,
+                  key: const Key('coach-declined'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 20),
+                FilledButton.icon(
+                  key: const Key('coach-declined-practice'),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(s.independentPractice),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const [],
+      );
+    }
     final p = _preview;
     final auth = widget.auth;
     final errorBody = _error == 'invite_expired'
@@ -704,7 +736,7 @@ class _AcceptInviteScreenState extends State<AcceptInviteScreen> {
               const SizedBox(height: 12),
               OutlinedButton(
                 key: const Key('coach-decline'),
-                onPressed: () => Navigator.of(context).maybePop(),
+                onPressed: () => setState(() => _declined = true),
                 child: Text(s.declineInvite),
               ),
               const SizedBox(height: 8),

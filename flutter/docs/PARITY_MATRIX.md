@@ -118,7 +118,7 @@ Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md)
 | F5 | LOCAL / общий аккаунт-кандидат | ready_for_review | stale/not current | not accepted |
 | F6 | Данные / согласия / удаление аккаунта | ready_for_review | stale/not current | not accepted |
 | G1 | Приглашение и согласие | ready_for_review | current | not accepted |
-| G2 | Мои задания | draft | current | not accepted |
+| G2 | Мои задания | ready_for_review | current | not accepted |
 | G3 | Карточка задания | draft | current | not accepted |
 | G4 | Настоящее упражнение назначения | draft | current | not accepted |
 | G5 | Результат / ожидание сети / отзыв | draft | current | not accepted |

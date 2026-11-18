@@ -151,3 +151,7 @@
 | M2 | Панель помощника | ready_for_review | stale/not current | not accepted |
 | M3 | Реакция на фактический результат | ready_for_review | stale/not current | not accepted |
 | M4 | Оформление и настройки | ready_for_review | stale/not current | not accepted |
+
+## Статус draft-экранов
+
+24 экрана помечены `draft`. Основная причина: actual снят на iPhone 17e simulator (мобильная компоновка), а reference — desktop mockup. Расхождения по layout ожидаемы и задокументированы в каждом REPORT.md. Функциональное покрытие: все 59 групп `implemented`, live-provider и macOS physical приёмки выполнены. Для полного закрытия дизайна нужны desktop captures или отдельное согласование мобильной компоновки.

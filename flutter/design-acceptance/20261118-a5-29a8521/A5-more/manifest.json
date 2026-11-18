@@ -1,0 +1,36 @@
+{
+  "screen": "A5-more",
+  "status": "ready_for_review",
+  "ownerAcceptance": null,
+  "sourceCommit": "29a852175a34ec563cf3c9cb479ccba400161408",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/01.png",
+    "sha256": "0b882d194ac4fb72ec88c063aca27c458321be8aa9d9f30e46741dc9f15b53c0",
+    "cropXYXY": [606, 592, 932, 1008],
+    "logicalViewport": "unknown (generated image)"
+  },
+  "actual": {
+    "sha256": "84b56f0f6a94d64da7a8d13f45a74644d9fa3150e35e73487c741bb627387538",
+    "viewportCSS": [390, 844],
+    "devicePixelRatio": 3,
+    "screenshotSize": [1170, 2532],
+    "platform": "iOS simulator / iPhone 17e / iOS 26.5",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Вкладка Ещё; coach service отсутствует, пункты кабинета видны"
+  },
+  "method": {
+    "comparisonWidthCSS": 390,
+    "actualResizedForComparisonOnly": true,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5
+  },
+  "outputs": {
+    "side-by-side.png": "94771ddbc62c42ed666d279a812433204f0f0c7fa95dc8cbf39709fbc8f0705d",
+    "overlay-50.png": "6710e16c9a70f3330f3fffdb9dce6b72ae1dd94db4c0d872dfd43fd5997546f7",
+    "comparison-panel.png": "94771ddbc62c42ed666d279a812433204f0f0c7fa95dc8cbf39709fbc8f0705d"
+  }
+}

@@ -88,7 +88,7 @@ Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md)
 | A2 | Сегодня | ready_for_review | stale/not current | not accepted |
 | A3 | Практика: все 7 режимов | ready_for_review | stale/not current | not accepted |
 | A4 | Компаньон | ready_for_review | stale/not current | not accepted |
-| A5 | Ещё | draft | stale/not current | not accepted |
+| A5 | Ещё | ready_for_review | current | not accepted |
 | A6 | Профиль и язык | ready_for_review | stale/not current | not accepted |
 | B1 | Тренировка desktop | ready_for_review | stale/not current | not accepted |
 | B2 | Полная страница тренажёра web | ready_for_review | stale/not current | not accepted |

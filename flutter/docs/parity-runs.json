@@ -979,5 +979,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "K1 and K2 are both ready_for_review after adaptive layout changes.",
     "evidence": "design-acceptance/20261118-k2-82ab7bc/K2-weekly-league/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-29a8521",
+    "sourceCommit": "29a852175a34ec563cf3c9cb479ccba400161408",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T07:26:04Z",
+    "summary": "345 tests passed after adding More menu assignments and help entries.",
+    "evidence": "docs/parity-evidence/29a8521/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-29a8521",
+    "sourceCommit": "29a852175a34ec563cf3c9cb479ccba400161408",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T07:26:04Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/29a8521/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-a5-capture-29a8521",
+    "sourceCommit": "29a852175a34ec563cf3c9cb479ccba400161408",
+    "command": "flutter test integration_test/a5_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+    "status": "pass",
+    "checkedAt": "2026-11-18T07:26:04Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "A5 is ready_for_review with assignments, teacher cabinet and help entries.",
+    "evidence": "design-acceptance/20261118-a5-29a8521/A5-more/REPORT.md"
   }
 ]

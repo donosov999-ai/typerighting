@@ -1387,5 +1387,14 @@
     "device": "macOS 26.6.2 arm64 / physical desktop",
     "summary": "All eight modes opened and accepted real typed input on the physical Mac desktop.",
     "evidence": "docs/parity-evidence/f957511/macos-modes.txt"
+  },
+  {
+    "runId": "physical-devices-505341b",
+    "sourceCommit": "505341b72c427f0c87dc8c83f2834f14c15cf492",
+    "command": "flutter devices",
+    "status": "blocked",
+    "checkedAt": "2026-11-18T10:48:10Z",
+    "summary": "No physical iOS or Android devices and no wireless devices found; simulators do not replace physical acceptance.",
+    "evidence": "docs/parity-evidence/505341b/physical-devices.txt"
   }
 ]

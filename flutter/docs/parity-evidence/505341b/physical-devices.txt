@@ -1,0 +1,9 @@
+command: flutter devices
+checkedAt: 2026-11-18T10:48:10Z
+result:
+- sdk gphone64 arm64: Android emulator, not a physical device
+- TypeFree-Kimi-Parity-20261117: iOS Simulator, not a physical device
+- macOS desktop: physical desktop
+- Chrome: web
+Checking for wireless devices: none found.
+Physical iOS/Android acceptance remains blocked by device availability.

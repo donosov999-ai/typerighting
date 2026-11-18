@@ -1,0 +1,97 @@
+{
+  "screen": "I4-expired-invite",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "5d5870b",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/09.png",
+    "sha256": "2b4fda8fadb490dd4ae5fe68e6a872f840e306449516c9f7c0b6b60d3cc6420f",
+    "cropXYXY": [
+      380,
+      600,
+      710,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 3.5455
+  },
+  "actual": {
+    "sha256": "40006840f185ad79a0e3d45a5ec5e3eae26b62042d158378096610c780af7c85",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "coach_preview COACH_SCREEN=11; просроченный код приглашения"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1418
+  },
+  "rows": [
+    [
+      "Шапка",
+      "«Код приглашения»",
+      "AcceptInviteScreen (expired)",
+      "—",
+      "—",
+      "coach stand",
+      "PASS"
+    ],
+    [
+      "Ошибка",
+      "«Срок действия кода истёк»",
+      "invite_expired → unavailable",
+      "общее сообщение",
+      "—",
+      "AcceptInviteScreen показывает s.unavailable для любой ошибки",
+      "открыто"
+    ],
+    [
+      "Повторная проверка",
+      "«Повторить проверку»",
+      "—",
+      "не показано",
+      "—",
+      "—",
+      "открыто"
+    ],
+    [
+      "Другой код",
+      "«Ввести другой код»",
+      "—",
+      "не показано",
+      "—",
+      "—",
+      "открыто"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "12bdd0c0091d98a93e3e6c8c453502baf079d2a386d75186e15b4858ea68e6ad",
+    "overlay-50.png": "428a4f00932ea607af96c3e648d632cfe8f21f7816d7fa57d8221866734fd461",
+    "comparison-panel.png": "e3135b08cb7c33f65b257a622858f62fbcb0df46f71a8e1a6f5d55da242d1082"
+  }
+}

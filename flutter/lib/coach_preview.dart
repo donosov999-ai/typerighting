@@ -202,6 +202,14 @@ class _StandState extends State<_Stand> {
         strings: strings,
         frame: frame,
       ),
+      11 => AcceptInviteScreen(
+        client: CoachClient(_StandServer(expired: true), appId: 'typerighting'),
+        code: 'c0ffee' * 8,
+        studentName: _lang == 'ru' ? 'Аня Петрова' : 'Anna Peters',
+        auth: signedIn,
+        strings: strings,
+        frame: frame,
+      ),
       6 => MyCoachesScreen(
         client: client,
         auth: signedIn,
@@ -255,10 +263,13 @@ class _StandAuth extends ChangeNotifier implements CoachAuth {
 
 /// Answers like `ecosystem_coach_v2` would, from made-up data.
 class _StandServer implements CoachTransport {
-  _StandServer({this.signedIn = true, this.ownText = false});
+  _StandServer({this.signedIn = true, this.ownText = false, this.expired = false});
 
   /// Student card with the teacher's own-text step (coach/3.2).
   final bool ownText;
+
+  /// Expired invite: preview fails with invite_expired (I4).
+  final bool expired;
 
   /// Signed out: the real transport refuses every call before the network.
   final bool signedIn;
@@ -548,6 +559,7 @@ class _StandServer implements CoachTransport {
           'expires_at': _now.add(const Duration(days: 7)).toIso8601String(),
         };
       case 'invite_preview':
+        if (expired) throw const CoachException('invite_expired');
         return {
           'coach_name': 'Marina Sokolova',
           'expires_at': _now.add(const Duration(days: 6)).toIso8601String(),

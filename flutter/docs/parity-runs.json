@@ -781,5 +781,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured G5 practice result on the iOS simulator after a completed typing session.",
     "evidence": "design-acceptance/20261117-current-15324cf/G5-practice-result/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-5d5870b",
+    "sourceCommit": "5d5870beb5c4fcdd65faada4da02d83edd170f96",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T00:58:26Z",
+    "summary": "339 tests passed after adding the I4 capture helper and expired-invite stand.",
+    "evidence": "docs/parity-evidence/5d5870b/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-5d5870b",
+    "sourceCommit": "5d5870beb5c4fcdd65faada4da02d83edd170f96",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T00:58:26Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/5d5870b/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-i4-capture-5d5870b",
+    "sourceCommit": "5d5870beb5c4fcdd65faada4da02d83edd170f96",
+    "command": "flutter test integration_test/i4_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073 --dart-define=COACH_SCREEN=11 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T00:58:26Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "Captured I4 expired invite via coach_preview stand on the iOS simulator.",
+    "evidence": "design-acceptance/20261117-current-5d5870b/I4-expired-invite/REPORT.md"
   }
 ]

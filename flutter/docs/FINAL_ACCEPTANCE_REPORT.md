@@ -3,7 +3,7 @@
 ## Состояние
 
 Integration-ветка: `kimi/typefree-flutter-integration-20261116`
-HEAD: `8671e0c` (после K6-delete-confirm)
+HEAD: `9185491` (после связи документации приёмки)
 
 ## Проверки
 
@@ -37,4 +37,4 @@ HEAD: `8671e0c` (после K6-delete-confirm)
 
 ## Bundle
 
-Последний bundle: `typefree-flutter-integration-20261118-k6-delete.bundle` (HEAD 24f806b).
+Последний bundle: `typefree-flutter-integration-20261118-docs.bundle` (HEAD 9185491).

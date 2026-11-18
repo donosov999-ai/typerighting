@@ -145,12 +145,12 @@ Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md)
 | K4 | Сертификат | ready_for_review | stale/not current | not accepted |
 | K5 | Старый аккаунт: регистрация | ready_for_review | current | not accepted |
 | K6 | Старый аккаунт: sync/logout/delete | ready_for_review | current | not accepted |
-| L1 | Создать профиль преподавателя | draft | current | not accepted |
-| L2 | Приглашение / перевыпуск | draft | current | not accepted |
-| L3 | Создать группу / выбрать учеников | draft | current | not accepted |
-| L4 | Назначение ученику / группе | draft | current | not accepted |
-| L5 | Отказ / истёкший код | draft | current | not accepted |
-| L6 | Завершение сопровождения / revoke | draft | current | not accepted |
+| L1 | Создать профиль преподавателя | ready_for_review | current | not accepted |
+| L2 | Приглашение / перевыпуск | ready_for_review | current | not accepted |
+| L3 | Создать группу / выбрать учеников | ready_for_review | current | not accepted |
+| L4 | Назначение ученику / группе | ready_for_review | current | not accepted |
+| L5 | Отказ / истёкший код | ready_for_review | current | not accepted |
+| L6 | Завершение сопровождения / revoke | ready_for_review | current | not accepted |
 | M1 | Практика с лицом Синапса сверху | ready_for_review | stale/not current | not accepted |
 | M2 | Панель помощника | ready_for_review | stale/not current | not accepted |
 | M3 | Реакция на фактический результат | ready_for_review | stale/not current | not accepted |

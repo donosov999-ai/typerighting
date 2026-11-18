@@ -2326,9 +2326,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-46c4858/L1-teacher-profile/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-l-79fff68/L1-teacher-profile/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2339,9 +2339,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-16913d5/L2-invite-reissue/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-l-79fff68/L2-invite-reissue/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2352,9 +2352,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-6d34267/L3-groups/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-l-79fff68/L3-groups/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2365,9 +2365,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-7656266/L4-assign-program/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-l-79fff68/L4-assign-program/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2378,9 +2378,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-27ae06d/L5-invite-declined-expired/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-l-79fff68/L5-invite-declined-expired/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2391,9 +2391,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-6001736/L6-revoke-permissions/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-l-79fff68/L6-revoke-permissions/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },

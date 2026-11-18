@@ -1327,5 +1327,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "H1-H4 are ready_for_review with real cabinet, editor, report and assignment states.",
     "evidence": "design-acceptance/20261118-h-3776110/H4-group-assignments/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-79fff68",
+    "sourceCommit": "79fff686e140537c19c24954d83ecebf2b6c5b35",
+    "command": "flutter test -j 2 --timeout=5m && flutter test packages/ecosystem_coach/test",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:40:54Z",
+    "summary": "345 root tests and 28 ecosystem_coach tests passed after adding teacher and declined-invite states.",
+    "evidence": "docs/parity-evidence/79fff68/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-79fff68",
+    "sourceCommit": "79fff686e140537c19c24954d83ecebf2b6c5b35",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:40:54Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/79fff68/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-l-capture-79fff68",
+    "sourceCommit": "79fff686e140537c19c24954d83ecebf2b6c5b35",
+    "command": "flutter build ios --simulator --debug -t lib/coach_preview.dart && flutter test integration_test/l5_capture_test.dart",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:40:54Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "All L1-L6 states are ready_for_review, including declined and expired invites.",
+    "evidence": "design-acceptance/20261118-l-79fff68/L5-invite-declined-expired/REPORT.md"
   }
 ]

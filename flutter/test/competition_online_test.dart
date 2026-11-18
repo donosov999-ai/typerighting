@@ -111,6 +111,14 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('competition-challenge')));
     await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('competition-challenge-create')),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.byKey(const ValueKey('competition-challenge-create')),
+    );
+    await tester.pumpAndSettle();
     expect(raw.calls.any((c) => c['function'] == 'tr_replay_save'), isTrue);
     expect(
       raw.calls.any((c) => c['function'] == 'tr_challenge_create'),
@@ -125,6 +133,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(page.copied, isTrue);
 
+    await tester.tap(find.byKey(const ValueKey('competition-challenge-back')));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(
       find.byKey(const ValueKey('competition-league-result')),
     );

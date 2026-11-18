@@ -68,7 +68,8 @@ void main() {
     addTearDown(appearance.dispose);
     final raw = FakeRawRpcTransport();
     raw.responses['tr_replay_save'] = '12345678-1234-1234-1234-123456789012';
-    raw.responses['tr_challenge_create'] = '12345678-1234-1234-1234-123456789012';
+    raw.responses['tr_challenge_create'] =
+        '12345678-1234-1234-1234-123456789012';
     await tester.pumpWidget(
       TypeFreeApp(
         resources: resources,
@@ -105,13 +106,23 @@ void main() {
     }
     for (var i = 0; i < 120; i++) {
       await tester.pump(const Duration(milliseconds: 50));
-      if (find.byKey(const ValueKey('competition-challenge')).evaluate().isNotEmpty) {
+      if (find
+          .byKey(const ValueKey('competition-challenge'))
+          .evaluate()
+          .isNotEmpty) {
         break;
       }
     }
-    debugPrint('K3 result=${state.engine?.result} saved=${state.saved} error=${state.error}');
+    debugPrint(
+      'K3 result=${state.engine?.result} saved=${state.saved} error=${state.error}',
+    );
 
     await tester.tap(find.byKey(const ValueKey('competition-challenge')));
+    await tester.pump();
+    expect(find.text('Вызов другу'), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('competition-challenge-create')),
+    );
     for (var i = 0; i < 120; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }

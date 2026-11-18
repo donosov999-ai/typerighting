@@ -53,7 +53,7 @@ class CompetitionPageState extends State<CompetitionPage> {
       nickController = TextEditingController();
   CompetitionSession? engine;
   bool onlineBusy = false, onlineFailed = false, copied = false;
-  bool onlineLeague = false;
+  bool onlineLeague = false, challengeSetup = false;
   String onlineTitle = '', challengeUrl = '', challengeFrom = '';
   num? challengeTarget;
   List<Map<String, dynamic>> onlineRows = [];
@@ -168,6 +168,7 @@ class CompetitionPageState extends State<CompetitionPage> {
       onlineTitle = '';
       onlineLeague = false;
       onlineRows = [];
+      challengeSetup = false;
       challengeUrl = '';
       challengeTarget = null;
       challengeFrom = '';
@@ -562,7 +563,7 @@ class CompetitionPageState extends State<CompetitionPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (race == null && onlineTitle.isEmpty) ...[
+            if (race == null && onlineTitle.isEmpty && !challengeSetup) ...[
               Text(
                 widget.tr(
                   widget.socialEnabled
@@ -628,7 +629,7 @@ class CompetitionPageState extends State<CompetitionPage> {
                           onPressed: () => start(d, replay: storedReplay(d)),
                         ),
                 ),
-            ] else if (race != null) ...[
+            ] else if (race != null && !challengeSetup) ...[
               Wrap(
                 spacing: 12,
                 runSpacing: 8,
@@ -942,7 +943,9 @@ class CompetitionPageState extends State<CompetitionPage> {
                       ),
                       OutlinedButton(
                         key: const ValueKey('competition-challenge'),
-                        onPressed: onlineBusy ? null : createChallenge,
+                        onPressed: onlineBusy
+                            ? null
+                            : () => setState(() => challengeSetup = true),
                         child: Text(widget.tr('comp.challenge')),
                       ),
                       OutlinedButton(
@@ -961,6 +964,23 @@ class CompetitionPageState extends State<CompetitionPage> {
                 ),
               ],
             ],
+            if (challengeSetup && race != null && result != null)
+              _ChallengeSetup(
+                language: widget.language,
+                backLabel: widget.tr('nav.back'),
+                title: widget.tr('comp.${race.discipline}'),
+                nick: nickController.text.trim().isEmpty
+                    ? 'Anon'
+                    : nickController.text.trim(),
+                wpm: result.wpm,
+                accuracy: result.accuracy,
+                busy: onlineBusy,
+                onBack: () => setState(() {
+                  challengeSetup = false;
+                  challengeUrl = '';
+                }),
+                onCreate: createChallenge,
+              ),
             if (onlineBusy) const LinearProgressIndicator(),
             if (onlineFailed) Text(widget.tr('share.fail')),
             if (challengeUrl.isNotEmpty) ...[
@@ -1180,6 +1200,69 @@ String competitionCopy(String language, String key) {
       'Gareggia con il tuo replay',
       'Corra contra seu replay',
     ],
+    'challengeTitle': [
+      'Вызов другу',
+      'Challenge a friend',
+      'Reta a un amigo',
+      'Fordere einen Freund heraus',
+      'Défie un ami',
+      'Sfida un amico',
+      'Desafie um amigo',
+    ],
+    'challengeSubtitle': [
+      'Создайте секретную ссылку и соревнуйтесь!',
+      'Create a secret link and compete!',
+      '¡Crea un enlace secreto y compite!',
+      'Erstelle einen geheimen Link und tritt an!',
+      'Créez un lien secret et affrontez-vous !',
+      'Crea un link segreto e gareggia!',
+      'Crie um link secreto e compita!',
+    ],
+    'challengeCreate': [
+      '1. Создать вызов',
+      '1. Create challenge',
+      '1. Crear desafío',
+      '1. Herausforderung erstellen',
+      '1. Créer le défi',
+      '1. Crea sfida',
+      '1. Criar desafio',
+    ],
+    'challengeOpponent': [
+      '2. Результат соперника',
+      '2. Opponent result',
+      '2. Resultado del rival',
+      '2. Ergebnis des Gegners',
+      '2. Résultat de l’adversaire',
+      '2. Risultato dell’avversario',
+      '2. Resultado do adversário',
+    ],
+    'challengeExercise': [
+      'Упражнение',
+      'Exercise',
+      'Ejercicio',
+      'Übung',
+      'Exercice',
+      'Esercizio',
+      'Exercício',
+    ],
+    'challengeTarget': [
+      'Ваш результат и повтор будут приложены к ссылке.',
+      'Your result and replay are attached to the link.',
+      'Tu resultado y repetición se adjuntan al enlace.',
+      'Dein Ergebnis und Replay werden dem Link angehängt.',
+      'Votre résultat et votre replay sont joints au lien.',
+      'Il tuo risultato e replay sono allegati al link.',
+      'Seu resultado e replay são anexados ao link.',
+    ],
+    'challengeCreateButton': [
+      'Создать секретную ссылку',
+      'Create secret link',
+      'Crear enlace secreto',
+      'Geheimen Link erstellen',
+      'Créer un lien secret',
+      'Crea link segreto',
+      'Criar link secreto',
+    ],
     'leaderboardTitle': [
       'Общий рейтинг',
       'Overall leaderboard',
@@ -1237,6 +1320,164 @@ String competitionCopy(String language, String key) {
   };
   final i = languages.indexOf(language);
   return values[key]![i < 0 ? 1 : i];
+}
+
+class _ChallengeSetup extends StatelessWidget {
+  const _ChallengeSetup({
+    required this.language,
+    required this.backLabel,
+    required this.title,
+    required this.nick,
+    required this.wpm,
+    required this.accuracy,
+    required this.busy,
+    required this.onBack,
+    required this.onCreate,
+  });
+
+  final String language, backLabel, title, nick;
+  final num wpm, accuracy;
+  final bool busy;
+  final VoidCallback onBack;
+  final Future<void> Function() onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final tokens = Theme.of(context).extension<TypeFreeTokens>()!;
+    String copy(String key) => competitionCopy(language, key);
+    Widget panel(String heading, List<Widget> children) => Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: tokens['raisedSurface'],
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: tokens['border']),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            heading,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 12),
+          ...children,
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            key: const ValueKey('competition-challenge-back'),
+            onPressed: onBack,
+            icon: const Icon(Icons.arrow_back),
+            label: Text(backLabel),
+          ),
+        ),
+        Row(
+          children: [
+            const Text('⚔️', style: TextStyle(fontSize: 34)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    copy('challengeTitle'),
+                    style: Theme.of(context).textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  Text(
+                    copy('challengeSubtitle'),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth >= 720
+                ? (constraints.maxWidth - 12) / 2
+                : constraints.maxWidth;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                SizedBox(
+                  width: width,
+                  child: panel(copy('challengeCreate'), [
+                    Text(copy('challengeTarget')),
+                    const SizedBox(height: 16),
+                    InputDecorator(
+                      decoration: InputDecoration(
+                        labelText: copy('challengeExercise'),
+                        border: const OutlineInputBorder(),
+                      ),
+                      child: Text(title),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      key: const ValueKey('competition-challenge-create'),
+                      onPressed: busy ? null : () => onCreate(),
+                      child: Text(copy('challengeCreateButton')),
+                    ),
+                  ]),
+                ),
+                SizedBox(
+                  width: width,
+                  child: panel(copy('challengeOpponent'), [
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 28,
+                          backgroundColor: scheme.primaryContainer,
+                          foregroundColor: scheme.onPrimaryContainer,
+                          child: Text(
+                            nick.isEmpty ? '—' : nick.characters.first,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                nick,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                '$wpm WPM · $accuracy%',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ]),
+                ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
 }
 
 class _LeaguePodium extends StatelessWidget {

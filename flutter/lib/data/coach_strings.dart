@@ -470,6 +470,8 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'No students yet — share the group link.',
     openCabinet: 'Open teacher cabinet',
     change: 'Change',
+    offline: 'Available offline',
+    currentProgram: 'Current program',
   ),
   'ru': CoachV2Strings(
     roleTitle: 'Режим',
@@ -546,6 +548,8 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'Учеников пока нет — дайте ссылку группы.',
     openCabinet: 'Открыть кабинет преподавателя',
     change: 'Изменить',
+    offline: 'Доступно офлайн',
+    currentProgram: 'Текущая программа',
   ),
   'es': CoachV2Strings(
     roleTitle: 'Modo',
@@ -622,6 +626,8 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'Aún no hay alumnos: comparte el enlace del grupo.',
     openCabinet: 'Abrir panel del profesor',
     change: 'Cambiar',
+    offline: 'Disponible sin conexión',
+    currentProgram: 'Programa actual',
   ),
   'de': CoachV2Strings(
     roleTitle: 'Modus',
@@ -698,6 +704,8 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'Noch keine Schüler – teile den Gruppenlink.',
     openCabinet: 'Lehrerbereich öffnen',
     change: 'Ändern',
+    offline: 'Offline verfügbar',
+    currentProgram: 'Aktuelles Programm',
   ),
   'fr': CoachV2Strings(
     roleTitle: 'Mode',
@@ -774,6 +782,8 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'Pas encore d\'élève — partagez le lien du groupe.',
     openCabinet: 'Ouvrir l\'espace enseignant',
     change: 'Modifier',
+    offline: 'Disponible hors ligne',
+    currentProgram: 'Programme actuel',
   ),
   'it': CoachV2Strings(
     roleTitle: 'Modalità',
@@ -850,6 +860,8 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'Ancora nessuno studente: condividi il link del gruppo.',
     openCabinet: 'Apri l\'area insegnante',
     change: 'Modifica',
+    offline: 'Disponibile offline',
+    currentProgram: 'Programma attuale',
   ),
   'pt': CoachV2Strings(
     roleTitle: 'Modo',
@@ -925,5 +937,7 @@ final _v2 = <String, CoachV2Strings>{
     noStudentsYet: 'Ainda não há alunos — compartilhe o link do grupo.',
     openCabinet: 'Abrir painel do professor',
     change: 'Alterar',
+    offline: 'Disponível offline',
+    currentProgram: 'Programa atual',
   ),
 };

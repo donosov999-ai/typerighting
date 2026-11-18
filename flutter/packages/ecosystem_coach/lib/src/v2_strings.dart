@@ -76,21 +76,59 @@ class CoachV2Strings {
     required this.noStudentsYet,
     required this.openCabinet,
     required this.change,
+    this.offline = 'Available offline',
+    this.currentProgram = 'Current program',
   });
 
   final String roleTitle, roleStudent, roleTeacher, roleHint;
-  final String groups, newGroup, groupName, studentsN, assignmentsN, idleN, assignments;
+  final String groups,
+      newGroup,
+      groupName,
+      studentsN,
+      assignmentsN,
+      idleN,
+      assignments;
   final String statusDone, statusInProgress, statusNotStarted, statusOverdue;
-  final String groupLink, groupLinkHint, search, sortActivity, sortName, lastSeen, never, weekN;
+  final String groupLink,
+      groupLinkHint,
+      search,
+      sortActivity,
+      sortName,
+      lastSeen,
+      never,
+      weekN;
   final String lesson, lessonTitle, lessonGoal, addStep, level, times, minutes;
   final String library, templates, myLessons, copy, newLesson;
-  final String assign, assignTo, due, repeat, repeatNone, repeatDaily, repeatWeekdays, repeatWeekly, save;
+  final String assign,
+      assignTo,
+      due,
+      repeat,
+      repeatNone,
+      repeatDaily,
+      repeatWeekdays,
+      repeatWeekly,
+      save;
   final String report, byWeeks, skills, mistakes, praise, comment;
   final String groupReport, avgWeek, doneShare, lagging, export;
   final String fromTeacher, counted, start, stepsN;
-  final String create, cancel, noGroups, noAssignments, noLessons, copied, saved, assigned, daysIdle, neverTrained, pickLesson, noStudentsYet, openCabinet, change;
+  final String offline, currentProgram;
+  final String create,
+      cancel,
+      noGroups,
+      noAssignments,
+      noLessons,
+      copied,
+      saved,
+      assigned,
+      daysIdle,
+      neverTrained,
+      pickLesson,
+      noStudentsYet,
+      openCabinet,
+      change;
 
-  static String n(String pattern, Object value) => pattern.replaceAll('{n}', '$value');
+  static String n(String pattern, Object value) =>
+      pattern.replaceAll('{n}', '$value');
 
   static const en = CoachV2Strings(
     roleTitle: 'Mode',
@@ -172,7 +210,8 @@ class CoachV2Strings {
     roleTitle: 'Режим',
     roleStudent: 'Ученик',
     roleTeacher: 'Преподаватель',
-    roleHint: 'В режиме преподавателя вместо игр — ваши группы, уроки и отчёты.',
+    roleHint:
+        'В режиме преподавателя вместо игр — ваши группы, уроки и отчёты.',
     groups: 'Группы',
     newGroup: 'Новая группа',
     groupName: 'Название группы',
@@ -261,7 +300,8 @@ class CoachV2Strings {
     statusNotStarted: 'Sin empezar',
     statusOverdue: 'Atrasado',
     groupLink: 'Enlace del grupo',
-    groupLinkHint: 'Un enlace para todo el grupo. Muestra el código QR en clase.',
+    groupLinkHint:
+        'Un enlace para todo el grupo. Muestra el código QR en clase.',
     search: 'Buscar',
     sortActivity: 'Por actividad',
     sortName: 'Por nombre',
@@ -306,8 +346,10 @@ class CoachV2Strings {
     stepsN: 'Pasos: {n}',
     create: 'Crear',
     cancel: 'Cancelar',
-    noGroups: 'Aún no hay grupos. Crea uno y comparte su enlace con los alumnos.',
-    noAssignments: 'Aún no hay tareas. Abre la biblioteca y asigna una lección.',
+    noGroups:
+        'Aún no hay grupos. Crea uno y comparte su enlace con los alumnos.',
+    noAssignments:
+        'Aún no hay tareas. Abre la biblioteca y asigna una lección.',
     noLessons: 'Aún no hay lecciones.',
     copied: 'Copiado',
     saved: 'Guardado',
@@ -337,7 +379,8 @@ class CoachV2Strings {
     statusNotStarted: 'Nicht begonnen',
     statusOverdue: 'Überfällig',
     groupLink: 'Gruppenlink',
-    groupLinkHint: 'Ein Link für die ganze Gruppe. Zeig den QR-Code im Unterricht.',
+    groupLinkHint:
+        'Ein Link für die ganze Gruppe. Zeig den QR-Code im Unterricht.',
     search: 'Suchen',
     sortActivity: 'Nach Aktivität',
     sortName: 'Nach Name',
@@ -383,7 +426,8 @@ class CoachV2Strings {
     create: 'Erstellen',
     cancel: 'Abbrechen',
     noGroups: 'Noch keine Gruppen. Erstelle eine und teile ihren Link mit den Schülern.',
-    noAssignments: 'Noch keine Aufgaben. Öffne die Bibliothek und weise eine Lektion zu.',
+    noAssignments:
+        'Noch keine Aufgaben. Öffne die Bibliothek und weise eine Lektion zu.',
     noLessons: 'Noch keine Lektionen.',
     copied: 'Kopiert',
     saved: 'Gespeichert',
@@ -413,7 +457,8 @@ class CoachV2Strings {
     statusNotStarted: 'Pas commencé',
     statusOverdue: 'En retard',
     groupLink: 'Lien du groupe',
-    groupLinkHint: 'Un seul lien pour tout le groupe. Montrez le QR code en classe.',
+    groupLinkHint:
+        'Un seul lien pour tout le groupe. Montrez le QR code en classe.',
     search: 'Rechercher',
     sortActivity: 'Par activité',
     sortName: 'Par nom',
@@ -459,7 +504,8 @@ class CoachV2Strings {
     create: 'Créer',
     cancel: 'Annuler',
     noGroups: 'Pas encore de groupe. Créez-en un et partagez son lien avec les élèves.',
-    noAssignments: 'Pas encore de devoir. Ouvrez la bibliothèque et attribuez une leçon.',
+    noAssignments:
+        'Pas encore de devoir. Ouvrez la bibliothèque et attribuez une leçon.',
     noLessons: 'Pas encore de leçon.',
     copied: 'Copié',
     saved: 'Enregistré',
@@ -489,7 +535,8 @@ class CoachV2Strings {
     statusNotStarted: 'Non iniziato',
     statusOverdue: 'In ritardo',
     groupLink: 'Link del gruppo',
-    groupLinkHint: 'Un solo link per tutto il gruppo. Mostra il codice QR in classe.',
+    groupLinkHint:
+        'Un solo link per tutto il gruppo. Mostra il codice QR in classe.',
     search: 'Cerca',
     sortActivity: 'Per attività',
     sortName: 'Per nome',
@@ -535,7 +582,8 @@ class CoachV2Strings {
     create: 'Crea',
     cancel: 'Annulla',
     noGroups: 'Ancora nessun gruppo. Creane uno e condividi il link con gli studenti.',
-    noAssignments: 'Ancora nessun compito. Apri la biblioteca e assegna una lezione.',
+    noAssignments:
+        'Ancora nessun compito. Apri la biblioteca e assegna una lezione.',
     noLessons: 'Ancora nessuna lezione.',
     copied: 'Copiato',
     saved: 'Salvato',
@@ -610,8 +658,10 @@ class CoachV2Strings {
     stepsN: 'Passos: {n}',
     create: 'Criar',
     cancel: 'Cancelar',
-    noGroups: 'Ainda não há grupos. Crie um e compartilhe o link com os alunos.',
-    noAssignments: 'Ainda não há tarefas. Abra a biblioteca e atribua uma aula.',
+    noGroups:
+        'Ainda não há grupos. Crie um e compartilhe o link com os alunos.',
+    noAssignments:
+        'Ainda não há tarefas. Abra a biblioteca e atribua uma aula.',
     noLessons: 'Ainda não há aulas.',
     copied: 'Copiado',
     saved: 'Salvo',
@@ -704,7 +754,8 @@ class CoachV2Strings {
     roleTitle: 'मोड',
     roleStudent: 'छात्र',
     roleTeacher: 'शिक्षक',
-    roleHint: 'शिक्षक मोड में खेलों की जगह आपके समूह, पाठ और रिपोर्ट दिखते हैं।',
+    roleHint:
+        'शिक्षक मोड में खेलों की जगह आपके समूह, पाठ और रिपोर्ट दिखते हैं।',
     groups: 'समूह',
     newGroup: 'नया समूह',
     groupName: 'समूह का नाम',
@@ -1005,7 +1056,8 @@ class CoachV2Strings {
   );
 
   /// Подписи по коду языка приложения (12 языков PsyGames); незнакомый — английский.
-  static CoachV2Strings forLocale(String code) => switch (code.split(RegExp('[-_]')).first) {
+  static CoachV2Strings forLocale(String code) =>
+      switch (code.split(RegExp('[-_]')).first) {
         'ru' => ru,
         'es' => es,
         'de' => de,

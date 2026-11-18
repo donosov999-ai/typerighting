@@ -264,7 +264,11 @@ class _StandAuth extends ChangeNotifier implements CoachAuth {
 
 /// Answers like `ecosystem_coach_v2` would, from made-up data.
 class _StandServer implements CoachTransport {
-  _StandServer({this.signedIn = true, this.ownText = false, this.expired = false});
+  _StandServer({
+    this.signedIn = true,
+    this.ownText = false,
+    this.expired = false,
+  });
 
   /// Student card with the teacher's own-text step (coach/3.2).
   final bool ownText;
@@ -467,6 +471,7 @@ class _StandServer implements CoachTransport {
               'id': 't1',
               'title': 'Home row warm-up',
               'coach_name': 'Marina Sokolova',
+              'comment': 'Отличный темп. Сегодня рекомендую обратить внимание на сочетания ст и пр.',
               'due_at': _ago(-60 * 24),
               'steps': [
                 {'ref': 'course-3', 'amount': 1, 'unit': 'times'},

@@ -1037,5 +1037,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "K3 is ready_for_review with a dedicated challenge creation screen.",
     "evidence": "design-acceptance/20261118-k3-0d5ed29/K3-challenge-created/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-52e2124",
+    "sourceCommit": "52e21244aa8b70c015937f528b0fd4611153178d",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T07:49:37Z",
+    "summary": "345 tests passed after aligning legacy registration with the reference.",
+    "evidence": "docs/parity-evidence/52e2124/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-52e2124",
+    "sourceCommit": "52e21244aa8b70c015937f528b0fd4611153178d",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T07:49:37Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/52e2124/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-k5-capture-52e2124",
+    "sourceCommit": "52e21244aa8b70c015937f528b0fd4611153178d",
+    "command": "flutter test integration_test/k5_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+    "status": "pass",
+    "checkedAt": "2026-11-18T07:49:37Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "K5 is ready_for_review with a dark-theme registration capture.",
+    "evidence": "design-acceptance/20261118-k5-52e2124/K5-legacy-account/REPORT.md"
   }
 ]

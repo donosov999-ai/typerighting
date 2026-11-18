@@ -1,0 +1,35 @@
+{
+  "screen": "K5-legacy-account",
+  "status": "ready_for_review",
+  "ownerAcceptance": null,
+  "sourceCommit": "52e21244aa8b70c015937f528b0fd4611153178d",
+  "reference": {
+    "path": "design-acceptance/20261117-current-acbdbac/K5-legacy-account/reference.png",
+    "sha256": "884c3213b801ccfa7d9ca465cb066fe55f5a19004f39d2a33c9ad874276d23cf",
+    "logicalViewport": "desktop generated mockup"
+  },
+  "actual": {
+    "sha256": "dffb109defc917ba75256db79ea8a57c459ba80183006ae501d4e80fc988dd82",
+    "viewportCSS": [390, 844],
+    "devicePixelRatio": 3,
+    "screenshotSize": [1170, 2532],
+    "platform": "iOS simulator / iPhone 17e / iOS 26.5",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Старый аккаунт: регистрация"
+  },
+  "method": {
+    "comparisonWidthCSS": 390,
+    "actualResizedForComparisonOnly": true,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5
+  },
+  "outputs": {
+    "side-by-side.png": "54b3ddac46c60f01308a5116aed8d2b37b7e911af4c0e6ab4a42b1f0a306696c",
+    "overlay-50.png": "a3313afe8bc56467194f2abaa52b1af0779f414e81bf13349104a826a71a0738",
+    "comparison-panel.png": "54b3ddac46c60f01308a5116aed8d2b37b7e911af4c0e6ab4a42b1f0a306696c"
+  }
+}

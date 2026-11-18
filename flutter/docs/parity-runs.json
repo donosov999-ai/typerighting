@@ -1298,5 +1298,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "G4 and G5 are ready_for_review with real practice and result states.",
     "evidence": "design-acceptance/20261118-g45-b05dd22/G5-practice-result/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-3776110",
+    "sourceCommit": "377611050a3c816f9e3c43a57403f70744e226ee",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:13:24Z",
+    "summary": "345 tests passed after adding real teacher-cabinet capture states.",
+    "evidence": "docs/parity-evidence/3776110/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-3776110",
+    "sourceCommit": "377611050a3c816f9e3c43a57403f70744e226ee",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:13:24Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/3776110/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-h-capture-3776110",
+    "sourceCommit": "377611050a3c816f9e3c43a57403f70744e226ee",
+    "command": "flutter build ios --simulator --debug -t lib/coach_preview.dart (COACH_SCREEN=2,14,12,13)",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:13:24Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "H1-H4 are ready_for_review with real cabinet, editor, report and assignment states.",
+    "evidence": "design-acceptance/20261118-h-3776110/H4-group-assignments/REPORT.md"
   }
 ]

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import 'legacy_account.dart';
@@ -93,6 +94,12 @@ class LegacyAccountService {
 
   final LegacyRpcTransport _transport;
   final LegacyCredentialStore _credentials;
+  final backendUnavailable = ValueNotifier<bool>(false);
+
+  LegacyRpcResult _track(LegacyRpcResult result) {
+    backendUnavailable.value = !result.ok && result.error == 'net';
+    return result;
+  }
 
   Future<String?> currentNick() async => (await _credentials.read())?.nick;
 
@@ -107,11 +114,11 @@ class LegacyAccountService {
       register ? 'tr_register' : 'tr_login',
       {'p_nick': nick, 'p_pin': pin},
     );
-    if (!initial.ok) return initial;
+    if (!initial.ok) return _track(initial);
     final merged = mergeLegacyProgress(initial.progress, local);
     final saved = await _sync(credentials, merged);
     if (saved.ok) await _credentials.write(credentials);
-    return saved.withProgress(merged);
+    return _track(saved.withProgress(merged));
   }
 
   Future<LegacyRpcResult> autoSync(Map<String, String> local) async {
@@ -123,10 +130,10 @@ class LegacyAccountService {
       'p_nick': credentials.nick,
       'p_pin': credentials.pin,
     });
-    if (!remote.ok) return remote;
+    if (!remote.ok) return _track(remote);
     final merged = mergeLegacyProgress(remote.progress, local);
     final saved = await _sync(credentials, merged);
-    return saved.withProgress(merged);
+    return _track(saved.withProgress(merged));
   }
 
   Future<LegacyRpcResult> push(Map<String, String> local) async {
@@ -138,10 +145,10 @@ class LegacyAccountService {
       'p_nick': credentials.nick,
       'p_pin': credentials.pin,
     });
-    if (!remote.ok) return remote;
+    if (!remote.ok) return _track(remote);
     final merged = mergeLegacyProgress(remote.progress, local);
     final saved = await _sync(credentials, merged);
-    return saved.withProgress(merged);
+    return _track(saved.withProgress(merged));
   }
 
   Future<LegacyRpcResult> delete() async {
@@ -154,7 +161,7 @@ class LegacyAccountService {
       'p_pin': credentials.pin,
     });
     if (result.ok) await _credentials.clear();
-    return result;
+    return _track(result);
   }
 
   Future<void> logout() => _credentials.clear();

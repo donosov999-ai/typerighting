@@ -44,6 +44,7 @@ import 'features/result_card.dart';
 import 'features/trainer_parts.dart';
 import 'features/library_page.dart';
 import 'features/account_pages.dart';
+import 'features/legacy_account_page.dart' show legacyAccountCopy;
 import 'data/achievement_store.dart';
 import 'data/progress_view.dart';
 import 'domain/progress_metrics.dart' show utcStreak;
@@ -443,6 +444,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   );
 
   RecordedHistory? recordedHistory;
+  bool offlineDismissed = false;
   late KeyboardModel keyboard;
   late SynapseController assistant, headerAssistant;
   late BuildContext surface;
@@ -3157,21 +3159,77 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     return true;
   }
 
+  Widget offlineNotice() {
+    final account = widget.legacyAccount;
+    if (account == null) return const SizedBox.shrink();
+    return ValueListenableBuilder<bool>(
+      valueListenable: account.backendUnavailable,
+      builder: (context, unavailable, _) {
+        if (!unavailable || offlineDismissed) return const SizedBox.shrink();
+        final scheme = Theme.of(context).colorScheme;
+        return Container(
+          key: const ValueKey('legacy-offline-banner'),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: scheme.errorContainer,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.wifi_off, color: scheme.onErrorContainer),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      legacyAccountCopy(language, 'offlineTitle'),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: scheme.onErrorContainer,
+                      ),
+                    ),
+                    Text(
+                      legacyAccountCopy(language, 'offlineBody'),
+                      style: TextStyle(color: scheme.onErrorContainer),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                key: const ValueKey('legacy-offline-dismiss'),
+                onPressed: () => setState(() => offlineDismissed = true),
+                icon: Icon(Icons.close, color: scheme.onErrorContainer),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   /// Home notices: the migration notice and the teacher-cabinet card
   /// (student — assignments; teacher — the way into the cabinet).
   Widget? homeNotices() {
     final m = migrationNotice();
     final coach = widget.coach;
-    if (coach == null) return m;
-    final card = coach.homeCard(
+    final card = coach?.homeCard(
       context,
       language,
       onOpen: (ref, data) => unawaited(openCoachRef(ref, data)),
     );
-    if (m == null) return card;
+    final notices = [?m, offlineNotice(), ?card];
+    if (notices.isEmpty) return null;
+    if (notices.length == 1) return notices.single;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [m, const SizedBox(height: 8), card],
+      children: [
+        for (var i = 0; i < notices.length; i++) ...[
+          if (i > 0) const SizedBox(height: 8),
+          notices[i],
+        ],
+      ],
     );
   }
 

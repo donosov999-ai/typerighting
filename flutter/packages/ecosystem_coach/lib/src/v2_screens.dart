@@ -1281,10 +1281,12 @@ class StudentAssignmentsCard extends StatelessWidget {
     required this.tasks,
     this.strings = CoachV2Strings.en,
     this.onStart,
+    this.onOpen,
   });
   final List<CoachStudentTask> tasks;
   final CoachV2Strings strings;
   final void Function(CoachStudentTask task, int step)? onStart;
+  final void Function(CoachStudentTask task)? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -1323,7 +1325,11 @@ class StudentAssignmentsCard extends StatelessWidget {
             LinearProgressIndicator(value: progress),
             for (final task in tasks) ...[
               const SizedBox(height: 12),
-              Text(task.lesson.title, style: t.titleSmall),
+              InkWell(
+                key: Key('coach-open-assignment-${task.id}'),
+                onTap: () => onOpen?.call(task),
+                child: Text(task.lesson.title, style: t.titleSmall),
+              ),
               Text(
                 [
                   task.coach,
@@ -1392,6 +1398,121 @@ class StudentAssignmentsCard extends StatelessWidget {
             const SizedBox(height: 10),
             Row(
               key: const Key('coach-tasks-offline'),
+              children: [
+                Icon(Icons.offline_bolt_outlined, color: c.primary, size: 20),
+                const SizedBox(width: 8),
+                Text(s.offline, style: t.bodySmall),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class StudentAssignmentDetails extends StatelessWidget {
+  const StudentAssignmentDetails({
+    super.key,
+    required this.task,
+    this.strings = CoachV2Strings.en,
+    this.onStart,
+  });
+
+  final CoachStudentTask task;
+  final CoachV2Strings strings;
+  final void Function(CoachStudentTask task, int step)? onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = strings;
+    final c = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+    final firstOpen = task.lesson.steps.indexWhere(
+      (step) =>
+          task.done.length <= task.lesson.steps.indexOf(step) ||
+          task.done[task.lesson.steps.indexOf(step)] < step.amount,
+    );
+    final startAt = firstOpen < 0 ? 0 : firstOpen;
+    return CoachPanel(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(task.lesson.title, style: t.titleLarge),
+            Text(task.coach, style: t.bodySmall),
+            if (task.lesson.goal.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text(s.lessonGoal, style: t.titleSmall),
+              const SizedBox(height: 4),
+              Text(task.lesson.goal, style: t.titleMedium),
+            ],
+            if (task.due != null) ...[
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Icon(
+                    Icons.calendar_today_outlined,
+                    size: 18,
+                    color: c.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Text('${s.due} ${_d(task.due)}'),
+                ],
+              ),
+            ],
+            const SizedBox(height: 16),
+            for (var i = 0; i < task.lesson.steps.length; i++)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                leading: Icon(
+                  i < task.done.length &&
+                          task.done[i] >= task.lesson.steps[i].amount
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: c.primary,
+                ),
+                title: Text(task.lesson.steps[i].kind.title),
+                subtitle: Text(
+                  '${i < task.done.length ? task.done[i] : 0}/${task.lesson.steps[i].amount} '
+                  '${task.lesson.steps[i].kind.unit == CoachStepUnit.minutes ? s.minutes : s.times}',
+                ),
+              ),
+            if (task.comment != null) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: c.secondaryContainer,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.chat_bubble_outline,
+                      size: 18,
+                      color: c.onSecondaryContainer,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(task.comment!, style: t.bodyMedium)),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const Key('coach-assignment-start'),
+                onPressed: () => onStart?.call(task, startAt),
+                icon: const Icon(Icons.play_arrow),
+                label: Text(s.start),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
               children: [
                 Icon(Icons.offline_bolt_outlined, color: c.primary, size: 20),
                 const SizedBox(width: 8),

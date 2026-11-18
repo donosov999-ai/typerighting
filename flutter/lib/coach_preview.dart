@@ -167,13 +167,24 @@ class _StandState extends State<_Stand> {
         strings: strings,
         frame: frame,
       ),
-      3 => StudentDetailScreen(
-        client: client,
-        student: CoachDashboard.fromJson(_StandServer.board).students.first,
-        strings: strings,
-        frame: frame,
-        eventTitle: title,
-        metricsLine: typefreeMetricsLine(_lang),
+      3 => frame(
+        context,
+        v2.lesson,
+        CoachSkinScope(
+          skin: typefreeCoachSkin,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              StudentAssignmentDetailsPanel(
+                client: client,
+                catalog: catalog,
+                auth: signedIn,
+                strings: v2,
+              ),
+            ],
+          ),
+        ),
+        const [],
       ),
       4 => TeacherCabinetScreen(
         client: client,
@@ -470,6 +481,7 @@ class _StandServer implements CoachTransport {
             {
               'id': 't1',
               'title': 'Home row warm-up',
+              'goal': '30 WPM · 90% точности',
               'coach_name': 'Marina Sokolova',
               'comment': 'Отличный темп. Сегодня рекомендую обратить внимание на сочетания ст и пр.',
               'due_at': _ago(-60 * 24),

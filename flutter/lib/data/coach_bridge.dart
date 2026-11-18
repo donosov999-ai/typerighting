@@ -337,6 +337,31 @@ class TypeFreeCoach {
           refresh: results,
           onStart: (task, i) =>
               onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
+          onOpen: (task) => unawaited(
+            openAssignmentDetails(context, language, onOpen: onOpen),
+          ),
+        ),
+        const [],
+      ),
+    ),
+  );
+
+  Future<void> openAssignmentDetails(
+    BuildContext context,
+    String language, {
+    required void Function(String ref, Map<String, Object?> data) onOpen,
+  }) => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (route) => typeFreeCoachFrame(language)(
+        route,
+        v2Strings(language).lesson,
+        StudentAssignmentDetailsPanel(
+          client: client,
+          catalog: catalog(language),
+          auth: auth,
+          strings: v2Strings(language),
+          onStart: (task, i) =>
+              onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
         ),
         const [],
       ),

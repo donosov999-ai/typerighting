@@ -70,4 +70,61 @@ void main() {
     await File(_k6Path).writeAsBytes(bytes as Uint8List);
     debugPrint('K6 actual saved to $_k6Path');
   });
+
+  testWidgets('capture K6 delete confirmation dialog', (tester) async {
+    final resources = await Resources.load();
+    final repository = LocalRepository(MemoryStore());
+    await repository.load();
+    await repository.transaction((doc) {
+      (doc['prefs'] as Map).addAll(<String, dynamic>{
+        'profile': 'm',
+        'pet': false,
+      });
+      (doc['legacy'] as Map).addAll(<String, dynamic>{
+        'tr_span_best': '12',
+        'tr_history': '[{"t":1,"wpm":40,"acc":100}]',
+      });
+    });
+    final appearance = AppearanceController(
+      resources.registry,
+      AppearanceMemory(),
+      existingInstall: true,
+      legacyDark: true,
+    );
+    addTearDown(appearance.dispose);
+    final transport = FakeTransport();
+    final credentials = MemoryCredentials();
+    await credentials.write(
+      const LegacyCredentials(nick: 'ПечатныйПуть', pin: '1234'),
+    );
+
+    await tester.pumpWidget(
+      TypeFreeApp(
+        resources: resources,
+        repository: repository,
+        appearance: appearance,
+        legacyAccount: LegacyAccountService(transport, credentials),
+        initialSection: AppSection.account,
+        phone: false,
+      ),
+    );
+    for (var i = 0; i < 120; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.byKey(const ValueKey('legacy-current-nick')).evaluate().isNotEmpty) {
+        break;
+      }
+    }
+
+    await tester.tap(find.byKey(const ValueKey('legacy-delete')));
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.byKey(const ValueKey('legacy-delete-confirm')).evaluate().isNotEmpty) {
+        break;
+      }
+    }
+
+    final bytes = await binding.takeScreenshot('k6_delete_actual');
+    await File('/tmp/k6_delete_actual.png').writeAsBytes(bytes as Uint8List);
+    debugPrint('K6 delete actual saved');
+  });
 }

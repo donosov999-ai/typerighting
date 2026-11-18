@@ -1,0 +1,79 @@
+{
+  "screen": "K6-delete-confirm",
+  "status": "черновик — есть расхождения",
+  "ownerAcceptance": null,
+  "sourceCommit": "fbe8b0b",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [
+      1220,
+      760,
+      1480,
+      1000
+    ],
+    "logicalViewport": "unknown (generated image)",
+    "uniformScale": 4.5
+  },
+  "actual": {
+    "sha256": "a2e3613c385adc0d52e5588ff52f3c4bd8cf1010b313891663d99f643c64b605",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 3,
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "platform": "local Flutter web, headless Chromium",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Ещё → Аккаунт → Удалить аккаунт; диалог подтверждения"
+  },
+  "method": {
+    "equalWidth": 1170,
+    "actualResized": false,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5,
+    "alignment": "top-left of app content",
+    "commonHeight": 1080
+  },
+  "rows": [
+    [
+      "Диалог",
+      "«Вы уверены, что хотите удалить аккаунт?»",
+      "AlertDialog с confirmDelete",
+      "позиция/размер",
+      "—",
+      "мобильный AlertDialog по центру",
+      "PASS"
+    ],
+    [
+      "Действия",
+      "Отмена / Удалить",
+      "то же",
+      "совпадает",
+      "—",
+      "—",
+      "PASS"
+    ],
+    [
+      "Масштаб",
+      "эскиз — картинка без viewport",
+      "CSS как в «viewport»",
+      "—",
+      "—",
+      "ограничение метода",
+      "—"
+    ]
+  ],
+  "outputs": {
+    "side-by-side.png": "8c33381eccb74f75a2e58a6683ac7c6ce912004a2dd9bea1c1da697373b33c62",
+    "overlay-50.png": "f23bd42eee90d9018db2311d3d5f9405035507926e14ae2ed5119b54ca2fbf07",
+    "comparison-panel.png": "e0ae30c856c24835974384d1670525e6f1fc064de34753b6676c18b02a28c407"
+  }
+}

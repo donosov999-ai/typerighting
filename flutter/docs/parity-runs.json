@@ -903,5 +903,23 @@
     "device": "macOS 26.6.2 arm64 / physical desktop",
     "summary": "All eight modes opened, started and advanced with real typed input on the physical macOS desktop.",
     "evidence": "docs/parity-evidence/0554eaa/macos-physical-modes.txt"
+  },
+  {
+    "runId": "flutter-test-8671e0c",
+    "sourceCommit": "8671e0c6f326382a83726aabd9239622c8b9669b",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:52:24Z",
+    "summary": "345 tests passed after adding the K6 delete-confirmation capture.",
+    "evidence": "docs/parity-evidence/8671e0c/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-8671e0c",
+    "sourceCommit": "8671e0c6f326382a83726aabd9239622c8b9669b",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:52:24Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/8671e0c/flutter-analyze.txt"
   }
 ]

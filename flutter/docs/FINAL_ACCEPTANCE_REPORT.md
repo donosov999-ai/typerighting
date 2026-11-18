@@ -37,4 +37,4 @@ K1, K2, K3, K5, K6, G1–G6, H1–H4, I3, I4, L1–L6 и A5 переведены
 
 ## Bundle
 
-Последний bundle: `typefree-flutter-integration-20261118-l.bundle` (HEAD 0fd5091).
+Последний bundle: `typefree-flutter-integration-20261118-l.bundle` (HEAD 3e013a2).

@@ -36,6 +36,33 @@ String legacyAccountCopy(String language, String key) {
       'Accedi',
       'Entrar',
     ],
+    'signinExisting': [
+      'Войти в существующий',
+      'Sign in to existing',
+      'Entrar en existente',
+      'Bestehendes Konto',
+      'Compte existant',
+      'Account esistente',
+      'Conta existente',
+    ],
+    'nickHint': [
+      'От 2 до 16 символов.',
+      '2 to 16 characters.',
+      'De 2 a 16 caracteres.',
+      '2 bis 16 Zeichen.',
+      'De 2 à 16 caractères.',
+      'Da 2 a 16 caratteri.',
+      'De 2 a 16 caracteres.',
+    ],
+    'pinHint': [
+      '4–8 цифр для этого устройства.',
+      '4–8 digits for this device.',
+      '4–8 dígitos para este dispositivo.',
+      '4–8 Ziffern für dieses Gerät.',
+      '4–8 chiffres pour cet appareil.',
+      '4–8 cifre per questo dispositivo.',
+      '4–8 dígitos para este dispositivo.',
+    ],
     'sync': [
       'Синхронизировать',
       'Sync now',
@@ -114,7 +141,7 @@ class LegacyAccountPanel extends StatefulWidget {
 class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
   final nick = TextEditingController();
   final pin = TextEditingController();
-  bool busy = false;
+  bool busy = false, registerMode = true;
   bool? signedIn;
   String? status;
 
@@ -151,7 +178,10 @@ class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
       if (!mounted) return;
       setState(() {
         busy = false;
-        if (result.ok) signedIn = signedInOnSuccess;
+        if (result.ok) {
+          signedIn = signedInOnSuccess;
+          if (!signedInOnSuccess) registerMode = false;
+        }
         status = legacyAccountCopy(
           widget.language,
           result.ok ? 'success' : 'failed',
@@ -221,13 +251,41 @@ class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
         ),
         const SizedBox(height: 10),
         if (!signedIn!) ...[
+          SegmentedButton<bool>(
+            style: SegmentedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+              textStyle: const TextStyle(fontSize: 13, height: 1.1),
+            ),
+            segments: [
+              ButtonSegment(
+                value: true,
+                label: Text(legacyAccountCopy(widget.language, 'register')),
+              ),
+              ButtonSegment(
+                value: false,
+                label: Text(
+                  legacyAccountCopy(widget.language, 'signinExisting'),
+                ),
+              ),
+            ],
+            selected: {registerMode},
+            onSelectionChanged: busy
+                ? null
+                : (selection) =>
+                      setState(() => registerMode = selection.single),
+          ),
+          const SizedBox(height: 16),
           TextField(
             key: const ValueKey('legacy-nick'),
             controller: nick,
             enabled: !busy,
             autocorrect: false,
+            maxLength: 16,
             decoration: InputDecoration(
               labelText: legacyAccountCopy(widget.language, 'nick'),
+              helperText: legacyAccountCopy(widget.language, 'nickHint'),
+              prefixIcon: const Icon(Icons.person_outline),
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 8),
@@ -237,26 +295,28 @@ class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
             enabled: !busy,
             obscureText: true,
             autocorrect: false,
+            maxLength: 8,
+            keyboardType: TextInputType.number,
             decoration: InputDecoration(
               labelText: legacyAccountCopy(widget.language, 'pin'),
+              helperText: legacyAccountCopy(widget.language, 'pinHint'),
+              prefixIcon: const Icon(Icons.lock_outline),
+              border: const OutlineInputBorder(),
             ),
           ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton(
-                key: const ValueKey('legacy-login'),
-                onPressed: busy ? null : () => link(false),
-                child: Text(legacyAccountCopy(widget.language, 'signin')),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              key: ValueKey(registerMode ? 'legacy-register' : 'legacy-login'),
+              onPressed: busy ? null : () => link(registerMode),
+              child: Text(
+                legacyAccountCopy(
+                  widget.language,
+                  registerMode ? 'register' : 'signin',
+                ),
               ),
-              OutlinedButton(
-                key: const ValueKey('legacy-register'),
-                onPressed: busy ? null : () => link(true),
-                child: Text(legacyAccountCopy(widget.language, 'register')),
-              ),
-            ],
+            ),
           ),
         ] else ...[
           Text(nick.text, key: const ValueKey('legacy-current-nick')),
@@ -285,6 +345,7 @@ class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
                         if (!mounted) return;
                         setState(() {
                           signedIn = false;
+                          registerMode = false;
                           status = null;
                         });
                       },

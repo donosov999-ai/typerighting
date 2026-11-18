@@ -31,6 +31,12 @@ class CoachStrings {
     required this.revoke,
     required this.disconnect,
     required this.unavailable,
+    this.inviteExpired =
+        'This invitation code has expired. Ask the teacher for a new one.',
+    this.retryCheck = 'Retry check',
+    this.differentCode = 'Enter another code',
+    this.inviteHelp =
+        'If the code does not work, check it or ask the teacher for a new one.',
     required this.appNames,
     required this.signInTitle,
     required this.signInHint,
@@ -51,26 +57,62 @@ class CoachStrings {
     required this.warmup,
   });
 
-  final String teacherTitle, studentTitle, yourName, studentName, saveProfile, noStudents, invite, inviteReady, copyLink, copied;
-  final String trainings, noTrainings, timeUnknown, hiddenByStudent, myCoaches, noCoaches;
-  final String acceptTitle, acceptButton, consentText, scopeCompletion, scopeMetrics, scopeErrors, scopeHistory;
+  final String teacherTitle,
+      studentTitle,
+      yourName,
+      studentName,
+      saveProfile,
+      noStudents,
+      invite,
+      inviteReady,
+      copyLink,
+      copied;
+  final String trainings,
+      noTrainings,
+      timeUnknown,
+      hiddenByStudent,
+      myCoaches,
+      noCoaches;
+  final String acceptTitle,
+      acceptButton,
+      consentText,
+      scopeCompletion,
+      scopeMetrics,
+      scopeErrors,
+      scopeHistory;
 
   /// Подписи областей других приложений (Fudao: birth_data, charts, readings, diary_shared).
   final Map<String, String> scopeExtra;
   final String revoke, disconnect, unavailable;
+  final String inviteExpired, retryCheck, differentCode, inviteHelp;
   final Map<String, String> appNames;
-  final String signInTitle, signInHint, signInGoogle, signInApple, emailLabel, sendLink, linkSent, signOut, signInFailed;
+  final String signInTitle,
+      signInHint,
+      signInGoogle,
+      signInApple,
+      emailLabel,
+      sendLink,
+      linkSent,
+      signOut,
+      signInFailed;
 
   /// `{n}` — число тренировок; `{date}` — время последней.
-  final String sharedScopes, eventsCount, lastAt, metricScore, metricTime, metricLevel, metricErrors, warmup;
+  final String sharedScopes,
+      eventsCount,
+      lastAt,
+      metricScore,
+      metricTime,
+      metricLevel,
+      metricErrors,
+      warmup;
 
   String scope(String s) => switch (s) {
-        'completion' => scopeCompletion,
-        'metrics' => scopeMetrics,
-        'errors' => scopeErrors,
-        'history' => scopeHistory,
-        _ => scopeExtra[s] ?? s,
-      };
+    'completion' => scopeCompletion,
+    'metrics' => scopeMetrics,
+    'errors' => scopeErrors,
+    'history' => scopeHistory,
+    _ => scopeExtra[s] ?? s,
+  };
 
   static const _apps = {
     'psygames': 'PsyGames',
@@ -141,7 +183,8 @@ class CoachStrings {
     saveProfile: 'Стать преподавателем',
     noStudents: 'Учеников пока нет. Отправьте ссылку-приглашение.',
     invite: 'Пригласить ученика',
-    inviteReady: 'Отправьте эту ссылку ученику. Она одноразовая и действует 7 дней.',
+    inviteReady:
+        'Отправьте эту ссылку ученику. Она одноразовая и действует 7 дней.',
     copyLink: 'Скопировать ссылку',
     copied: 'Скопировано',
     trainings: 'Тренировки',
@@ -166,6 +209,10 @@ class CoachStrings {
     revoke: 'Перестать показывать',
     disconnect: 'Отключиться',
     unavailable: 'Кабинет преподавателя сейчас недоступен. Тренировки работают как обычно.',
+    inviteExpired: 'Срок действия кода истёк. Этот код больше не действителен. Попросите новый код у автора.',
+    retryCheck: 'Повторить проверку',
+    differentCode: 'Ввести другой код',
+    inviteHelp: 'Если код не работает, убедитесь, что ввели его полностью и без пробелов, или запросите новый код у автора.',
     appNames: _apps,
     signInTitle: 'Вход',
     signInHint: 'Один аккаунт для PsyGames, Chess & Go, TypeFree, Smart Alarm и Fudao. Тренировки остаются на устройстве, пока вы не подключитесь к преподавателю.',

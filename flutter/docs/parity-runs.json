@@ -892,5 +892,16 @@
     "checkedAt": "2026-11-18T02:34:03Z",
     "summary": "No analyzer issues.",
     "evidence": "docs/parity-evidence/e48915d/flutter-analyze.txt"
+  },
+  {
+    "runId": "macos-physical-modes-0554eaa",
+    "sourceCommit": "0554eaa9b2e63f02071e94dfcef880f7b68187be",
+    "command": "flutter test integration_test/modes_smoke_test.dart -d macos --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:38:55Z",
+    "platform": "macos",
+    "device": "macOS 26.6.2 arm64 / physical desktop",
+    "summary": "All eight modes opened, started and advanced with real typed input on the physical macOS desktop.",
+    "evidence": "docs/parity-evidence/0554eaa/macos-physical-modes.txt"
   }
 ]

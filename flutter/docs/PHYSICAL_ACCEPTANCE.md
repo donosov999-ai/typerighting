@@ -8,7 +8,7 @@
 |---|---|---|
 | iOS | iPhone/iPad (physical) | pending |
 | Android | Телефон (physical) | pending |
-| macOS | Mac (desktop) | simulator done, physical pending |
+| macOS | Mac (desktop) | physical PASS (8 режимов, 2026-11-18) |
 | Windows | PC (desktop) | pending |
 | Linux | PC (desktop) | pending |
 
@@ -68,5 +68,5 @@ flutter test integration_test/modes_smoke_test.dart -d <physical-device-id> --ti
 
 - iOS simulator: PASS (8 режимов, 2026-11-17).
 - Android emulator: PASS (8 режимов, 2026-11-17).
-- macOS desktop: PASS (smoke, 2026-11-17).
+- macOS desktop: PASS (8 режимов, physical desktop, 2026-11-18).
 - Physical devices: pending.

@@ -2274,9 +2274,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-f6b4011/K3-challenge-created/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-k3-0d5ed29/K3-challenge-created/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },

@@ -7,6 +7,9 @@ import 'package:cryptography/cryptography.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'update_platform_stub.dart'
+    if (dart.library.ffi) 'update_platform_native.dart' as update_platform;
+
 export 'update_platform_stub.dart'
     if (dart.library.ffi) 'update_platform_native.dart';
 
@@ -183,6 +186,18 @@ class DesktopUpdateService {
     } on Object {
       return null;
     }
+  }
+
+  /// Downloads, verifies and starts the platform-specific install/relaunch
+  /// flow. Returns [UpdateInstallResult.failed] when the download or signature
+  /// verification fails.
+  Future<update_platform.UpdateInstallResult> installAndRelaunch(
+    DesktopUpdateInfo info,
+  ) async {
+    final bytes = await downloadAndVerify(info);
+    if (bytes == null) return update_platform.UpdateInstallResult.failed;
+    final fileName = Uri.parse(info.url).pathSegments.last;
+    return update_platform.installAndRelaunch(bytes, fileName);
   }
 
   void dispose() {

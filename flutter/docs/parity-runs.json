@@ -838,5 +838,23 @@
     "platform": "host",
     "summary": "Live Supabase leaderboard, league board and challenge create/get roundtrip passed.",
     "evidence": "docs/parity-evidence/da05b9a/live-provider.txt"
+  },
+  {
+    "runId": "flutter-test-c3613bf",
+    "sourceCommit": "c3613bf06cfd24b7ae332d86a6c300cc256d9dee",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:19:58Z",
+    "summary": "344 tests passed after adding desktop updater install/relaunch.",
+    "evidence": "docs/parity-evidence/c3613bf/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-c3613bf",
+    "sourceCommit": "c3613bf06cfd24b7ae332d86a6c300cc256d9dee",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:19:58Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/c3613bf/flutter-analyze.txt"
   }
 ]

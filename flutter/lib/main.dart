@@ -2008,6 +2008,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       errors: stats.errors,
       saved: saved,
       saving: saving,
+      syncPending: widget.coach?.syncPending ?? false,
+      coachComment: widget.coach?.lastCoachComment,
       record: lastRecord,
       onNext: () => next(),
       onAgain: () => next(0),

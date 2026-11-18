@@ -26,8 +26,12 @@ class ResultCard extends StatelessWidget {
     this.pet,
     this.onSynapse,
     this.wide = false,
+    this.syncPending = false,
+    this.coachComment,
   });
   final String language, profile;
+  final bool syncPending;
+  final String? coachComment;
   final String Function(String) tr;
   final num wpm, accuracy;
   final int errors;
@@ -189,6 +193,44 @@ class ResultCard extends StatelessWidget {
             ),
           ),
         ],
+        if (syncPending) ...[
+          const SizedBox(height: 8),
+          Row(
+            key: const ValueKey('result-sync-pending'),
+            children: [
+              Icon(Icons.cloud_off_outlined, color: scheme.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(child: Text(c('syncPending'))),
+            ],
+          ),
+        ],
+        if (coachComment != null && coachComment!.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Container(
+            key: const ValueKey('result-coach-comment'),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: scheme.secondaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.chat_bubble_outline,
+                  color: scheme.onSecondaryContainer,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '${c('coachComment')}: $coachComment',
+                    style: TextStyle(color: scheme.onSecondaryContainer),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 10),
         Wrap(
           spacing: 12,
@@ -273,6 +315,24 @@ String resultCopy(String language, String key) {
       'Votre meilleure vitesse dans cette série.',
       'La tua velocità migliore in questa serie.',
       'A sua melhor velocidade neste conjunto.',
+    ],
+    'syncPending': [
+      'Передача ожидает сети',
+      'Upload is waiting for a network connection',
+      'La transferencia espera conexión',
+      'Übertragung wartet auf Netzwerk',
+      'Transfert en attente du réseau',
+      'Trasferimento in attesa di rete',
+      'Transferência aguardando rede',
+    ],
+    'coachComment': [
+      'Комментарий тренера',
+      'Teacher comment',
+      'Comentario del profesor',
+      'Kommentar der Lehrkraft',
+      'Commentaire de l’enseignant',
+      'Commento dell’insegnante',
+      'Comentário do professor',
     ],
     'synapse': [
       'Синапс · мой результат',

@@ -175,6 +175,8 @@ class TypeFreeCoach {
 
   /// Trainings that could not be sent (offline): they go on the next chance.
   final CoachOutbox? outbox;
+  String? lastCoachComment;
+  bool get syncPending => outbox?.read().isNotEmpty ?? false;
 
   void setRole(CoachRole r) {
     role.value = r;
@@ -335,8 +337,10 @@ class TypeFreeCoach {
           auth: auth,
           strings: v2Strings(language),
           refresh: results,
-          onStart: (task, i) =>
-              onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
+          onStart: (task, i) {
+            lastCoachComment = task.comment;
+            onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data);
+          },
           onOpen: (task) => unawaited(
             openAssignmentDetails(context, language, onOpen: onOpen),
           ),
@@ -360,8 +364,10 @@ class TypeFreeCoach {
           catalog: catalog(language),
           auth: auth,
           strings: v2Strings(language),
-          onStart: (task, i) =>
-              onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
+          onStart: (task, i) {
+            lastCoachComment = task.comment;
+            onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data);
+          },
         ),
         const [],
       ),
@@ -496,8 +502,10 @@ class TypeFreeCoach {
         auth: auth,
         strings: v2,
         refresh: results,
-        onStart: (task, i) =>
-            onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data),
+        onStart: (task, i) {
+          lastCoachComment = task.comment;
+          onOpen(task.lesson.steps[i].kind.ref, task.lesson.steps[i].data);
+        },
       );
     }
   }

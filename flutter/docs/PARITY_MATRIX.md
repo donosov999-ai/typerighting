@@ -2,6 +2,10 @@
 
 Машинный источник: `parity-matrix.json`. Проверка: `python3 tool/parity_matrix.py`.
 
+Итоговый отчёт: [FINAL_ACCEPTANCE_REPORT.md](FINAL_ACCEPTANCE_REPORT.md).
+Правила разметки: [DESIGN_LAYOUT_RULES.md](DESIGN_LAYOUT_RULES.md).
+Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md).
+
 `PASS` автотеста, наличие пакета сравнения и готовность к согласованию — разные уровни. Ни один экран не считается принятым Денисом без отдельного подтверждения.
 
 Функции: 59/59. Экраны: 71/71. Прогоны: 21.

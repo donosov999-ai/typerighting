@@ -37,4 +37,4 @@ K1, K2, K3, K5 и A5 переведены в ready_for_review: добавлен�
 
 ## Bundle
 
-Последний bundle: `typefree-flutter-integration-20261118-k3.bundle` (HEAD 1ce1c98).
+Последний bundle: `typefree-flutter-integration-20261118-k5.bundle` (HEAD e5be35d).

@@ -1,0 +1,2 @@
+flutter build apk --debug: PASS — build/app/outputs/flutter-apk/app-debug.apk
+flutter build macos --debug: PASS — build/macos/Build/Products/Debug/typefree_flutter_foundation.app

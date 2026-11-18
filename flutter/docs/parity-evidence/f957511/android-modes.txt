@@ -1,0 +1,13 @@
+command: flutter test integration_test/modes_smoke_test.dart -d emulator-5554 --timeout=5m
+status: PASS
+built: build/app/outputs/flutter-apk/app-debug.apk
+MODES
+practice · opened=true · typed=true
+course · opened=true · typed=true
+learn · opened=true · typed=true
+compete · opened=true · typed=true
+memorize · opened=true · typed=true
+recall · opened=true · typed=true
+exam · opened=true · typed=true
+kids · opened=true · typed=true
+00:52 +1: All tests passed!

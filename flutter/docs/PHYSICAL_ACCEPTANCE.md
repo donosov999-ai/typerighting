@@ -67,6 +67,8 @@ flutter test integration_test/modes_smoke_test.dart -d <physical-device-id> --ti
 ## Статус
 
 - iOS simulator: PASS (8 режимов, 2026-11-17).
-- Android emulator: PASS (8 режимов, 2026-11-17).
-- macOS desktop: PASS (8 режимов, physical desktop, 2026-11-18).
+- Android emulator: PASS (8 режимов, 2026-11-18, `docs/parity-evidence/f957511/android-modes.txt`).
+- macOS desktop: PASS (8 режимов, physical desktop, 2026-11-18, `docs/parity-evidence/f957511/macos-modes.txt`).
+- Android debug build: PASS (`build/app/outputs/flutter-apk/app-debug.apk`).
+- macOS debug build: PASS (`build/macos/Build/Products/Debug/typefree_flutter_foundation.app`).
 - Physical devices: pending.

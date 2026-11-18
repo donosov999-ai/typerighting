@@ -1,0 +1,13 @@
+command: flutter test integration_test/modes_smoke_test.dart -d macos --timeout=5m
+status: PASS
+built: build/macos/Build/Products/Debug/typefree_flutter_foundation.app
+MODES
+practice · opened=true · typed=true
+course · opened=true · typed=true
+learn · opened=true · typed=true
+compete · opened=true · typed=true
+memorize · opened=true · typed=true
+recall · opened=true · typed=true
+exam · opened=true · typed=true
+kids · opened=true · typed=true
+00:49 +1: All tests passed!

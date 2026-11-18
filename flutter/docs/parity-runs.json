@@ -1356,5 +1356,36 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "All L1-L6 states are ready_for_review, including declined and expired invites.",
     "evidence": "design-acceptance/20261118-l-79fff68/L5-invite-declined-expired/REPORT.md"
+  },
+  {
+    "runId": "builds-f957511",
+    "sourceCommit": "f957511fd643c74f910491f16a1e6fe3bc1a7723",
+    "command": "flutter build apk --debug && flutter build macos --debug",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:48:10Z",
+    "summary": "Android and macOS debug builds succeeded.",
+    "evidence": "docs/parity-evidence/f957511/builds.txt"
+  },
+  {
+    "runId": "android-modes-f957511",
+    "sourceCommit": "f957511fd643c74f910491f16a1e6fe3bc1a7723",
+    "command": "flutter test integration_test/modes_smoke_test.dart -d emulator-5554 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:48:10Z",
+    "platform": "android-emulator",
+    "device": "sdk gphone64 arm64 / Android 15 API 35",
+    "summary": "All eight modes opened and accepted real typed input.",
+    "evidence": "docs/parity-evidence/f957511/android-modes.txt"
+  },
+  {
+    "runId": "macos-modes-f957511",
+    "sourceCommit": "f957511fd643c74f910491f16a1e6fe3bc1a7723",
+    "command": "flutter test integration_test/modes_smoke_test.dart -d macos --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T10:48:10Z",
+    "platform": "macos",
+    "device": "macOS 26.6.2 arm64 / physical desktop",
+    "summary": "All eight modes opened and accepted real typed input on the physical Mac desktop.",
+    "evidence": "docs/parity-evidence/f957511/macos-modes.txt"
   }
 ]

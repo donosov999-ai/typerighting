@@ -186,6 +186,61 @@ class _StandState extends State<_Stand> {
         ),
         const [],
       ),
+      12 => FutureBuilder<CoachStudentReport>(
+        future: client.studentReport('anna', catalog),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return StudentReportScreen(
+            report: snapshot.data!,
+            strings: v2,
+            frame: frame,
+            onComment: (_, _) async {},
+          );
+        },
+      ),
+      13 => FutureBuilder<CoachAssignmentReport>(
+        future: client.assignmentReport('a1', catalog),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final report = snapshot.data!;
+          return AssignmentReportScreen(
+            assignment: report.assignment,
+            rows: report.rows,
+            strings: v2,
+            frame: frame,
+            onStudent: (_) {},
+            onEdit: () {},
+          );
+        },
+      ),
+      14 => LessonEditorScreen(
+        catalog: catalog.kinds,
+        lesson: CoachLesson(
+          title: 'Русские слова',
+          goal: '30 WPM · 90% точности',
+          steps: [
+            catalog.step({
+              'ref': 'course-3',
+              'amount': 1,
+              'unit': 'times',
+            }, 'typerighting'),
+            catalog.step({
+              'ref': 'practice',
+              'amount': 5,
+              'unit': 'minutes',
+            }, 'typerighting'),
+          ],
+        ),
+        strings: v2,
+        frame: frame,
+        appNames: strings.appNames,
+        onSave: (_) async {},
+        onAssign: (_) async {},
+      ),
       4 => TeacherCabinetScreen(
         client: client,
         auth: signedIn,
@@ -416,6 +471,26 @@ class _StandServer implements CoachTransport {
             },
           ],
         };
+      case 'group_members':
+        return {
+          'group': {'name': '7Б'},
+          'students': [
+            {
+              'connection_id': 'anna',
+              'name': 'Аня Петрова',
+              'last_at': _ago(60),
+              'week_trainings': 8,
+              'apps': ['typerighting'],
+            },
+            {
+              'connection_id': 'leo',
+              'name': 'Лев Мартин',
+              'last_at': _ago(60 * 30),
+              'week_trainings': 3,
+              'apps': ['typerighting'],
+            },
+          ],
+        };
       case 'assignments_list':
         return {
           'assignments': [
@@ -448,6 +523,57 @@ class _StandServer implements CoachTransport {
                 {'ref': 'exam', 'amount': 5, 'unit': 'minutes'},
               ],
               'counts': {'done': 4, 'inProgress': 2, 'notStarted': 3},
+            },
+          ],
+        };
+      case 'student_report':
+        return {
+          'name': 'Аня Петрова',
+          'weeks': [2, 4, 6, 8],
+          'modes': [
+            {'mode': 'course', 'count': 12, 'week': 5, 'prev_week': 3},
+            {'mode': 'practice', 'count': 8, 'week': 4, 'prev_week': 4},
+            {'mode': 'compete', 'count': 4, 'week': 2, 'prev_week': 1},
+          ],
+          'mistakes': [
+            {'mode': 'practice', 'key': 'с', 'count': 7},
+            {'mode': 'practice', 'key': 'т', 'count': 5},
+          ],
+        };
+      case 'comment_list':
+        return {
+          'comments': [
+            {
+              'author': 'Marina Sokolova',
+              'text': 'Отличный результат! Точность выросла. Продолжай в том же духе!',
+              'at': _ago(90),
+            },
+          ],
+        };
+      case 'assignment_report':
+        return {
+          'title': 'Home row warm-up',
+          'target': '7Б',
+          'due_at': _ago(-60 * 24 * 2),
+          'recurrence': 'weekdays',
+          'steps': [
+            {'ref': 'course-3', 'amount': 1, 'unit': 'times'},
+            {'ref': 'practice', 'amount': 10, 'unit': 'minutes'},
+          ],
+          'rows': [
+            {
+              'student': 'Аня Петрова',
+              'connection_id': 'anna',
+              'status': 'done',
+              'done': [1, 10],
+              'last_at': _ago(60),
+            },
+            {
+              'student': 'Лев Мартин',
+              'connection_id': 'leo',
+              'status': 'inProgress',
+              'done': [1, 4],
+              'last_at': _ago(60 * 30),
             },
           ],
         };

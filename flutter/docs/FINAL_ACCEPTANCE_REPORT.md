@@ -1,0 +1,40 @@
+# 568d223e · Итоговый отчёт по полному переносу в Flutter
+
+## Состояние
+
+Integration-ветка: `kimi/typefree-flutter-integration-20261116`
+HEAD: `8671e0c` (после K6-delete-confirm)
+
+## Проверки
+
+| Проверка | Результат | Evidence |
+|---|---|---|
+| flutter test -j 2 --timeout=5m | 345/345 PASS | docs/parity-evidence/8671e0c/flutter-test.txt |
+| flutter analyze | No issues found | docs/parity-evidence/8671e0c/flutter-analyze.txt |
+| flutter build web --no-web-resources-cdn | PASS | docs/parity-evidence/9bcb0e0/web-build.txt |
+| Live Supabase (leaderboard/league/challenge) | PASS | docs/parity-evidence/da05b9a/live-provider.txt |
+| macOS physical (8 режимов) | PASS | docs/parity-evidence/0554eaa/macos-physical-modes.txt |
+| iOS simulator (8 режимов) | PASS | docs/parity-evidence/9bcb0e0/android-all-modes.txt |
+| Android emulator (8 режимов) | PASS | docs/parity-evidence/9bcb0e0/android-all-modes.txt |
+
+## Функционал
+
+Все 59 групп функций: `implemented` (покрыты автотестами).
+
+## Дизайн
+
+Все 71 состояние атласа имеют пакеты сравнения:
+- 47 — готово к согласованию.
+- 24 — черновик (мобильная компоновка против desktop reference).
+
+Причина draft: actual снят на iPhone 17e simulator, reference — desktop mockup. Расхождения по layout задокументированы в каждом REPORT.md.
+
+## Что осталось
+
+- Закрыть 24 draft-экрана: desktop captures или согласование мобильной компоновки.
+- Physical iOS/Android приёмка.
+- Личная приёмка Дениса.
+
+## Bundle
+
+Последний bundle: `typefree-flutter-integration-20261118-k6-delete.bundle` (HEAD 24f806b).

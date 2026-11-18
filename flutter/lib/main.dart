@@ -419,6 +419,13 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   late TypingSession session;
   late KeyStatisticsStore keyStatistics;
   final progressMessenger = GlobalKey<ScaffoldMessengerState>();
+
+  void showCoachUnavailable(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(coachLine(language, 'unavailable'))),
+    );
+  }
+
   RecordedHistory? recordedHistory;
   late KeyboardModel keyboard;
   late SynapseController assistant, headerAssistant;
@@ -3200,20 +3207,32 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     BuildContext c,
   ) => menuPage(c, profileCopy(language, 'more.d'), [
     // Teacher cabinet first (Denis 12.11: «не вижу как войти»).
-    if (widget.coach case final coach? when profile != 'kids') ...[
+    if (profile != 'kids') ...[
       modeTile(
         Icons.school_outlined,
         0xFF7C5CFC,
         coachLine(language, 'teacher'),
         coachLine(language, 'teacherHint'),
-        () => unawaited(coach.openTeacher(c, language)),
+        () {
+          if (widget.coach case final coach?) {
+            unawaited(coach.openTeacher(c, language));
+          } else {
+            showCoachUnavailable(c);
+          }
+        },
       ),
       modeTile(
         Icons.groups_outlined,
         0xFF8B7CF6,
         coachLine(language, 'mine'),
         coachLine(language, 'mineHint'),
-        () => unawaited(coach.openMyCoaches(c, language)),
+        () {
+          if (widget.coach case final coach?) {
+            unawaited(coach.openMyCoaches(c, language));
+          } else {
+            showCoachUnavailable(c);
+          }
+        },
       ),
     ],
     modeTile(

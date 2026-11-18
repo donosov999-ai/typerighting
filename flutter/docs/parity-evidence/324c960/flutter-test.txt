@@ -1,0 +1,7 @@
+01:14 +341: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: A1 welcome on first run: language, profile, continue
+01:14 +342: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/digits_toggle_test.dart: digits off restores the previous text bank
+01:14 +343: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/digits_toggle_test.dart: digits off restores the previous text bank
+01:14 +344: /Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/test/settings_flow_test.dart: settings pages fit 320 px in seven languages at 100% and 200% text
+01:19 +345: All tests passed!
+---
+2026-11-18T02:27:08Z

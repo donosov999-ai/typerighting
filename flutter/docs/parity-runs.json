@@ -856,5 +856,23 @@
     "checkedAt": "2026-11-18T02:19:58Z",
     "summary": "No analyzer issues.",
     "evidence": "docs/parity-evidence/c3613bf/flutter-analyze.txt"
+  },
+  {
+    "runId": "flutter-test-324c960",
+    "sourceCommit": "324c9603acc303777db86e68c84dc071100d8967",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:27:08Z",
+    "summary": "345 tests passed after adding the full legacy-store migration test.",
+    "evidence": "docs/parity-evidence/324c960/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-324c960",
+    "sourceCommit": "324c9603acc303777db86e68c84dc071100d8967",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:27:08Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/324c960/flutter-analyze.txt"
   }
 ]

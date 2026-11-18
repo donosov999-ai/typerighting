@@ -129,15 +129,16 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Анна'), findsOneWidget);
     expect(t.widget<CheckboxListTile>(find.byKey(const Key('coach-scope-completion'))).onChanged, isNull);
-    expect(t.widget<FilledButton>(find.byKey(const Key('coach-accept'))).onPressed, isNull);
+    await t.ensureVisible(find.byKey(const Key('coach-accept'), skipOffstage: false));
+    expect(t.widget<FilledButton>(find.byKey(const Key('coach-accept'), skipOffstage: false)).onPressed, isNull);
     await t.tap(find.byKey(const Key('coach-consent')));
     await t.pump();
     await t.enterText(find.byKey(const Key('coach-student-name')), '');
     await t.pump();
-    expect(t.widget<FilledButton>(find.byKey(const Key('coach-accept'))).onPressed, isNull, reason: 'без имени нельзя');
+    expect(t.widget<FilledButton>(find.byKey(const Key('coach-accept'), skipOffstage: false)).onPressed, isNull, reason: 'без имени нельзя');
     await t.enterText(find.byKey(const Key('coach-student-name')), 'Ваня');
     await t.pump();
-    await t.tap(find.byKey(const Key('coach-accept')));
+    await t.tap(find.byKey(const Key('coach-accept'), skipOffstage: false));
     await t.pumpAndSettle();
     expect(done, 'c9');
     expect(tr.calls.last.$2['consent'], true);
@@ -220,7 +221,7 @@ void main() {
     expect(t.widget<CheckboxListTile>(find.byKey(const Key('coach-scope-history'))).value, isTrue);
     await t.tap(find.byKey(const Key('coach-consent')));
     await t.pump();
-    await t.tap(find.byKey(const Key('coach-accept')));
+    await t.tap(find.byKey(const Key('coach-accept'), skipOffstage: false));
     await t.pumpAndSettle();
     expect((tr.calls.last.$2['scopes'] as List).toSet(), {'completion', 'metrics', 'history'});
   });

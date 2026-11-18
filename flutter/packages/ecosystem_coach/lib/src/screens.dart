@@ -702,6 +702,12 @@ class _AcceptInviteScreenState extends State<AcceptInviteScreen> {
                 title: Text(s.consentText),
               ),
               const SizedBox(height: 12),
+              OutlinedButton(
+                key: const Key('coach-decline'),
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: Text(s.declineInvite),
+              ),
+              const SizedBox(height: 8),
               FilledButton(
                 key: const Key('coach-accept'),
                 onPressed: _consent && _name.text.trim().isNotEmpty
@@ -858,6 +864,13 @@ class _MyCoachesScreenState extends State<MyCoachesScreen> {
                     ),
                   ),
                 ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('coach-independent-practice'),
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.play_arrow),
+                label: Text(s.independentPractice),
+              ),
             ],
           );
     return widget.frame(context, s.studentTitle, body, const []);

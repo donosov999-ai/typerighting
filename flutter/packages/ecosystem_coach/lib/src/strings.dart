@@ -37,6 +37,8 @@ class CoachStrings {
     this.differentCode = 'Enter another code',
     this.inviteHelp =
         'If the code does not work, check it or ask the teacher for a new one.',
+    this.declineInvite = 'Decline',
+    this.independentPractice = 'Practice independently',
     required this.appNames,
     required this.signInTitle,
     required this.signInHint,
@@ -84,7 +86,12 @@ class CoachStrings {
   /// Подписи областей других приложений (Fudao: birth_data, charts, readings, diary_shared).
   final Map<String, String> scopeExtra;
   final String revoke, disconnect, unavailable;
-  final String inviteExpired, retryCheck, differentCode, inviteHelp;
+  final String inviteExpired,
+      retryCheck,
+      differentCode,
+      inviteHelp,
+      declineInvite,
+      independentPractice;
   final Map<String, String> appNames;
   final String signInTitle,
       signInHint,
@@ -213,6 +220,8 @@ class CoachStrings {
     retryCheck: 'Повторить проверку',
     differentCode: 'Ввести другой код',
     inviteHelp: 'Если код не работает, убедитесь, что ввели его полностью и без пробелов, или запросите новый код у автора.',
+    declineInvite: 'Отказаться',
+    independentPractice: 'Заниматься самостоятельно',
     appNames: _apps,
     signInTitle: 'Вход',
     signInHint: 'Один аккаунт для PsyGames, Chess & Go, TypeFree, Smart Alarm и Fudao. Тренировки остаются на устройстве, пока вы не подключитесь к преподавателю.',

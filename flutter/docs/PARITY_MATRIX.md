@@ -120,8 +120,8 @@ Physical-device приёмка: [PHYSICAL_ACCEPTANCE.md](PHYSICAL_ACCEPTANCE.md)
 | G1 | Приглашение и согласие | ready_for_review | current | not accepted |
 | G2 | Мои задания | ready_for_review | current | not accepted |
 | G3 | Карточка задания | ready_for_review | current | not accepted |
-| G4 | Настоящее упражнение назначения | draft | current | not accepted |
-| G5 | Результат / ожидание сети / отзыв | draft | current | not accepted |
+| G4 | Настоящее упражнение назначения | ready_for_review | current | not accepted |
+| G5 | Результат / ожидание сети / отзыв | ready_for_review | current | not accepted |
 | G6 | Мой тренер / отключение | ready_for_review | current | not accepted |
 | H1 | Преподаватель: ученики / invite | draft | current | not accepted |
 | H2 | Программа из плейлистов | draft | current | not accepted |

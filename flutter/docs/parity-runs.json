@@ -1269,5 +1269,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "G3 is ready_for_review with a real assignment details panel and production navigation.",
     "evidence": "design-acceptance/20261118-g3-b466184/G3-assignment-card/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-b05dd22",
+    "sourceCommit": "b05dd2256ed8299ca527bba445a2f1e58a4e21fd",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T09:52:36Z",
+    "summary": "345 tests passed after adding result sync-pending, coach comment and saved-local states.",
+    "evidence": "docs/parity-evidence/b05dd22/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-b05dd22",
+    "sourceCommit": "b05dd2256ed8299ca527bba445a2f1e58a4e21fd",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T09:52:36Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/b05dd22/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g4-g5-capture-b05dd22",
+    "sourceCommit": "b05dd2256ed8299ca527bba445a2f1e58a4e21fd",
+    "command": "flutter test integration_test/g4_capture_test.dart && flutter test integration_test/g5_capture_test.dart",
+    "status": "pass",
+    "checkedAt": "2026-11-18T09:52:36Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "G4 and G5 are ready_for_review with real practice and result states.",
+    "evidence": "design-acceptance/20261118-g45-b05dd22/G5-practice-result/REPORT.md"
   }
 ]

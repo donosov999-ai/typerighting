@@ -193,6 +193,17 @@ class ResultCard extends StatelessWidget {
             ),
           ),
         ],
+        if (saved) ...[
+          const SizedBox(height: 8),
+          Row(
+            key: const ValueKey('result-saved-local'),
+            children: [
+              Icon(Icons.check_circle_outline, color: scheme.primary),
+              const SizedBox(width: 8),
+              Expanded(child: Text(c('savedLocal'))),
+            ],
+          ),
+        ],
         if (syncPending) ...[
           const SizedBox(height: 8),
           Row(
@@ -315,6 +326,15 @@ String resultCopy(String language, String key) {
       'Votre meilleure vitesse dans cette série.',
       'La tua velocità migliore in questa serie.',
       'A sua melhor velocidade neste conjunto.',
+    ],
+    'savedLocal': [
+      'Сохранено на устройстве',
+      'Saved on this device',
+      'Guardado en el dispositivo',
+      'Auf diesem Gerät gespeichert',
+      'Enregistré sur cet appareil',
+      'Salvato sul dispositivo',
+      'Salvo neste dispositivo',
     ],
     'syncPending': [
       'Передача ожидает сети',

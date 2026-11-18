@@ -1182,5 +1182,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Fresh dark captures reject G1/G2/G3/G6 as ready: decline, comments/offline, correct assignment card and independent practice are missing.",
     "evidence": "design-acceptance/20261118-g-98d6573/G3-assignment-card/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-14f0987",
+    "sourceCommit": "14f098763394525fbbdc807ec5c71c221fcda300",
+    "command": "flutter test -j 2 --timeout=5m && flutter test packages/ecosystem_coach/test",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:57:45Z",
+    "summary": "345 root tests and 28 ecosystem_coach tests passed after adding decline and independent practice actions.",
+    "evidence": "docs/parity-evidence/14f0987/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-14f0987",
+    "sourceCommit": "14f098763394525fbbdc807ec5c71c221fcda300",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:57:45Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/14f0987/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g1-g6-capture-14f0987",
+    "sourceCommit": "14f098763394525fbbdc807ec5c71c221fcda300",
+    "command": "flutter build ios --simulator --debug -t lib/coach_preview.dart (COACH_SCREEN=5,6)",
+    "status": "pass",
+    "checkedAt": "2026-11-18T08:57:45Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "G1 and G6 are ready_for_review with localized recovery actions.",
+    "evidence": "design-acceptance/20261118-g16-14f0987/G1-invite-consent/REPORT.md"
   }
 ]

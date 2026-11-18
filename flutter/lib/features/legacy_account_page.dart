@@ -81,6 +81,15 @@ String legacyAccountCopy(String language, String key) {
       'Esci',
       'Sair',
     ],
+    'cancel': [
+      'Отмена',
+      'Cancel',
+      'Cancelar',
+      'Abbrechen',
+      'Annuler',
+      'Annulla',
+      'Cancelar',
+    ],
     'delete': [
       'Удалить аккаунт',
       'Delete account',
@@ -220,7 +229,7 @@ class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+            child: Text(legacyAccountCopy(widget.language, 'cancel')),
           ),
           FilledButton(
             key: const ValueKey('legacy-delete-confirm'),
@@ -319,44 +328,63 @@ class _LegacyAccountPanelState extends State<LegacyAccountPanel> {
             ),
           ),
         ] else ...[
-          Text(nick.text, key: const ValueKey('legacy-current-nick')),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton(
-                key: const ValueKey('legacy-sync'),
-                onPressed: busy
-                    ? null
-                    : () => run(
-                        () => widget.service.autoSync(
-                          legacyAccountSnapshot(widget.repository),
-                        ),
+          InputDecorator(
+            decoration: InputDecoration(
+              labelText: legacyAccountCopy(widget.language, 'nick'),
+              prefixIcon: const Icon(Icons.person_outline),
+              border: const OutlineInputBorder(),
+            ),
+            child: Text(nick.text, key: const ValueKey('legacy-current-nick')),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              key: const ValueKey('legacy-sync'),
+              onPressed: busy
+                  ? null
+                  : () => run(
+                      () => widget.service.autoSync(
+                        legacyAccountSnapshot(widget.repository),
                       ),
-                child: Text(legacyAccountCopy(widget.language, 'sync')),
+                    ),
+              icon: const Icon(Icons.sync),
+              label: Text(legacyAccountCopy(widget.language, 'sync')),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              key: const ValueKey('legacy-logout'),
+              onPressed: busy
+                  ? null
+                  : () async {
+                      await widget.service.logout();
+                      if (!mounted) return;
+                      setState(() {
+                        signedIn = false;
+                        registerMode = false;
+                        status = null;
+                      });
+                    },
+              icon: const Icon(Icons.logout),
+              label: Text(legacyAccountCopy(widget.language, 'logout')),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              key: const ValueKey('legacy-delete'),
+              onPressed: busy ? null : delete,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.error,
+                side: BorderSide(color: Theme.of(context).colorScheme.error),
               ),
-              OutlinedButton(
-                key: const ValueKey('legacy-logout'),
-                onPressed: busy
-                    ? null
-                    : () async {
-                        await widget.service.logout();
-                        if (!mounted) return;
-                        setState(() {
-                          signedIn = false;
-                          registerMode = false;
-                          status = null;
-                        });
-                      },
-                child: Text(legacyAccountCopy(widget.language, 'logout')),
-              ),
-              OutlinedButton(
-                key: const ValueKey('legacy-delete'),
-                onPressed: busy ? null : delete,
-                child: Text(legacyAccountCopy(widget.language, 'delete')),
-              ),
-            ],
+              icon: const Icon(Icons.delete_outline),
+              label: Text(legacyAccountCopy(widget.language, 'delete')),
+            ),
           ),
         ],
         if (status != null)

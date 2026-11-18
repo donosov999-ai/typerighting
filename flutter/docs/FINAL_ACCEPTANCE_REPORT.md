@@ -37,4 +37,4 @@ K1, K2, K3, K5, K6, G1, G6, I3, I4 и A5 переведены в ready_for_revie
 
 ## Bundle
 
-Последний bundle: `typefree-flutter-integration-20261118-g16.bundle` (HEAD 00e791e).
+Последний bundle: `typefree-flutter-integration-20261118-g16.bundle` (HEAD 03ead27).

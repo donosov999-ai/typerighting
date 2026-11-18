@@ -426,7 +426,7 @@ class CompetitionPageState extends State<CompetitionPage> {
     if (!mounted) return;
     setState(() {
       onlineRows = rows;
-      onlineTitle = widget.tr('comp.leaderboard');
+      onlineTitle = competitionCopy(widget.language, 'leaderboardTitle');
       onlineBusy = false;
     });
   }
@@ -449,7 +449,7 @@ class CompetitionPageState extends State<CompetitionPage> {
     if (!mounted) return;
     setState(() {
       onlineRows = rows;
-      onlineTitle = widget.tr('comp.league');
+      onlineTitle = competitionCopy(widget.language, 'leagueTitle');
       onlineBusy = false;
     });
   }
@@ -1021,7 +1021,11 @@ class CompetitionPageState extends State<CompetitionPage> {
                         Text(
                           competitionCopy(
                             widget.language,
-                            onlineTitle == widget.tr('comp.league')
+                            onlineTitle ==
+                                    competitionCopy(
+                                      widget.language,
+                                      'leagueTitle',
+                                    )
                                 ? 'leagueSubtitle'
                                 : 'leaderboardSubtitle',
                           ),
@@ -1157,6 +1161,24 @@ String competitionCopy(String language, String key) {
       'Courir contre votre replay',
       'Gareggia con il tuo replay',
       'Corra contra seu replay',
+    ],
+    'leaderboardTitle': [
+      'Общий рейтинг',
+      'Overall leaderboard',
+      'Clasificación general',
+      'Gesamtrangliste',
+      'Classement général',
+      'Classifica generale',
+      'Classificação geral',
+    ],
+    'leagueTitle': [
+      'Недельная лига',
+      'Weekly league',
+      'Liga semanal',
+      'Wochenliga',
+      'Ligue hebdomadaire',
+      'Lega settimanale',
+      'Liga semanal',
     ],
     'leaderboardSubtitle': [
       'Лучшие результаты среди всех пользователей TypeFree',

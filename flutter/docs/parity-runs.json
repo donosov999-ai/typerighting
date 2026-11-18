@@ -810,5 +810,33 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "Captured I4 expired invite via coach_preview stand on the iOS simulator.",
     "evidence": "design-acceptance/20261117-current-5d5870b/I4-expired-invite/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-da05b9a",
+    "sourceCommit": "da05b9aca201343611cf66e12be3c5bcd28f3a2b",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:08:25Z",
+    "summary": "342 tests passed after adding the live-provider acceptance tests and physical-device checklist.",
+    "evidence": "docs/parity-evidence/da05b9a/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-da05b9a",
+    "sourceCommit": "da05b9aca201343611cf66e12be3c5bcd28f3a2b",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:08:25Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/da05b9a/flutter-analyze.txt"
+  },
+  {
+    "runId": "live-provider-da05b9a",
+    "sourceCommit": "da05b9aca201343611cf66e12be3c5bcd28f3a2b",
+    "command": "flutter test test/live_provider_test.dart --dart-define=TYPEFREE_LIVE=1 --timeout=3m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T02:08:25Z",
+    "platform": "host",
+    "summary": "Live Supabase leaderboard, league board and challenge create/get roundtrip passed.",
+    "evidence": "docs/parity-evidence/da05b9a/live-provider.txt"
   }
 ]

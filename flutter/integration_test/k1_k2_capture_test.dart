@@ -103,7 +103,11 @@ Future<void> _pumpCompetition(WidgetTester tester) async {
   }
 }
 
-Future<void> _save(IntegrationTestWidgetsFlutterBinding binding, String name, String path) async {
+Future<void> _save(
+  IntegrationTestWidgetsFlutterBinding binding,
+  String name,
+  String path,
+) async {
   final bytes = await binding.takeScreenshot(name);
   await File(path).writeAsBytes(bytes as Uint8List);
   debugPrint('saved $path');
@@ -118,12 +122,22 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('competition-board')));
     for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 16));
-      if (find.byKey(const ValueKey('competition-online-row-0')).evaluate().isNotEmpty) {
+      if (find
+          .byKey(const ValueKey('competition-online-row-0'))
+          .evaluate()
+          .isNotEmpty) {
         break;
       }
     }
+    await tester.pump();
+    expect(
+      find.text('Лучшие результаты среди всех пользователей TypeFree'),
+      findsOneWidget,
+    );
     await _save(binding, 'k1_actual', _k1Path);
 
+    await tester.tap(find.byKey(const ValueKey('competition-board-back')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('competition-league')));
     for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 16));

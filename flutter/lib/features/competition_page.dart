@@ -558,7 +558,7 @@ class CompetitionPageState extends State<CompetitionPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (race == null) ...[
+            if (race == null && onlineTitle.isEmpty) ...[
               Text(
                 widget.tr(
                   widget.socialEnabled
@@ -624,7 +624,7 @@ class CompetitionPageState extends State<CompetitionPage> {
                           onPressed: () => start(d, replay: storedReplay(d)),
                         ),
                 ),
-            ] else ...[
+            ] else if (race != null) ...[
               Wrap(
                 spacing: 12,
                 runSpacing: 8,
@@ -988,18 +988,64 @@ class CompetitionPageState extends State<CompetitionPage> {
               ),
             ],
             if (onlineTitle.isNotEmpty) ...[
-              Text(onlineTitle, style: Theme.of(context).textTheme.titleMedium),
+              if (race == null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    key: const ValueKey('competition-board-back'),
+                    onPressed: () => setState(() {
+                      onlineTitle = '';
+                      onlineRows = [];
+                    }),
+                    icon: const Icon(Icons.arrow_back),
+                    label: Text(widget.tr('nav.back')),
+                  ),
+                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2, right: 12),
+                    child: Text('🏆', style: TextStyle(fontSize: 34)),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          onlineTitle,
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          competitionCopy(
+                            widget.language,
+                            onlineTitle == widget.tr('comp.league')
+                                ? 'leagueSubtitle'
+                                : 'leaderboardSubtitle',
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
               for (var i = 0; i < onlineRows.length; i++)
-                ListTile(
-                  dense: true,
+                _OnlineRankRow(
                   key: ValueKey('competition-online-row-$i'),
-                  leading: Text('${onlineRows[i]['rank'] ?? i + 1}'),
-                  title: Text(
-                    '${onlineRows[i]['name'] ?? onlineRows[i]['nick'] ?? '—'}',
-                  ),
-                  trailing: Text(
-                    '${onlineRows[i]['wpm'] ?? 0} WPM · ${onlineRows[i]['accuracy'] ?? 0}%',
-                  ),
+                  rank: onlineRows[i]['rank'] as num? ?? i + 1,
+                  name:
+                      '${onlineRows[i]['name'] ?? onlineRows[i]['nick'] ?? '—'}',
+                  wpm: onlineRows[i]['wpm'] as num? ?? 0,
+                  accuracy: onlineRows[i]['accuracy'] as num? ?? 0,
                 ),
             ],
             if (error != null)
@@ -1112,6 +1158,24 @@ String competitionCopy(String language, String key) {
       'Gareggia con il tuo replay',
       'Corra contra seu replay',
     ],
+    'leaderboardSubtitle': [
+      'Лучшие результаты среди всех пользователей TypeFree',
+      'The best results from all TypeFree users',
+      'Los mejores resultados de todos los usuarios de TypeFree',
+      'Die besten Ergebnisse aller TypeFree-Nutzer',
+      'Les meilleurs résultats de tous les utilisateurs de TypeFree',
+      'I migliori risultati di tutti gli utenti TypeFree',
+      'Os melhores resultados de todos os usuários do TypeFree',
+    ],
+    'leagueSubtitle': [
+      'Результаты участников за текущую неделю',
+      'Results from participants for the current week',
+      'Resultados de los participantes de esta semana',
+      'Ergebnisse der Teilnehmer in dieser Woche',
+      'Résultats des participants pour la semaine en cours',
+      'Risultati dei partecipanti per la settimana corrente',
+      'Resultados dos participantes na semana atual',
+    ],
     'local': [
       'Результаты сохраняются на этом устройстве. Онлайн-рейтинг, лига и вызовы пока недоступны.',
       'Results stay on this device. Online rankings, league and challenges are not available yet.',
@@ -1124,6 +1188,78 @@ String competitionCopy(String language, String key) {
   };
   final i = languages.indexOf(language);
   return values[key]![i < 0 ? 1 : i];
+}
+
+class _OnlineRankRow extends StatelessWidget {
+  const _OnlineRankRow({
+    super.key,
+    required this.rank,
+    required this.name,
+    required this.wpm,
+    required this.accuracy,
+  });
+
+  final num rank, wpm, accuracy;
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final medal = switch (rank.toInt()) {
+      1 => const Color(0xFFF4B942),
+      2 => const Color(0xFFB7C4D4),
+      3 => const Color(0xFFC98555),
+      _ => null,
+    };
+    return SizedBox(
+      height: 48,
+      child: Row(
+        children: [
+          Container(
+            width: 28,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: medal ?? Colors.transparent,
+            ),
+            child: Text(
+              '$rank',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: medal == null ? scheme.onSurface : scheme.surface,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          CircleAvatar(
+            radius: 16,
+            backgroundColor: scheme.primaryContainer,
+            foregroundColor: scheme.onPrimaryContainer,
+            child: Text(
+              name.isEmpty ? '—' : name.characters.first,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              name,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '$wpm WPM · $accuracy%',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _DisciplineRow extends StatelessWidget {

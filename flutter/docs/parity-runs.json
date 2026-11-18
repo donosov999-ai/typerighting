@@ -1240,5 +1240,34 @@
     "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
     "summary": "G2 is ready_for_review with current program, comments and offline status.",
     "evidence": "design-acceptance/20261118-g2-b517ad8/G2-student-assignments/REPORT.md"
+  },
+  {
+    "runId": "flutter-test-b466184",
+    "sourceCommit": "b4661842f539d4f7b58ab207160dadf34404a5f0",
+    "command": "flutter test -j 2 --timeout=5m && flutter test packages/ecosystem_coach/test",
+    "status": "pass",
+    "checkedAt": "2026-11-18T09:30:10Z",
+    "summary": "345 root tests and 28 ecosystem_coach tests passed after adding assignment details.",
+    "evidence": "docs/parity-evidence/b466184/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-b466184",
+    "sourceCommit": "b4661842f539d4f7b58ab207160dadf34404a5f0",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T09:30:10Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/b466184/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-g3-capture-b466184",
+    "sourceCommit": "b4661842f539d4f7b58ab207160dadf34404a5f0",
+    "command": "flutter build ios --simulator --debug -t lib/coach_preview.dart --dart-define=COACH_SCREEN=3",
+    "status": "pass",
+    "checkedAt": "2026-11-18T09:30:10Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "G3 is ready_for_review with a real assignment details panel and production navigation.",
+    "evidence": "design-acceptance/20261118-g3-b466184/G3-assignment-card/REPORT.md"
   }
 ]

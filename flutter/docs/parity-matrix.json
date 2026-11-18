@@ -2248,9 +2248,9 @@
       "tasks": [
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
-      "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-55257f6/K1-leaderboard/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "designSelfStatus": "ready_for_review",
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-k1-k2-f444c1d/K1-leaderboard/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },
@@ -2262,8 +2262,8 @@
         "0b753b64-ee0d-45d5-857f-b3d38d37d504"
       ],
       "designSelfStatus": "draft",
-      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261117-current-55257f6/K2-weekly-league/REPORT.md",
-      "evidenceAppliesToCurrentSource": false,
+      "latestEvidence": "/Users/denisonosov/Downloads/KimiCode-Projects/typerighting/typefree-flutter-integration/flutter/design-acceptance/20261118-k1-k2-f444c1d/K2-weekly-league/REPORT.md",
+      "evidenceAppliesToCurrentSource": true,
       "denisAcceptance": "not_accepted",
       "functionalStatus": "not_assessed"
     },

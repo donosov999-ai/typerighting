@@ -24,17 +24,17 @@ HEAD: `9185491` (после связи документации приёмки)
 ## Дизайн
 
 Все 71 состояние атласа имеют пакеты сравнения:
-- 47 — готово к согласованию.
-- 24 — черновик (мобильная компоновка против desktop reference).
+- 48 — готово к согласованию.
+- 23 — черновик (мобильная компоновка против desktop reference).
 
-Причина draft: actual снят на iPhone 17e simulator, reference — desktop mockup. Расхождения по layout задокументированы в каждом REPORT.md.
+K1 получил новый iOS capture и переведён в ready_for_review на `f444c1d`. У остальных draft расхождения по layout задокументированы в каждом REPORT.md.
 
 ## Что осталось
 
-- Закрыть 24 draft-экрана: desktop captures или согласование мобильной компоновки.
+- Закрыть 23 draft-экрана: адаптивная разметка, desktop captures или согласование мобильной компоновки.
 - Physical iOS/Android приёмка.
 - Личная приёмка Дениса.
 
 ## Bundle
 
-Последний bundle: `typefree-flutter-integration-20261118-docs.bundle` (HEAD 9185491).
+Последний bundle: `typefree-flutter-integration-20261118-k1.bundle` (HEAD d3814f7).

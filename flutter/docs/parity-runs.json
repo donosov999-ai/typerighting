@@ -921,5 +921,34 @@
     "checkedAt": "2026-11-18T02:52:24Z",
     "summary": "No analyzer issues.",
     "evidence": "docs/parity-evidence/8671e0c/flutter-analyze.txt"
+  },
+  {
+    "runId": "flutter-test-f444c1d",
+    "sourceCommit": "f444c1d48614a98b8c7f98022e850946dc9c1413",
+    "command": "flutter test -j 2 --timeout=5m",
+    "status": "pass",
+    "checkedAt": "2026-11-18T05:12:00Z",
+    "summary": "345 tests passed after the K1/K2 adaptive board layout changes.",
+    "evidence": "docs/parity-evidence/f444c1d/flutter-test.txt"
+  },
+  {
+    "runId": "flutter-analyze-f444c1d",
+    "sourceCommit": "f444c1d48614a98b8c7f98022e850946dc9c1413",
+    "command": "flutter analyze",
+    "status": "pass",
+    "checkedAt": "2026-11-18T05:12:00Z",
+    "summary": "No analyzer issues.",
+    "evidence": "docs/parity-evidence/f444c1d/flutter-analyze.txt"
+  },
+  {
+    "runId": "ios-k1-k2-capture-f444c1d",
+    "sourceCommit": "f444c1d48614a98b8c7f98022e850946dc9c1413",
+    "command": "flutter test integration_test/k1_k2_capture_test.dart -d DA6725CF-BA8A-4E97-9AEE-F533B610E073",
+    "status": "pass",
+    "checkedAt": "2026-11-18T05:12:00Z",
+    "platform": "ios-simulator",
+    "device": "TypeFree-Kimi-Parity-20261117 / iPhone 17e / iOS 26.5",
+    "summary": "K1 is ready for review; K2 remains draft because podium cards and exercise counts are not yet implemented.",
+    "evidence": "design-acceptance/20261118-k1-k2-f444c1d/K1-leaderboard/REPORT.md"
   }
 ]

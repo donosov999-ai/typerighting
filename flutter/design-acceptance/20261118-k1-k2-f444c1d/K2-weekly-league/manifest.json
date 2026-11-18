@@ -1,0 +1,36 @@
+{
+  "screen": "K2-weekly-league",
+  "status": "draft",
+  "ownerAcceptance": null,
+  "sourceCommit": "f444c1d48614a98b8c7f98022e850946dc9c1413",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [540, 30, 865, 385],
+    "logicalViewport": "unknown (generated image)"
+  },
+  "actual": {
+    "sha256": "ea623e61f679d0aef4bc3c5bd497d54bed2a7905c8a750da2111d7d9384822b0",
+    "viewportCSS": [390, 844],
+    "devicePixelRatio": 3,
+    "screenshotSize": [1170, 2532],
+    "platform": "iOS simulator / iPhone 17e / iOS 26.5",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Соревнование → Недельная лига; fake league board, 7 строк"
+  },
+  "method": {
+    "comparisonWidthCSS": 390,
+    "actualResizedForComparisonOnly": true,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5
+  },
+  "outputs": {
+    "side-by-side.png": "b7dd443560b1e0a32a5bd3a26f19fee123adf7116aaf6b179319e69776ea3111",
+    "overlay-50.png": "a149fe9398d40ad6632d218137582824859383137215be6dea882f5411f13203",
+    "comparison-panel.png": "b7dd443560b1e0a32a5bd3a26f19fee123adf7116aaf6b179319e69776ea3111"
+  }
+}

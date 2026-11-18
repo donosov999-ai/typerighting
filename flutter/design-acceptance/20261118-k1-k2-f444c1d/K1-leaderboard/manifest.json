@@ -1,0 +1,36 @@
+{
+  "screen": "K1-leaderboard",
+  "status": "ready_for_review",
+  "ownerAcceptance": null,
+  "sourceCommit": "f444c1d48614a98b8c7f98022e850946dc9c1413",
+  "reference": {
+    "path": "/Users/denisonosov/Downloads/Helper codex/typefree-flutter-design-20261024/11.png",
+    "sha256": "749031bd8af59ad9367672471722b805195e96533a761875fd5992a8c20d6aab",
+    "cropXYXY": [30, 30, 355, 385],
+    "logicalViewport": "unknown (generated image)"
+  },
+  "actual": {
+    "sha256": "69a8b916002b76ef351818bf7ded9681f2e4ecd8e364d10eb36fdc267712192f",
+    "viewportCSS": [390, 844],
+    "devicePixelRatio": 3,
+    "screenshotSize": [1170, 2532],
+    "platform": "iOS simulator / iPhone 17e / iOS 26.5",
+    "profile": "m",
+    "language": "ru",
+    "template": "midnight-orange",
+    "brightness": "dark",
+    "state": "Соревнование → Общий рейтинг; fake leaderboard, 10 строк"
+  },
+  "method": {
+    "comparisonWidthCSS": 390,
+    "actualResizedForComparisonOnly": true,
+    "retouch": false,
+    "warp": false,
+    "alpha": 0.5
+  },
+  "outputs": {
+    "side-by-side.png": "0f8ffd7a3b071b167a761ab59a2f6bdf1bd95e66c54f722072c993e8934f2df7",
+    "overlay-50.png": "4b4953f64a0f40f2bc66406bb39faf39c617869201660feafa51d2cc1c463e68",
+    "comparison-panel.png": "0f8ffd7a3b071b167a761ab59a2f6bdf1bd95e66c54f722072c993e8934f2df7"
+  }
+}

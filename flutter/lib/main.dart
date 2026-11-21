@@ -352,6 +352,9 @@ class TypeFreeApp extends StatefulWidget {
     this.phone,
     this.deviceLanguage,
     this.uiPreviewLocale,
+    this.enableExtraUiLocales = const bool.fromEnvironment(
+      'TYPEFREE_ENABLE_EXTRA_UI_LOCALES',
+    ),
     this.migrationPending = false,
     this.coach,
     this.legacyAccount,
@@ -382,6 +385,7 @@ class TypeFreeApp extends StatefulWidget {
 
   /// Optional interface-only preview. Exercise data keeps its existing locale.
   final String? uiPreviewLocale;
+  final bool enableExtraUiLocales;
   final bool migrationPending;
 
   /// Optional teacher cabinet and enabled incoming coach/challenge links.
@@ -400,8 +404,63 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   final navigatorKey = GlobalKey<NavigatorState>();
   StreamSubscription<Uri>? coachLinks;
   late String language, profile, bank, layout;
-  String get uiLanguage =>
-      resolveUiPreviewLocale(language, widget.uiPreviewLocale);
+  String? _interfaceLocale;
+  String get uiLanguage => resolveUiPreviewLocale(
+    language,
+    widget.uiPreviewLocale ??
+        (widget.enableExtraUiLocales ? _interfaceLocale : null),
+  );
+
+  Future<void> chooseInterfaceLanguage(BuildContext context) async {
+    final (title, followPractice) = interfaceLanguageLabels(uiLanguage);
+    final selection = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(title),
+        children: [
+          for (final (code, label) in [
+            ('', followPractice),
+            ...extraUiLocaleNames.entries.map(
+              (entry) => (entry.key, entry.value),
+            ),
+          ])
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop(code),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 32,
+                    child: (_interfaceLocale ?? '') == code
+                        ? const Icon(Icons.check, size: 18)
+                        : null,
+                  ),
+                  Flexible(child: Text(label)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (selection == null || !mounted) return;
+    final locale = selection.isEmpty ? null : selection;
+    try {
+      await widget.repository.transaction((doc) {
+        final prefs = doc['prefs'] as Map;
+        if (locale == null) {
+          prefs.remove('uiLocale');
+        } else {
+          prefs['uiLocale'] = locale;
+        }
+      });
+      if (mounted) setState(() => _interfaceLocale = locale);
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(commonCopy(uiLanguage, 'settingsNotSaved'))),
+      );
+    }
+  }
+
   bool weakMode = false, showHeat = false, hardKeys = false;
   final learningKey = GlobalKey<LearningPageState>();
   final competitionKey = GlobalKey<CompetitionPageState>();
@@ -698,6 +757,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     );
     WidgetsBinding.instance.addObserver(this);
     final p = widget.repository.data['prefs'] as Map;
+    _interfaceLocale = p['uiLocale'] as String?;
     language = languages.contains(p['lang'])
         ? p['lang'] as String
         : widget.deviceLanguage ?? 'ru';
@@ -779,6 +839,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     final p = widget.repository.data['prefs'] as Map;
     final oldPrefs = widget.repository.data['legacy'] as Map;
     setState(() {
+      _interfaceLocale = p['uiLocale'] as String?;
       language = languages.contains(p['lang']) ? p['lang'] as String : language;
       profile = ['m', 'f', 'kids'].contains(p['profile'])
           ? p['profile'] as String
@@ -2444,6 +2505,16 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           values: settingsValues,
                           themeMode: widget.appearance.selection.brightness,
                           languageLabel: languageNames[language] ?? language,
+                          interfaceLanguage: widget.enableExtraUiLocales
+                              ? (
+                                  title: interfaceLanguageLabels(uiLanguage).$1,
+                                  value:
+                                      extraUiLocaleNames[_interfaceLocale] ??
+                                      interfaceLanguageLabels(uiLanguage).$2,
+                                  onTap: () =>
+                                      unawaited(chooseInterfaceLanguage(c)),
+                                )
+                              : null,
                           onProfile: () => showSection(AppSection.account),
                           onInput: () => showSection(AppSection.settingsInput),
                           onSound: () => showSection(AppSection.settingsSound),

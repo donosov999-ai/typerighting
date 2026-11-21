@@ -51,4 +51,62 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('interface selection persists separately and can be reset', (
+    tester,
+  ) async {
+    final resources = (await tester.runAsync(Resources.load))!;
+    final storage = MemoryStore();
+    final repo = LocalRepository(storage);
+    await repo.load();
+    await repo.transaction((doc) {
+      final prefs = doc['prefs'] as Map;
+      prefs['lang'] = 'en';
+      prefs['pet'] = false;
+    });
+    await tester.binding.setSurfaceSize(const Size(1100, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final key = GlobalKey<TypeFreeAppState>();
+
+    Widget app(LocalRepository repository) => TypeFreeApp(
+      key: key,
+      resources: resources,
+      repository: repository,
+      enableExtraUiLocales: true,
+      appearance: AppearanceController(
+        resources.registry,
+        AppearanceMemory(),
+        existingInstall: true,
+      ),
+      initialSection: AppSection.settings,
+    );
+
+    await tester.pumpWidget(app(repo));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Interface language'));
+    await tester.tap(find.text('Interface language'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('日本語'));
+    await tester.pumpAndSettle();
+    expect(key.currentState!.uiLanguage, 'ja');
+    expect(key.currentState!.language, 'en');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    final reopened = LocalRepository(storage);
+    await reopened.load();
+    expect((reopened.data['prefs'] as Map)['uiLocale'], 'ja');
+    await tester.pumpWidget(app(reopened));
+    await tester.pump();
+    expect(key.currentState!.uiLanguage, 'ja');
+    expect(key.currentState!.language, 'en');
+
+    await tester.ensureVisible(find.text('表示言語'));
+    await tester.tap(find.text('表示言語'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('練習と同じ言語'));
+    await tester.pumpAndSettle();
+    expect(key.currentState!.uiLanguage, 'en');
+    expect((reopened.data['prefs'] as Map).containsKey('uiLocale'), isFalse);
+    expect((reopened.data['prefs'] as Map)['lang'], 'en');
+  });
 }

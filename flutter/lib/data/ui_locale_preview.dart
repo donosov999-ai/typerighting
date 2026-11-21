@@ -1,6 +1,27 @@
 // Draft translations supplied by the TypeFree localization handoff.
 // Keep these interface translations separate from exercise languages.
 
+const extraUiLocaleNames = <String, String>{
+  'tr': 'Türkçe',
+  'ja': '日本語',
+  'id': 'Bahasa Indonesia',
+  'ko': '한국어',
+};
+
+(String, String) interfaceLanguageLabels(String locale) => switch (locale) {
+  'ru' => ('Язык интерфейса', 'Как в упражнениях'),
+  'es' => ('Idioma de la interfaz', 'Igual que en los ejercicios'),
+  'de' => ('Sprache der Oberfläche', 'Wie in den Übungen'),
+  'fr' => ('Langue de l’interface', 'Comme dans les exercices'),
+  'it' => ('Lingua dell’interfaccia', 'Come negli esercizi'),
+  'pt' => ('Idioma da interface', 'Igual ao dos exercícios'),
+  'tr' => ('Arayüz dili', 'Alıştırmalarla aynı'),
+  'ja' => ('表示言語', '練習と同じ言語'),
+  'id' => ('Bahasa antarmuka', 'Sama dengan bahasa latihan'),
+  'ko' => ('인터페이스 언어', '연습과 같은 언어'),
+  _ => ('Interface language', 'Same as practice'),
+};
+
 const _previewLocale = String.fromEnvironment('TYPEFREE_UI_PREVIEW_LOCALE');
 
 String resolveUiPreviewLocale(String practiceLanguage, [String? requested]) {

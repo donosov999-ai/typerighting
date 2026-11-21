@@ -417,6 +417,7 @@ class SettingsHub extends StatelessWidget {
     required this.helpHint,
     required this.dataTitle,
     required this.dataHint,
+    this.interfaceLanguage,
   });
   final String language;
   final SettingsValues values;
@@ -431,6 +432,7 @@ class SettingsHub extends StatelessWidget {
       onData,
       onHelp;
   final String helpTitle, helpHint, dataTitle, dataHint;
+  final ({String title, String value, VoidCallback onTap})? interfaceLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -496,6 +498,14 @@ class SettingsHub extends StatelessWidget {
               value: languageLabel,
               onTap: onLanguage,
             ),
+            if (interfaceLanguage case final option?)
+              _SettingsLink(
+                icon: Icons.translate,
+                accent: const Color(0xFF14A3A3),
+                title: option.title,
+                value: option.value,
+                onTap: option.onTap,
+              ),
           ],
         ),
         _SettingsGroup(

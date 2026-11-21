@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 
 import 'string_store.dart';
 import 'legacy_values.dart';
+import 'ui_locale_preview.dart';
 
 const candidateDataKey = 'typefree.flutter.candidate.v1';
 
@@ -154,6 +155,7 @@ class LocalRepository {
     }
     for (final e in <String, Set<String>>{
       'lang': {'ru', 'en', 'es', 'de', 'fr', 'it', 'pt'},
+      'uiLocale': extraUiLocaleNames.keys.toSet(),
       'profile': {'m', 'f', 'kids'},
       'layout': {'auto', 'qwerty', 'azerty', 'qwertz'},
       'bank': {'classic', 'poemHymn', 'ruWords', 'ruPhrases', 'digits'},

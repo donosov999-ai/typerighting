@@ -37,6 +37,7 @@ import 'domain/kids.dart';
 import 'domain/recall.dart';
 import 'features/progress_page.dart';
 import 'features/settings_pages.dart';
+import 'features/help_page.dart';
 import 'features/profile_page.dart';
 import 'features/achievements_page.dart';
 import 'features/companion_page.dart';
@@ -500,16 +501,21 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   void showHelp(BuildContext context) => unawaited(
     showDialog<void>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(helpCopy(uiLanguage, 'title')),
-        content: Text(helpCopy(uiLanguage, 'body')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialog).pop(),
-            child: Text(tr('nav.back')),
-          ),
-        ],
-      ),
+      builder: (dialog) => uiLanguage == 'ru'
+          ? RussianHelpDialog(
+              separateLanguages: widget.enableExtraUiLocales,
+              coachAvailable: widget.coach != null && profile != 'kids',
+            )
+          : AlertDialog(
+              title: Text(helpCopy(uiLanguage, 'title')),
+              content: Text(helpCopy(uiLanguage, 'body')),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialog).pop(),
+                  child: Text(tr('nav.back')),
+                ),
+              ],
+            ),
     ),
   );
 

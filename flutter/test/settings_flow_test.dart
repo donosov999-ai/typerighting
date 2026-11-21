@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:typefree_flutter_foundation/audio/typefree_sound.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
 import 'package:typefree_flutter_foundation/design_system/templates.dart';
+import 'package:typefree_flutter_foundation/features/help_page.dart';
 import 'package:typefree_flutter_foundation/main.dart';
 
 import 'practice_flow_test.dart' show AppearanceMemory;
@@ -265,6 +266,32 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Настройки'));
     await tester.pump();
+    final help = find.text('Справка');
+    await tester.ensureVisible(help);
+    await tester.tap(help);
+    await tester.pumpAndSettle();
+    expect(find.text('Справка TypeFree'), findsOneWidget);
+    expect(find.textContaining('Выберите режим'), findsOneWidget);
+    final exam = find.text('Тест печати и показатели');
+    await tester.scrollUntilVisible(
+      exam,
+      140,
+      scrollable: find.descendant(
+        of: find.byType(RussianHelpDialog),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(exam);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Gross WPM'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(RussianHelpDialog),
+        matching: find.byIcon(Icons.close),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Профиль и аккаунт'));
     await tester.tap(find.text('Профиль и аккаунт'));
     await tester.pump();
     await tester.tap(find.text('Профиль и оформление'));
@@ -360,6 +387,22 @@ void main() {
             await key.currentState!.showSection(sec);
             await tester.pump();
             expect(tester.takeException(), isNull, reason: '$lang $scale $sec');
+          }
+          if (lang == 'ru') {
+            await key.currentState!.showSection(AppSection.settings);
+            await tester.pumpAndSettle();
+            await tester.scrollUntilVisible(find.text('Справка'), 160);
+            await tester.tap(find.text('Справка'));
+            await tester.pumpAndSettle();
+            expect(find.text('Справка TypeFree'), findsOneWidget);
+            expect(tester.takeException(), isNull, reason: 'help $scale');
+            await tester.tap(
+              find.descendant(
+                of: find.byType(RussianHelpDialog),
+                matching: find.byIcon(Icons.close),
+              ),
+            );
+            await tester.pumpAndSettle();
           }
           await tester.pumpWidget(const SizedBox());
           appSound.stopMetronome();

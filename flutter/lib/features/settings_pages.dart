@@ -299,6 +299,87 @@ String settingsCopy(String language, String key) {
       'Su un telefono senza tastiera, apri progressi e apprendimento',
       'Num telemóvel sem teclado, abrir progresso e aprendizagem',
     ],
+    'profileAccount': [
+      'Профиль и аккаунт',
+      'Profile and account',
+      'Perfil y cuenta',
+      'Profil und Account',
+      'Profil et compte',
+      'Profilo e account',
+      'Perfil e conta',
+    ],
+    'profileAccount.d': [
+      'Стиль, язык и вход',
+      'Style, language and sign-in',
+      'Estilo, idioma y acceso',
+      'Stil, Sprache und Anmeldung',
+      'Style, langue et connexion',
+      'Stile, lingua e accesso',
+      'Estilo, idioma e entrada',
+    ],
+    'trainingGroup': [
+      'Тренировка',
+      'Training',
+      'Entrenamiento',
+      'Training',
+      'Entraînement',
+      'Allenamento',
+      'Treino',
+    ],
+    'appGroup': [
+      'Приложение',
+      'Application',
+      'Aplicación',
+      'App',
+      'Application',
+      'Applicazione',
+      'Aplicativo',
+    ],
+    'supportGroup': [
+      'Данные и поддержка',
+      'Data and support',
+      'Datos y soporte',
+      'Daten und Support',
+      'Données et assistance',
+      'Dati e supporto',
+      'Dados e suporte',
+    ],
+    'language': [
+      'Язык',
+      'Language',
+      'Idioma',
+      'Sprache',
+      'Langue',
+      'Lingua',
+      'Idioma',
+    ],
+    'sizeSmall': [
+      'Мелкий',
+      'Small',
+      'Pequeño',
+      'Klein',
+      'Petit',
+      'Piccolo',
+      'Pequeno',
+    ],
+    'sizeMedium': [
+      'Средний',
+      'Medium',
+      'Mediano',
+      'Mittel',
+      'Moyen',
+      'Medio',
+      'Médio',
+    ],
+    'sizeLarge': [
+      'Крупный',
+      'Large',
+      'Grande',
+      'Groß',
+      'Grand',
+      'Grande',
+      'Grande',
+    ],
     'version': [
       'Версия',
       'Version',
@@ -318,35 +399,240 @@ class SettingsHub extends StatelessWidget {
     super.key,
     required this.language,
     required this.values,
+    required this.themeMode,
+    required this.languageLabel,
+    required this.onProfile,
     required this.onInput,
     required this.onSound,
+    required this.onAppearance,
+    required this.onTextSize,
+    required this.onLanguage,
+    required this.onData,
+    required this.onHelp,
+    required this.helpTitle,
+    required this.helpHint,
+    required this.dataTitle,
+    required this.dataHint,
   });
   final String language;
   final SettingsValues values;
-  final VoidCallback onInput, onSound;
+  final ThemeMode themeMode;
+  final String languageLabel;
+  final VoidCallback onProfile,
+      onInput,
+      onSound,
+      onAppearance,
+      onTextSize,
+      onLanguage,
+      onData,
+      onHelp;
+  final String helpTitle, helpHint, dataTitle, dataHint;
+
   @override
-  Widget build(BuildContext context) => _Page(
+  Widget build(BuildContext context) {
+    String c(String key) => settingsCopy(language, key);
+    final size = switch (values.textSize) {
+      .9 => c('sizeSmall'),
+      1.15 => c('sizeLarge'),
+      _ => c('sizeMedium'),
+    };
+    return _Page(
+      children: [
+        _SettingsGroup(
+          children: [
+            _SettingsLink(
+              icon: Icons.person_outline,
+              accent: const Color(0xFF4F8DFD),
+              title: c('profileAccount'),
+              subtitle: c('profileAccount.d'),
+              onTap: onProfile,
+            ),
+          ],
+        ),
+        _SettingsGroup(
+          label: c('trainingGroup'),
+          children: [
+            _SettingsLink(
+              icon: Icons.keyboard_outlined,
+              accent: const Color(0xFF4F8DFD),
+              title: c('input'),
+              subtitle: c('input.d'),
+              onTap: onInput,
+            ),
+            _SettingsLink(
+              icon: Icons.volume_up_outlined,
+              accent: const Color(0xFF8B5CF6),
+              title: c('sound'),
+              subtitle: c('sound.d'),
+              onTap: onSound,
+            ),
+          ],
+        ),
+        _SettingsGroup(
+          label: c('appGroup'),
+          children: [
+            _SettingsLink(
+              icon: Icons.dark_mode_outlined,
+              accent: const Color(0xFFF07B2B),
+              title: c('look'),
+              value: c(themeMode.name),
+              onTap: onAppearance,
+            ),
+            _SettingsLink(
+              icon: Icons.format_size,
+              accent: const Color(0xFF3B82F6),
+              title: c('textSize'),
+              value: size,
+              onTap: onTextSize,
+            ),
+            _SettingsLink(
+              icon: Icons.language,
+              accent: const Color(0xFF14A3A3),
+              title: c('language'),
+              value: languageLabel,
+              onTap: onLanguage,
+            ),
+          ],
+        ),
+        _SettingsGroup(
+          label: c('supportGroup'),
+          children: [
+            _SettingsLink(
+              icon: Icons.verified_user_outlined,
+              accent: const Color(0xFF22B07D),
+              title: dataTitle,
+              subtitle: dataHint,
+              onTap: onData,
+            ),
+            _SettingsLink(
+              icon: Icons.help_outline,
+              accent: const Color(0xFF4F8DFD),
+              title: helpTitle,
+              subtitle: helpHint,
+              onTap: onHelp,
+            ),
+          ],
+        ),
+        Text(
+          'TypeFree · ${c('version')} ${values.version}',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
+}
+
+class _SettingsGroup extends StatelessWidget {
+  const _SettingsGroup({required this.children, this.label});
+  final String? label;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      NavTile(
-        icon: Icons.keyboard_outlined,
-        accent: const Color(0xFF4F8DFD),
-        title: settingsCopy(language, 'input'),
-        subtitle: settingsCopy(language, 'input.d'),
-        onTap: onInput,
-      ),
-      NavTile(
-        icon: Icons.volume_up_outlined,
-        accent: const Color(0xFF8B5CF6),
-        title: settingsCopy(language, 'sound'),
-        subtitle: settingsCopy(language, 'sound.d'),
-        onTap: onSound,
-      ),
-      const SizedBox(height: 16),
-      Text(
-        'TypeFree · ${settingsCopy(language, 'version')} ${values.version}',
-        style: Theme.of(context).textTheme.bodySmall,
+      if (label != null)
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 6),
+          child: Text(
+            label!.toUpperCase(),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
+              letterSpacing: .8,
+            ),
+          ),
+        ),
+      Card(
+        margin: const EdgeInsets.only(bottom: 14),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            for (var i = 0; i < children.length; i++) ...[
+              if (i > 0) const Divider(height: 1, indent: 64),
+              children[i],
+            ],
+          ],
+        ),
       ),
     ],
+  );
+}
+
+class _SettingsLink extends StatelessWidget {
+  const _SettingsLink({
+    required this.icon,
+    required this.accent,
+    required this.title,
+    required this.onTap,
+    this.subtitle = '',
+    this.value,
+  });
+  final IconData icon;
+  final Color accent;
+  final String title, subtitle;
+  final String? value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final compact =
+          box.maxWidth < 300 || MediaQuery.textScalerOf(context).scale(15) > 22;
+      final scheme = Theme.of(context).colorScheme;
+      final valueText = value == null
+          ? null
+          : Text(
+              value!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12, color: scheme.primary),
+            );
+      return InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: accent,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(icon, size: 20, color: Colors.white),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    if (subtitle.isNotEmpty)
+                      Text(subtitle, style: const TextStyle(fontSize: 12)),
+                    if (compact && valueText != null) valueText,
+                  ],
+                ),
+              ),
+              if (!compact && valueText != null) ...[
+                const SizedBox(width: 8),
+                Flexible(child: valueText),
+              ],
+              const SizedBox(width: 6),
+              const Icon(Icons.chevron_right, size: 20),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 

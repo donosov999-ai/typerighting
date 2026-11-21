@@ -207,10 +207,7 @@ class AppearanceController extends ChangeNotifier {
         : legacyDark
         ? ThemeMode.dark
         : ThemeMode.light;
-    _committed = AppearanceSelection(
-      existingInstall ? registry.fallbackId : registry.newInstallId,
-      mode,
-    );
+    _committed = AppearanceSelection(registry.newInstallId, mode);
     if (saved != null &&
         saved['schema'] == 1 &&
         saved['templateId'] is String) {

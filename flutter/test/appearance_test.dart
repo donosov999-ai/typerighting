@@ -77,7 +77,7 @@ void main() {
   });
 
   test(
-    'existing users keep classic with legacy brightness; new users get orange',
+    'new and existing users get Speed by default while keeping legacy brightness',
     () {
       final a = AppearanceController(
         registry(),
@@ -85,7 +85,7 @@ void main() {
         existingInstall: true,
         legacyDark: false,
       );
-      expect(a.selection.templateId, 'classic-blue');
+      expect(a.selection.templateId, 'midnight-speed-v1');
       expect(a.selection.brightness, ThemeMode.light);
       final b = AppearanceController(
         registry(),
@@ -108,7 +108,7 @@ void main() {
       a.preview('midnight-orange', ThemeMode.dark);
       expect(s.calls, 0);
       a.cancel();
-      expect(a.selection.templateId, 'classic-blue');
+      expect(a.selection.templateId, 'midnight-speed-v1');
       a.preview('midnight-orange', ThemeMode.dark);
       expect(await a.apply(), true);
       expect(s.saved, {
@@ -176,7 +176,7 @@ void main() {
         .primary;
     final male = a.theme(Brightness.light, profileId: 'm').colorScheme.primary;
     expect(female, isNot(male));
-    expect(a.selection.templateId, 'classic-blue');
+    expect(a.selection.templateId, 'midnight-speed-v1');
     a.dispose();
   });
 

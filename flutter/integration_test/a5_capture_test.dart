@@ -13,7 +13,11 @@ import '../test/storage_transfer_test.dart' show MemoryStore;
 
 const _a5Path = '/tmp/a5_actual.png';
 
-Future<void> _save(IntegrationTestWidgetsFlutterBinding binding, String name, String path) async {
+Future<void> _save(
+  IntegrationTestWidgetsFlutterBinding binding,
+  String name,
+  String path,
+) async {
   final bytes = await binding.takeScreenshot(name);
   await File(path).writeAsBytes(bytes as Uint8List);
   debugPrint('saved $path');
@@ -52,9 +56,12 @@ void main() {
     for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
-    expect(find.text('Мои задания'), findsOneWidget);
-    expect(find.text('Справка'), findsOneWidget);
+    expect(find.byKey(const ValueKey('more-teaching')), findsOneWidget);
+    expect(find.text('Мои задания'), findsNothing);
+    expect(find.text('Справка'), findsNothing);
     await _save(binding, 'a5_actual', _a5Path);
+    await tester.tap(find.text('Настройки'));
+    await tester.pump();
     await tester.tap(find.text('Справка'));
     await tester.pump();
     expect(find.textContaining('Выберите режим'), findsOneWidget);

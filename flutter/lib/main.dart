@@ -2429,8 +2429,23 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                         return SettingsHub(
                           language: language,
                           values: settingsValues,
+                          themeMode: widget.appearance.selection.brightness,
+                          languageLabel: languageNames[language] ?? language,
+                          onProfile: () => showSection(AppSection.account),
                           onInput: () => showSection(AppSection.settingsInput),
                           onSound: () => showSection(AppSection.settingsSound),
+                          onAppearance: () =>
+                              showSection(AppSection.settingsSound),
+                          onTextSize: () =>
+                              showSection(AppSection.settingsSound),
+                          onLanguage: () =>
+                              showSection(AppSection.profileLanguage),
+                          onData: () => showSection(AppSection.dataPermissions),
+                          onHelp: () => showHelp(c),
+                          helpTitle: helpCopy(language, 'title'),
+                          helpHint: helpCopy(language, 'hint'),
+                          dataTitle: accountCopy(language, 'data'),
+                          dataHint: accountCopy(language, 'data.d'),
                         );
                       }
                       if (section == AppSection.account) {
@@ -2440,6 +2455,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           legacyAccount: widget.legacyAccount,
                           repository: widget.repository,
                           kids: profile == 'kids',
+                          onProfile: () =>
+                              showSection(AppSection.profileLanguage),
                         );
                       }
                       if (section == AppSection.dataPermissions) {
@@ -3279,101 +3296,104 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     onTap: action,
   );
 
-  Widget moreView(
-    BuildContext c,
-  ) => menuPage(c, profileCopy(language, 'more.d'), [
-    // Teacher cabinet first (Denis 12.11: «не вижу как войти»).
-    if (profile != 'kids') ...[
-      modeTile(
-        Icons.school_outlined,
-        0xFF7C5CFC,
-        coachLine(language, 'teacher'),
-        coachLine(language, 'teacherHint'),
-        () {
-          if (widget.coach case final coach?) {
-            unawaited(coach.openTeacher(c, language));
-          } else {
-            showCoachUnavailable(c);
-          }
-        },
+  Widget moreTeachingLink(
+    IconData icon,
+    String title,
+    String subtitle,
+    VoidCallback onTap,
+  ) => ListTile(
+    minTileHeight: 56,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+    leading: Icon(icon),
+    title: Text(
+      title,
+      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+    ),
+    subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: onTap,
+  );
+
+  Widget moreTeaching(BuildContext c) => Card(
+    margin: const EdgeInsets.only(bottom: 8),
+    clipBehavior: Clip.antiAlias,
+    child: ExpansionTile(
+      key: const ValueKey('more-teaching'),
+      tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      leading: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          color: const Color(0xFF7C5CFC),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: const Icon(Icons.school_outlined, size: 20, color: Colors.white),
       ),
-      modeTile(
-        Icons.assignment_outlined,
-        0xFF14A3A3,
-        coachLine(language, 'assignmentsMenu'),
-        coachLine(language, 'assignmentsMenuHint'),
-        () {
-          if (widget.coach case final coach?) {
-            unawaited(
-              coach.openAssignments(
-                c,
-                language,
-                onOpen: (ref, data) => unawaited(openCoachRef(ref, data)),
-              ),
-            );
-          } else {
-            showCoachUnavailable(c);
-          }
-        },
+      title: Text(
+        coachLine(language, 'teaching'),
+        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       ),
-    ],
-    modeTile(
-      Icons.settings_outlined,
-      0xFF64748B,
-      tr('hub.settings'),
-      settingsCopy(language, 'sound.d'),
-      settings,
+      subtitle: Text(
+        coachLine(language, 'teachingHint'),
+        style: const TextStyle(fontSize: 12),
+      ),
+      children: [
+        moreTeachingLink(
+          Icons.school_outlined,
+          coachLine(language, 'teacher'),
+          coachLine(language, 'teacherHint'),
+          () {
+            if (widget.coach case final coach?) {
+              unawaited(coach.openTeacher(c, language));
+            } else {
+              showCoachUnavailable(c);
+            }
+          },
+        ),
+        moreTeachingLink(
+          Icons.assignment_outlined,
+          coachLine(language, 'assignmentsMenu'),
+          coachLine(language, 'assignmentsMenuHint'),
+          () {
+            if (widget.coach case final coach?) {
+              unawaited(
+                coach.openAssignments(
+                  c,
+                  language,
+                  onOpen: (ref, data) => unawaited(openCoachRef(ref, data)),
+                ),
+              );
+            } else {
+              showCoachUnavailable(c);
+            }
+          },
+        ),
+      ],
     ),
-    modeTile(
-      Icons.person_outline,
-      0xFF4F8DFD,
-      profileCopy(language, 'title'),
-      profileCopy(language, 'title.d'),
-      () => showSection(AppSection.profileLanguage),
-    ),
-    modeTile(
-      Icons.emoji_events_outlined,
-      0xFFF07B2B,
-      tr('ach.title'),
-      profileCopy(language, 'ach.d'),
-      () {
-        achievementsBack = AppSection.more;
-        showSection(AppSection.achievements);
-      },
-    ),
-    modeTile(
-      Icons.cloud_outlined,
-      0xFF3B82F6,
-      accountCopy(language, 'account'),
-      widget.coach == null
-          ? accountCopy(language, 'account.d')
-          : coachLine(language, 'accountMenu'),
-      () => showSection(AppSection.account),
-    ),
-    modeTile(
-      Icons.help_outline,
-      0xFF4F8DFD,
-      helpCopy(language, 'title'),
-      helpCopy(language, 'hint'),
-      () => showHelp(c),
-    ),
-    modeTile(
-      Icons.verified_user_outlined,
-      0xFF22B07D,
-      accountCopy(language, 'data'),
-      accountCopy(language, 'data.d'),
-      () => showSection(AppSection.dataPermissions),
-    ),
-    modeTile(
-      Icons.insights_outlined,
-      0xFF14A3A3,
-      shellText(language, 'progress'),
-      tr('hub.progress.d'),
-      () => showSection(AppSection.progress),
-    ),
-    const SizedBox(height: 8),
-    Text(shellText(language, 'local'), style: Theme.of(c).textTheme.bodySmall),
-  ]);
+  );
+
+  Widget moreView(BuildContext c) =>
+      menuPage(c, profileCopy(language, 'more.d'), [
+        modeTile(
+          Icons.settings_outlined,
+          0xFF64748B,
+          tr('hub.settings'),
+          settingsCopy(language, 'sound.d'),
+          settings,
+        ),
+        if (profile != 'kids') moreTeaching(c),
+        modeTile(
+          Icons.emoji_events_outlined,
+          0xFFF07B2B,
+          tr('ach.title'),
+          profileCopy(language, 'ach.d'),
+          () {
+            achievementsBack = AppSection.more;
+            showSection(AppSection.achievements);
+          },
+        ),
+      ]);
 
   Widget historyView(BuildContext c) => ProgressPage(
     repository: widget.repository,

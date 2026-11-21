@@ -188,7 +188,7 @@ void main() {
     expect(app.custom, 'текст преподавателя');
   });
 
-  testWidgets('«More» starts with the teacher cabinet when it is on', (
+  testWidgets('«More» groups the teacher cabinet and assignments', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 900);
@@ -223,9 +223,12 @@ void main() {
       ),
     );
     await tester.pump();
+    expect(find.text('Настройки'), findsWidgets);
+    expect(find.text('Кабинет преподавателя'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('more-teaching')));
+    await tester.pumpAndSettle();
     expect(find.text('Кабинет преподавателя'), findsOneWidget);
-    expect(find.text('Мои задания'), findsOneWidget);
-    expect(find.text('Справка'), findsOneWidget);
+    expect(find.text('Мои задания'), findsWidgets);
   });
 }
 

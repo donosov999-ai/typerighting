@@ -14,6 +14,7 @@ import '../domain/competition.dart';
 import '../domain/key_statistics.dart';
 import 'keyboard_guide.dart';
 import 'practice_widgets.dart';
+import 'world_competitions_page.dart';
 
 class CompetitionPage extends StatefulWidget {
   const CompetitionPage({
@@ -569,6 +570,20 @@ class CompetitionPageState extends State<CompetitionPage> {
                   widget.socialEnabled
                       ? 'compete.intro'
                       : 'compete.intro.store',
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: OutlinedButton.icon(
+                  key: const ValueKey('world-competitions-open'),
+                  icon: const Icon(Icons.public),
+                  label: Text(worldCopy(widget.language, 'title')),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          WorldCompetitionsPage(language: widget.language),
+                    ),
+                  ),
                 ),
               ),
               if (widget.socialEnabled && widget.online != null)

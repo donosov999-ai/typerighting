@@ -6,6 +6,7 @@ import '../data/legacy_account_api.dart';
 import '../data/local_repository.dart';
 import '../design_system/templates.dart';
 import 'legacy_account_page.dart';
+import 'profile_page.dart' show profileCopy;
 import 'progress_page.dart' show exportHistory, progressCopy;
 import 'transfer_page.dart' show transferCopy;
 
@@ -279,6 +280,7 @@ class AccountPage extends StatelessWidget {
     this.legacyAccount,
     this.repository,
     this.kids = false,
+    this.onProfile,
   });
   final String language;
 
@@ -287,6 +289,7 @@ class AccountPage extends StatelessWidget {
   final LegacyAccountService? legacyAccount;
   final LocalRepository? repository;
   final bool kids;
+  final VoidCallback? onProfile;
   @override
   Widget build(BuildContext context) {
     String c(String k) => accountCopy(language, k);
@@ -314,6 +317,18 @@ class AccountPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (onProfile case final open?)
+              _Box(
+                child: InkWell(
+                  onTap: open,
+                  child: _Line(
+                    icon: Icons.person_outline,
+                    title: profileCopy(language, 'title'),
+                    subtitle: profileCopy(language, 'title.d'),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
+              ),
             if (coach == null || auth == null) ...[
               _Box(
                 child: _Line(

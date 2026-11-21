@@ -55,7 +55,9 @@ void main() {
     await tester.pump();
     final app = key.currentState!;
 
-    await tester.tap(find.text('Аккаунт'));
+    await tester.tap(find.text('Настройки'));
+    await tester.pump();
+    await tester.tap(find.text('Профиль и аккаунт'));
     await tester.pump();
     expect(app.section, AppSection.account);
     expect(find.text('Без аккаунта уже можно заниматься'), findsOneWidget);
@@ -67,6 +69,8 @@ void main() {
     );
 
     await app.showSection(AppSection.more);
+    await tester.pump();
+    await tester.tap(find.text('Настройки'));
     await tester.pump();
     await tester.tap(find.text('Данные и разрешения'));
     await tester.pump();

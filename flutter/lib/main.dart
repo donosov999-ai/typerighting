@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synapse_pet/synapse_pet.dart';
 
 import 'data/coach_bridge.dart';
+import 'data/ui_locale_preview.dart';
 import 'data/content_selection.dart';
 import 'data/desktop_update.dart';
 import 'data/platform_store.dart';
@@ -350,6 +351,7 @@ class TypeFreeApp extends StatefulWidget {
     this.welcome = false,
     this.phone,
     this.deviceLanguage,
+    this.uiPreviewLocale,
     this.migrationPending = false,
     this.coach,
     this.legacyAccount,
@@ -377,6 +379,9 @@ class TypeFreeApp extends StatefulWidget {
   /// Language when none was chosen and the old app stored none: the device
   /// language if supported, else English (null keeps the old «ru» default).
   final String? deviceLanguage;
+
+  /// Optional interface-only preview. Exercise data keeps its existing locale.
+  final String? uiPreviewLocale;
   final bool migrationPending;
 
   /// Optional teacher cabinet and enabled incoming coach/challenge links.
@@ -395,6 +400,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   final navigatorKey = GlobalKey<NavigatorState>();
   StreamSubscription<Uri>? coachLinks;
   late String language, profile, bank, layout;
+  String get uiLanguage =>
+      resolveUiPreviewLocale(language, widget.uiPreviewLocale);
   bool weakMode = false, showHeat = false, hardKeys = false;
   final learningKey = GlobalKey<LearningPageState>();
   final competitionKey = GlobalKey<CompetitionPageState>();
@@ -431,8 +438,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     showDialog<void>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: Text(helpCopy(language, 'title')),
-        content: Text(helpCopy(language, 'body')),
+        title: Text(helpCopy(uiLanguage, 'title')),
+        content: Text(helpCopy(uiLanguage, 'body')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialog).pop(),
@@ -591,8 +598,10 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     widget.repository.data['sessions'] as List,
   );
   String tr(String key) {
+    final translated = uiPreviewCopy(uiLanguage, 'dict.$key');
+    if (translated != null) return translated;
     final v = (widget.resources.content['dict'] as Map)[key];
-    return v is Map ? (v[language] ?? v['en'] ?? key).toString() : key;
+    return v is Map ? (v[uiLanguage] ?? v['en'] ?? key).toString() : key;
   }
 
   Future<void> checkDesktopUpdate() async {
@@ -1069,7 +1078,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       });
     } catch (_) {
       if (mounted) {
-        setState(() => error = commonCopy(language, 'settingsNotSaved'));
+        setState(() => error = commonCopy(uiLanguage, 'settingsNotSaved'));
       }
     }
   }
@@ -1180,7 +1189,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
       }
     } catch (_) {
       if (mounted) {
-        setState(() => error = commonCopy(language, 'resultNotSaved'));
+        setState(() => error = commonCopy(uiLanguage, 'resultNotSaved'));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -1840,7 +1849,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         );
       },
       debugShowCheckedModeBanner: false,
-      title: commonCopy(language, 'appTitle'),
+      title: commonCopy(uiLanguage, 'appTitle'),
       theme: widget.appearance.theme(
         WidgetsBinding.instance.platformDispatcher.platformBrightness,
         profileId: profile,
@@ -2133,15 +2142,15 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                     : section == AppSection.settings
                     ? tr('hub.settings')
                     : section == AppSection.settingsInput
-                    ? settingsCopy(language, 'input')
+                    ? settingsCopy(uiLanguage, 'input')
                     : section == AppSection.settingsSound
-                    ? settingsCopy(language, 'sound')
+                    ? settingsCopy(uiLanguage, 'sound')
                     : section == AppSection.profileLanguage
                     ? profileCopy(language, 'title')
                     : section == AppSection.achievements
                     ? tr('ach.title')
                     : section == AppSection.companion
-                    ? settingsCopy(language, 'companion')
+                    ? settingsCopy(uiLanguage, 'companion')
                     : section == AppSection.library
                     ? libraryCopy(language, 'title')
                     : section == AppSection.account
@@ -2379,8 +2388,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                             onSubmitted: (_) => enter(),
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
-                              labelText: commonCopy(language, 'typeHere'),
-                              hintText: commonCopy(language, 'keyboardInput'),
+                              labelText: commonCopy(uiLanguage, 'typeHere'),
+                              hintText: commonCopy(uiLanguage, 'keyboardInput'),
                             ),
                           ),
                           // M3 (sheet 13): on a desktop the finished result
@@ -2427,7 +2436,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                       if (section == AppSection.more) return moreView(c);
                       if (section == AppSection.settings) {
                         return SettingsHub(
-                          language: language,
+                          language: uiLanguage,
                           values: settingsValues,
                           themeMode: widget.appearance.selection.brightness,
                           languageLabel: languageNames[language] ?? language,
@@ -2442,8 +2451,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                               showSection(AppSection.profileLanguage),
                           onData: () => showSection(AppSection.dataPermissions),
                           onHelp: () => showHelp(c),
-                          helpTitle: helpCopy(language, 'title'),
-                          helpHint: helpCopy(language, 'hint'),
+                          helpTitle: helpCopy(uiLanguage, 'title'),
+                          helpHint: helpCopy(uiLanguage, 'hint'),
                           dataTitle: accountCopy(language, 'data'),
                           dataHint: accountCopy(language, 'data.d'),
                         );
@@ -2540,7 +2549,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                       }
                       if (section == AppSection.settingsInput) {
                         return InputSettingsPage(
-                          language: language,
+                          language: uiLanguage,
                           tr: tr,
                           values: settingsValues,
                           onChanged: (k, v) => unawaited(changeSetting(k, v)),
@@ -2550,7 +2559,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                         return ListenableBuilder(
                           listenable: widget.appearance,
                           builder: (_, _) => SoundSettingsPage(
-                            language: language,
+                            language: uiLanguage,
                             tr: tr,
                             values: settingsValues,
                             appearance: widget.appearance,
@@ -2902,7 +2911,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                                 if (!sameIdBuild) ...[
                                   const SizedBox(height: 24),
                                   Text(
-                                    commonCopy(language, 'candidateNote'),
+                                    commonCopy(uiLanguage, 'candidateNote'),
                                     style: TextStyle(fontSize: 12),
                                   ),
                                 ],
@@ -3379,7 +3388,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
           Icons.settings_outlined,
           0xFF64748B,
           tr('hub.settings'),
-          settingsCopy(language, 'sound.d'),
+          settingsCopy(uiLanguage, 'sound.d'),
           settings,
         ),
         if (profile != 'kids') moreTeaching(c),
@@ -3412,6 +3421,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
 }
 
 String helpCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'help.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const values = {
     'title': ['Справка', 'Help', 'Ayuda', 'Hilfe', 'Aide', 'Aiuto', 'Ajuda'],

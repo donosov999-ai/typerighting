@@ -1,3 +1,5 @@
+import '../data/ui_locale_preview.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -42,6 +44,8 @@ class SettingsValues {
 typedef SettingChanged = void Function(String key, Object value);
 
 String settingsCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'settings.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'input': [

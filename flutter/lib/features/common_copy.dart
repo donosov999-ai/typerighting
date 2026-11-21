@@ -1,7 +1,11 @@
+import '../data/ui_locale_preview.dart';
+
 /// Phrases shared by several screens that used to be hard-coded in Russian
 /// and showed in every interface language (found 29.10 after the same-ID
 /// update switched an English device to English).
 String commonCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'common.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'typeHere': [

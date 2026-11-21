@@ -493,7 +493,8 @@ class _LanguageDropdown extends StatelessWidget {
     children: [
       Text(title, style: Theme.of(context).textTheme.bodyMedium),
       const SizedBox(height: 6),
-      DecoratedBox(
+      Container(
+        constraints: const BoxConstraints(minHeight: 48),
         decoration: BoxDecoration(
           color: accent.withValues(alpha: .08),
           border: Border.all(color: accent.withValues(alpha: .65)),
@@ -506,7 +507,10 @@ class _LanguageDropdown extends StatelessWidget {
               key: buttonKey,
               value: value,
               isExpanded: true,
-              menuMaxHeight: 460,
+              menuMaxHeight: 390,
+              menuWidth: (MediaQuery.sizeOf(context).width - 40)
+                  .clamp(0.0, 300.0)
+                  .toDouble(),
               itemHeight: null,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               borderRadius: BorderRadius.circular(16),

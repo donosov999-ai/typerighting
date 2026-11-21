@@ -418,6 +418,11 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         isScrollControlled: true,
         useSafeArea: true,
         showDragHandle: true,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+          side: BorderSide(color: Theme.of(context).colorScheme.outline),
+        ),
         builder: (sheetContext) => StatefulBuilder(
           builder: (context, updateSheet) => LanguagesSheet(
             uiLanguage: uiLanguage,

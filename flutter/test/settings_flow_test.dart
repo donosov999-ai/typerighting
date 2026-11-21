@@ -277,7 +277,7 @@ void main() {
       exam,
       140,
       scrollable: find.descendant(
-        of: find.byType(RussianHelpDialog),
+        of: find.byType(TypeFreeHelpDialog),
         matching: find.byType(Scrollable),
       ),
     );
@@ -286,7 +286,7 @@ void main() {
     expect(find.textContaining('Gross WPM'), findsOneWidget);
     await tester.tap(
       find.descendant(
-        of: find.byType(RussianHelpDialog),
+        of: find.byType(TypeFreeHelpDialog),
         matching: find.byIcon(Icons.close),
       ),
     );
@@ -388,22 +388,21 @@ void main() {
             await tester.pump();
             expect(tester.takeException(), isNull, reason: '$lang $scale $sec');
           }
-          if (lang == 'ru') {
-            await key.currentState!.showSection(AppSection.settings);
-            await tester.pumpAndSettle();
-            await tester.scrollUntilVisible(find.text('Справка'), 160);
-            await tester.tap(find.text('Справка'));
-            await tester.pumpAndSettle();
-            expect(find.text('Справка TypeFree'), findsOneWidget);
-            expect(tester.takeException(), isNull, reason: 'help $scale');
-            await tester.tap(
-              find.descendant(
-                of: find.byType(RussianHelpDialog),
-                matching: find.byIcon(Icons.close),
-              ),
-            );
-            await tester.pumpAndSettle();
-          }
+          await key.currentState!.showSection(AppSection.settings);
+          await tester.pumpAndSettle();
+          final helpTitle = helpCopy(lang, 'title');
+          await tester.scrollUntilVisible(find.text(helpTitle), 160);
+          await tester.tap(find.text(helpTitle));
+          await tester.pumpAndSettle();
+          expect(find.text('$helpTitle TypeFree'), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'help $lang $scale');
+          await tester.tap(
+            find.descendant(
+              of: find.byType(TypeFreeHelpDialog),
+              matching: find.byIcon(Icons.close),
+            ),
+          );
+          await tester.pumpAndSettle();
           await tester.pumpWidget(const SizedBox());
           appSound.stopMetronome();
           appearance.dispose();

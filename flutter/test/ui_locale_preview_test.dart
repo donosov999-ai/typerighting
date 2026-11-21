@@ -4,6 +4,7 @@ import 'package:typefree_flutter_foundation/data/local_repository.dart';
 import 'package:typefree_flutter_foundation/data/ui_locale_preview.dart';
 import 'package:typefree_flutter_foundation/design_system/templates.dart';
 import 'package:typefree_flutter_foundation/main.dart';
+import 'package:typefree_flutter_foundation/features/help_page.dart';
 
 import 'practice_flow_test.dart' show AppearanceMemory;
 import 'storage_transfer_test.dart' show MemoryStore;
@@ -24,7 +25,14 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1100, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    for (final locale in ['tr', 'ja', 'id', 'ko']) {
+    const firstChapters = {
+      'tr': 'Başlangıç',
+      'ja': 'はじめに',
+      'id': 'Memulai',
+      'ko': '시작하기',
+    };
+    for (final MapEntry(key: locale, value: firstChapter)
+        in firstChapters.entries) {
       final title = uiPreviewCopy(locale, 'settings.profileAccount')!;
       await tester.pumpWidget(
         TypeFreeApp(
@@ -49,6 +57,18 @@ void main() {
       expect(key.currentState!.language, 'en');
       expect((repo.data['prefs'] as Map)['lang'], 'en');
       expect(find.text(title), findsOneWidget);
+      final help = find.text(helpCopy(locale, 'title'));
+      await tester.scrollUntilVisible(help, 150);
+      await tester.tap(help);
+      await tester.pumpAndSettle();
+      expect(find.text(firstChapter), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(TypeFreeHelpDialog),
+          matching: find.byIcon(Icons.close),
+        ),
+      );
+      await tester.pumpAndSettle();
     }
   });
 

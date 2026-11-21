@@ -501,21 +501,12 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   void showHelp(BuildContext context) => unawaited(
     showDialog<void>(
       context: context,
-      builder: (dialog) => uiLanguage == 'ru'
-          ? RussianHelpDialog(
-              separateLanguages: widget.enableExtraUiLocales,
-              coachAvailable: widget.coach != null && profile != 'kids',
-            )
-          : AlertDialog(
-              title: Text(helpCopy(uiLanguage, 'title')),
-              content: Text(helpCopy(uiLanguage, 'body')),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialog).pop(),
-                  child: Text(tr('nav.back')),
-                ),
-              ],
-            ),
+      builder: (dialog) => TypeFreeHelpDialog(
+        language: uiLanguage,
+        title: '${helpCopy(uiLanguage, 'title')} TypeFree',
+        separateLanguages: widget.enableExtraUiLocales,
+        coachAvailable: widget.coach != null && profile != 'kids',
+      ),
     ),
   );
 
@@ -3514,15 +3505,6 @@ String helpCopy(String language, String key) {
       'Réponses et assistance',
       'Risposte e supporto',
       'Respostas e suporte',
-    ],
-    'body': [
-      'Выберите режим на вкладке «Практика» и печатайте по подсказке. Результаты сохраняются на устройстве. Настройки звука, темы, языка и данных находятся в разделе «Ещё».',
-      'Choose a mode in Practice and type along with the prompt. Results stay on your device. Sound, theme, language and data settings are in More.',
-      'Elige un modo en Práctica y escribe siguiendo la guía. Los resultados se guardan en el dispositivo. Los ajustes de sonido, tema, idioma y datos están en Más.',
-      'Wähle einen Modus unter Üben und tippe nach Vorgabe. Ergebnisse bleiben auf dem Gerät. Einstellungen für Ton, Design, Sprache und Daten findest du unter Mehr.',
-      'Choisissez un mode dans Pratique et tapez en suivant le texte. Les résultats restent sur l’appareil. Les réglages du son, du thème, de la langue et des données sont dans Plus.',
-      'Scegli una modalità in Pratica e digita seguendo il testo. I risultati restano sul dispositivo. Le impostazioni di audio, tema, lingua e dati sono in Altro.',
-      'Escolha um modo em Prática e digite seguindo o texto. Os resultados ficam no dispositivo. As configurações de som, tema, idioma e dados estão em Mais.',
     ],
   };
   final i = languages.indexOf(language);

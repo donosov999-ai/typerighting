@@ -139,6 +139,7 @@ void main() {
       MaterialApp(
         home: WorldCompetitionsPage(
           language: 'ru',
+          apiBase: '',
           openExternal: (uri) async {
             opened = uri;
             return true;

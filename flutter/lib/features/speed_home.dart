@@ -352,7 +352,9 @@ class SpeedHome extends StatelessWidget {
         _Metric(
           icon: Icons.track_changes,
           label: t('accuracy'),
-          value: summary.latest == null ? '—' : '${summary.latest!['acc']}%',
+          value: summary.latest == null
+              ? '—'
+              : '${(summary.latest!['accuracy'] as num).round()}%',
         ),
         _Metric(
           icon: Icons.bolt,

@@ -221,6 +221,11 @@ void main() {
       final sessions = repo.data['sessions'] as List;
       expect(sessions, hasLength(1));
       expect((sessions.single as Map)['exercise'], 'warmup');
+      await app.showSection(AppSection.today);
+      await tester.pump();
+      final accuracy = (sessions.single['accuracy'] as num).round();
+      expect(find.text('$accuracy%'), findsOneWidget);
+      expect(find.text('null%'), findsNothing);
       expect(
         (repo.data['legacy'] as Map).keys.where((k) => '$k'.contains('warmup')),
         isEmpty,

@@ -18,10 +18,11 @@ defines=(--dart-define=TYPEFREE_VERSION=$name --dart-define=TYPEFREE_SAME_ID=tru
 # Teacher cabinet (coach/2) — on in store builds since 11.11 (Denis's «да»);
 # TYPEFREE_COACH=false tool/store_build.sh … builds without it.
 defines+=(--dart-define=TYPEFREE_COACH=${TYPEFREE_COACH:-true})
+defines+=(--dart-define=TYPEFREE_WORLD_API=${TYPEFREE_WORLD_API:-https://iuvvheeocobhiothfgei.supabase.co/functions/v1/typefree-world})
 tools="$HOME/Downloads/Code claude/typerighting"
 
 if [[ $platform == android ]]; then
-  export GRADLE_USER_HOME="$HOME/.gradle-typefree-$number"
+  export GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle-typefree}"
   nice flutter build appbundle --release --build-name=$name --build-number=$number \
     $defines --android-project-arg=typefreeAppId=pro.typefree.app
   aab=build/app/outputs/bundle/release/app-release.aab
@@ -32,7 +33,7 @@ if [[ $platform == android ]]; then
   # Wrong ID = the candidate went out; Play would refuse it anyway.
   unzip -p $aab base/manifest/AndroidManifest.xml | strings | grep -q 'pro\.typefree\.app' \
     || { echo 'bundle is not pro.typefree.app'; exit 1; }
-  python3 "$tools/play_upload_aab.py" $aab --track internal --name "$name (Flutter)"
+  /opt/homebrew/bin/python3 "$tools/play_upload_aab.py" $aab --track internal --name "$name (Flutter)"
 elif [[ $platform == ios ]]; then
   pbx=ios/Runner.xcodeproj/project.pbxproj plist=ios/Runner/Info.plist
   git diff --quiet -- $pbx $plist || { echo "uncommitted $pbx/$plist"; exit 1; }

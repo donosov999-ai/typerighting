@@ -412,6 +412,18 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         (widget.enableExtraUiLocales ? _interfaceLocale : null),
   );
 
+  ({String title, String value, VoidCallback onTap})? interfaceLanguageOption(
+    BuildContext context,
+  ) {
+    if (!widget.enableExtraUiLocales) return null;
+    final (title, followPractice) = interfaceLanguageLabels(uiLanguage);
+    return (
+      title: title,
+      value: interfaceLocaleNames[_interfaceLocale] ?? followPractice,
+      onTap: () => unawaited(chooseInterfaceLanguage(context)),
+    );
+  }
+
   Future<void> chooseInterfaceLanguage(BuildContext context) async {
     final (title, followPractice) = interfaceLanguageLabels(uiLanguage);
     final selection = await showDialog<String>(
@@ -421,7 +433,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         children: [
           for (final (code, label) in [
             ('', followPractice),
-            ...extraUiLocaleNames.entries.map(
+            ...interfaceLocaleNames.entries.map(
               (entry) => (entry.key, entry.value),
             ),
           ])
@@ -2512,16 +2524,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           values: settingsValues,
                           themeMode: widget.appearance.selection.brightness,
                           languageLabel: languageNames[language] ?? language,
-                          interfaceLanguage: widget.enableExtraUiLocales
-                              ? (
-                                  title: interfaceLanguageLabels(uiLanguage).$1,
-                                  value:
-                                      extraUiLocaleNames[_interfaceLocale] ??
-                                      interfaceLanguageLabels(uiLanguage).$2,
-                                  onTap: () =>
-                                      unawaited(chooseInterfaceLanguage(c)),
-                                )
-                              : null,
+                          interfaceLanguage: interfaceLanguageOption(c),
                           onProfile: () => showSection(AppSection.account),
                           onInput: () => showSection(AppSection.settingsInput),
                           onSound: () => showSection(AppSection.settingsSound),
@@ -2621,6 +2624,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           builder: (c, _) => ProfileLanguagePage(
                             language: language,
                             uiLanguage: uiLanguage,
+                            interfaceLanguage: interfaceLanguageOption(c),
                             profile: profile,
                             tr: tr,
                             appearance: widget.appearance,

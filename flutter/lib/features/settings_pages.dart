@@ -494,7 +494,7 @@ class SettingsHub extends StatelessWidget {
             _SettingsLink(
               icon: Icons.language,
               accent: const Color(0xFF14A3A3),
-              title: c('language'),
+              title: practiceLanguageLabel(language),
               value: languageLabel,
               onTap: onLanguage,
             ),

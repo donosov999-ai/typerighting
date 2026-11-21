@@ -1,11 +1,37 @@
 // Draft translations supplied by the TypeFree localization handoff.
 // Keep these interface translations separate from exercise languages.
 
+const languageNames = {
+  'ru': 'Русский',
+  'en': 'English',
+  'es': 'Español',
+  'de': 'Deutsch',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'pt': 'Português',
+};
+
 const extraUiLocaleNames = <String, String>{
   'tr': 'Türkçe',
   'ja': '日本語',
   'id': 'Bahasa Indonesia',
   'ko': '한국어',
+};
+
+const interfaceLocaleNames = {...languageNames, ...extraUiLocaleNames};
+
+String practiceLanguageLabel(String locale) => switch (locale) {
+  'ru' => 'Язык упражнений',
+  'es' => 'Idioma de los ejercicios',
+  'de' => 'Sprache der Übungen',
+  'fr' => 'Langue des exercices',
+  'it' => 'Lingua degli esercizi',
+  'pt' => 'Idioma dos exercícios',
+  'tr' => 'Alıştırma dili',
+  'ja' => '練習の言語',
+  'id' => 'Bahasa latihan',
+  'ko' => '연습 언어',
+  _ => 'Practice language',
 };
 
 (String, String) interfaceLanguageLabels(String locale) => switch (locale) {
@@ -26,7 +52,7 @@ const _previewLocale = String.fromEnvironment('TYPEFREE_UI_PREVIEW_LOCALE');
 
 String resolveUiPreviewLocale(String practiceLanguage, [String? requested]) {
   final locale = requested ?? _previewLocale;
-  return _translations.containsKey(locale) ? locale : practiceLanguage;
+  return interfaceLocaleNames.containsKey(locale) ? locale : practiceLanguage;
 }
 
 String? uiPreviewCopy(String locale, String key) => _translations[locale]?[key];
@@ -263,7 +289,6 @@ const _translations = <String, Map<String, String>>{
     "profileCopy.title": "Profil ve dil",
     "profileCopy.title.d": "Profil stili, dil ve tema",
     "profileCopy.style": "Profil stili",
-    "profileCopy.lang": "Arayüz dili",
     "profileCopy.theme": "Tema",
     "profileCopy.dark": "Koyu",
     "profileCopy.light": "Açık",
@@ -1003,7 +1028,6 @@ const _translations = <String, Map<String, String>>{
     "profileCopy.title": "プロフィールと言語",
     "profileCopy.title.d": "プロフィールのスタイル、言語、テーマ",
     "profileCopy.style": "プロフィールのスタイル",
-    "profileCopy.lang": "インターフェース言語",
     "profileCopy.theme": "テーマ",
     "profileCopy.dark": "ダーク",
     "profileCopy.light": "ライト",
@@ -1730,7 +1754,6 @@ const _translations = <String, Map<String, String>>{
     "profileCopy.title": "Profil dan bahasa",
     "profileCopy.title.d": "Gaya profil, bahasa, tema",
     "profileCopy.style": "Gaya profil",
-    "profileCopy.lang": "Bahasa antarmuka",
     "profileCopy.theme": "Tema",
     "profileCopy.dark": "Gelap",
     "profileCopy.light": "Terang",
@@ -2468,7 +2491,6 @@ const _translations = <String, Map<String, String>>{
     "profileCopy.title": "프로필 및 언어",
     "profileCopy.title.d": "프로필 스타일, 언어, 테마",
     "profileCopy.style": "프로필 스타일",
-    "profileCopy.lang": "인터페이스 언어",
     "profileCopy.theme": "테마",
     "profileCopy.dark": "어둡게",
     "profileCopy.light": "밝게",

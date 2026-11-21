@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../design_system/templates.dart';
 import '../data/ui_locale_preview.dart';
 
-/// «Профиль и язык» (A6): profile style, interface language and theme.
+/// «Профиль и язык» (A6): profile style, practice and interface languages, and theme.
 /// Profiles and their captions are the source ones (src/profiles.ts,
 /// `profile.<id>` keys); the sketch's «Мужской/Женский» are generated captions.
 const profileIds = ['m', 'f', 'kids'];
@@ -12,15 +12,6 @@ const profileAccent = {
   'm': Color(0xFF4F8DFD),
   'f': Color(0xFFE879A6),
   'kids': Color(0xFF34C77B),
-};
-const languageNames = {
-  'ru': 'Русский',
-  'en': 'English',
-  'es': 'Español',
-  'de': 'Deutsch',
-  'fr': 'Français',
-  'it': 'Italiano',
-  'pt': 'Português',
 };
 
 String profileCopy(String language, String key) {
@@ -54,15 +45,6 @@ String profileCopy(String language, String key) {
       'Style du profil',
       'Stile del profilo',
       'Estilo do perfil',
-    ],
-    'lang': [
-      'Язык интерфейса',
-      'Interface language',
-      'Idioma de la interfaz',
-      'Sprache der Oberfläche',
-      'Langue de l’interface',
-      'Lingua dell’interfaccia',
-      'Idioma da interface',
     ],
     'theme': [
       'Тема оформления',
@@ -130,6 +112,7 @@ class ProfileLanguagePage extends StatelessWidget {
     super.key,
     required this.language,
     this.uiLanguage,
+    this.interfaceLanguage,
     required this.profile,
     required this.tr,
     required this.appearance,
@@ -138,6 +121,7 @@ class ProfileLanguagePage extends StatelessWidget {
     this.busy = false,
   });
   final String? uiLanguage;
+  final ({String title, String value, VoidCallback onTap})? interfaceLanguage;
   final String language, profile;
   final String Function(String) tr;
   final AppearanceController appearance;
@@ -162,7 +146,16 @@ class ProfileLanguagePage extends StatelessWidget {
               selected: profile,
               onPick: busy ? null : onProfile,
             ),
-            _Title(c('lang')),
+            if (interfaceLanguage case final option?)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.translate),
+                title: Text(option.title),
+                subtitle: Text(option.value),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: busy ? null : option.onTap,
+              ),
+            _Title(practiceLanguageLabel(uiLanguage ?? language)),
             _Grid(
               min: 84,
               children: [

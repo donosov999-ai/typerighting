@@ -13,7 +13,6 @@ import '../domain/progress_metrics.dart';
 import '../domain/session_context.dart';
 import '../design_system/templates.dart';
 import '../data/ui_locale_preview.dart';
-import 'profile_page.dart' show languageNames;
 
 class ProgressPage extends StatefulWidget {
   const ProgressPage({

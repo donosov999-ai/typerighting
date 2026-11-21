@@ -64,7 +64,7 @@ void main() {
       prefs['lang'] = 'en';
       prefs['pet'] = false;
     });
-    await tester.binding.setSurfaceSize(const Size(1100, 900));
+    await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final key = GlobalKey<TypeFreeAppState>();
 
@@ -83,9 +83,25 @@ void main() {
 
     await tester.pumpWidget(app(repo));
     await tester.pump();
+    await tester.ensureVisible(find.text('Practice language'));
+    await tester.tap(find.text('Practice language'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profile and language'), findsOneWidget);
+    expect(find.text('Practice language'), findsOneWidget);
     await tester.ensureVisible(find.text('Interface language'));
     await tester.tap(find.text('Interface language'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Español').last);
+    await tester.tap(find.text('Español').last);
+    await tester.pumpAndSettle();
+    expect(key.currentState!.uiLanguage, 'es');
+    expect(key.currentState!.language, 'en');
+    await tester.tap(find.text('Idioma de la interfaz'));
+    await tester.pumpAndSettle();
+    for (final text in ['Türkçe', '日本語', 'Bahasa Indonesia', '한국어']) {
+      expect(find.text(text), findsOneWidget);
+    }
+    await tester.ensureVisible(find.text('日本語'));
     await tester.tap(find.text('日本語'));
     await tester.pumpAndSettle();
     expect(key.currentState!.uiLanguage, 'ja');

@@ -154,8 +154,8 @@ class LocalRepository {
       }
     }
     for (final e in <String, Set<String>>{
-      'lang': {'ru', 'en', 'es', 'de', 'fr', 'it', 'pt'},
-      'uiLocale': extraUiLocaleNames.keys.toSet(),
+      'lang': languageNames.keys.toSet(),
+      'uiLocale': interfaceLocaleNames.keys.toSet(),
       'profile': {'m', 'f', 'kids'},
       'layout': {'auto', 'qwerty', 'azerty', 'qwertz'},
       'bank': {'classic', 'poemHymn', 'ruWords', 'ruPhrases', 'digits'},

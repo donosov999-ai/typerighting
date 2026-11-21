@@ -31,6 +31,7 @@ import '../features/today_page.dart' show shellText;
 import 'coach_projection.dart';
 import 'coach_steps.dart';
 import 'coach_strings.dart';
+import 'ui_locale_preview.dart';
 import '../design_system/templates.dart' show TypeFreeTokens;
 
 const coachScheme = 'pro.typefree.app';
@@ -1148,6 +1149,8 @@ const coachCopy = <String, List<String>>{
 };
 
 String coachLine(String language, String key) {
+  final translated = uiPreviewCopy(language, 'coachLine.$key');
+  if (translated != null) return translated;
   const order = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   final i = order.indexOf(language);
   return coachCopy[key]![i < 0 ? 1 : i];

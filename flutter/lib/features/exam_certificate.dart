@@ -4,8 +4,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../domain/exam.dart';
+import '../data/ui_locale_preview.dart';
 
 String examCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'examCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const values = {
     'left': [

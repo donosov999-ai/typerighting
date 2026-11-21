@@ -12,6 +12,7 @@ import '../domain/memorize.dart';
 import 'competition_page.dart' show competitionCopy;
 import 'keyboard_guide.dart';
 import 'practice_widgets.dart';
+import '../data/ui_locale_preview.dart';
 
 class MemorizePage extends StatefulWidget {
   const MemorizePage({
@@ -20,6 +21,7 @@ class MemorizePage extends StatefulWidget {
     required this.keyStatistics,
     required this.catalog,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.keyboard,
     required this.tr,
@@ -27,6 +29,7 @@ class MemorizePage extends StatefulWidget {
     this.clock,
     this.onTyping,
   });
+  final String? uiLanguage;
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
   final Map<String, dynamic> catalog;
@@ -343,7 +346,10 @@ class MemorizePageState extends State<MemorizePage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              memorizeCopy(widget.language, 'work'),
+                              memorizeCopy(
+                                widget.uiLanguage ?? widget.language,
+                                'work',
+                              ),
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -749,6 +755,8 @@ class MemorizePageState extends State<MemorizePage> {
 }
 
 String memorizeCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'memorizeCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'work': [

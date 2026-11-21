@@ -14,6 +14,7 @@ import '../domain/recall.dart';
 import 'competition_page.dart' show competitionCopy;
 import 'keyboard_guide.dart';
 import 'practice_widgets.dart';
+import '../data/ui_locale_preview.dart';
 
 class RecallPage extends StatefulWidget {
   const RecallPage({
@@ -23,6 +24,7 @@ class RecallPage extends StatefulWidget {
     required this.corpus,
     required this.adaptation,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.keyboard,
     required this.tr,
@@ -30,6 +32,7 @@ class RecallPage extends StatefulWidget {
     this.clock,
     this.onTyping,
   });
+  final String? uiLanguage;
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
   final String corpus, language, profile;
@@ -164,7 +167,10 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
       });
       resumeTimers();
     } catch (_) {
-      setState(() => error = recallCopy(widget.language, 'noWords'));
+      setState(
+        () =>
+            error = recallCopy(widget.uiLanguage ?? widget.language, 'noWords'),
+      );
     }
   }
 
@@ -441,7 +447,10 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                       children: [
                         for (final (label, value) in [
                           (
-                            recallCopy(widget.language, 'current'),
+                            recallCopy(
+                              widget.uiLanguage ?? widget.language,
+                              'current',
+                            ),
                             spanWords(
                               widget.adaptation.span,
                               widget.language,
@@ -481,7 +490,10 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  recallCopy(widget.language, 'recordHint'),
+                  recallCopy(
+                    widget.uiLanguage ?? widget.language,
+                    'recordHint',
+                  ),
                   style: TextStyle(
                     fontSize: 12,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -642,7 +654,7 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                   container: true,
                   excludeSemantics: true,
                   label:
-                      '${result.accuracy}% ${recallCopy(widget.language, 'accuracy')}, ${result.completedSpan} ${recallCopy(widget.language, 'completed')}, ${nextSetText(result.nextSpan, widget.language)}, ${widget.tr('span.best')}: ${result.bestSpan}, ${result.stars} / 3 ★. ${recallCopy(widget.language, 'recordHint')}',
+                      '${result.accuracy}% ${recallCopy(widget.uiLanguage ?? widget.language, 'accuracy')}, ${result.completedSpan} ${recallCopy(widget.uiLanguage ?? widget.language, 'completed')}, ${nextSetText(result.nextSpan, widget.uiLanguage ?? widget.language)}, ${widget.tr('span.best')}: ${result.bestSpan}, ${result.stars} / 3 ★. ${recallCopy(widget.uiLanguage ?? widget.language, 'recordHint')}',
                   child: Builder(
                     builder: (context) {
                       // J6: which words came back right — a word is right only if no
@@ -763,11 +775,17 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                                 ),
                               const Divider(),
                               stat(
-                                recallCopy(widget.language, 'right'),
+                                recallCopy(
+                                  widget.uiLanguage ?? widget.language,
+                                  'right',
+                                ),
                                 '$right / ${words.length}',
                               ),
                               stat(
-                                recallCopy(widget.language, 'accuracy'),
+                                recallCopy(
+                                  widget.uiLanguage ?? widget.language,
+                                  'accuracy',
+                                ),
                                 '${result.accuracy}%',
                               ),
                               stat(
@@ -783,12 +801,18 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                                   vertical: 4,
                                 ),
                                 child: Text(
-                                  nextSetText(result.nextSpan, widget.language),
+                                  nextSetText(
+                                    result.nextSpan,
+                                    widget.uiLanguage ?? widget.language,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                recallCopy(widget.language, 'recordHint'),
+                                recallCopy(
+                                  widget.uiLanguage ?? widget.language,
+                                  'recordHint',
+                                ),
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: scheme.onSurfaceVariant,
@@ -825,7 +849,7 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
                       },
                       child: Text(
                         recallCopy(
-                          widget.language,
+                          widget.uiLanguage ?? widget.language,
                           autoAdvance ? 'pause' : 'resume',
                         ),
                       ),
@@ -849,6 +873,8 @@ class RecallPageState extends State<RecallPage> with WidgetsBindingObserver {
 }
 
 String recallCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'recallCopy.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const values = {
     'right': [

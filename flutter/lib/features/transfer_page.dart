@@ -7,6 +7,7 @@ import '../data/legacy_transfer.dart';
 import '../data/history_import.dart';
 import '../data/local_repository.dart';
 import '../design_system/templates.dart';
+import '../data/ui_locale_preview.dart';
 
 /// Picks a transfer file and returns its decoded JSON, or null on cancel.
 typedef TransferFilePicker = Future<Map<String, dynamic>?> Function();
@@ -23,6 +24,8 @@ Future<Map<String, dynamic>?> pickTransferFile() async {
 }
 
 String transferCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'transferCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'historyDone': [

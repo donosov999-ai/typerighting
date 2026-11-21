@@ -7,8 +7,11 @@ import 'package:cryptography/cryptography.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ui_locale_preview.dart';
+
 import 'update_platform_stub.dart'
-    if (dart.library.ffi) 'update_platform_native.dart' as update_platform;
+    if (dart.library.ffi) 'update_platform_native.dart'
+    as update_platform;
 
 export 'update_platform_stub.dart'
     if (dart.library.ffi) 'update_platform_native.dart';
@@ -206,6 +209,8 @@ class DesktopUpdateService {
 }
 
 String updateCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'updateCopy.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const values = {
     'download': [

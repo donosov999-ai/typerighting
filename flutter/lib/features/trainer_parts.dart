@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../design_system/templates.dart';
 import 'common_copy.dart';
+import '../data/ui_locale_preview.dart';
 
 /// Trainer pieces for B1–B3 (sheet 02-v2-synapse): the exercise bar on top,
 /// big live numbers, and options that move into a sheet on narrow screens
 /// (DESIGN_TEMPLATE_REF §6: they never just disappear).
 String practiceCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'practiceCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'of': ['из', 'of', 'de', 'von', 'sur', 'di', 'de'],
@@ -310,6 +313,8 @@ class CustomTextPage extends StatefulWidget {
 }
 
 String customCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'customCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'sub': [

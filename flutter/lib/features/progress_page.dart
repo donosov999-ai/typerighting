@@ -12,6 +12,7 @@ import '../data/achievement_store.dart';
 import '../domain/progress_metrics.dart';
 import '../domain/session_context.dart';
 import '../design_system/templates.dart';
+import '../data/ui_locale_preview.dart';
 import 'profile_page.dart' show languageNames;
 
 class ProgressPage extends StatefulWidget {
@@ -20,6 +21,7 @@ class ProgressPage extends StatefulWidget {
     required this.repository,
     required this.profile,
     required this.language,
+    this.uiLanguage,
     required this.tr,
     required this.onWeak,
     this.onAchievements,
@@ -28,6 +30,7 @@ class ProgressPage extends StatefulWidget {
     this.migrationPending = false,
   });
   final LocalRepository repository;
+  final String? uiLanguage;
   final String profile, language;
   final String Function(String) tr;
   final VoidCallback onWeak;
@@ -166,7 +169,8 @@ class _ProgressPageState extends State<ProgressPage> {
     }
   }
 
-  String copy(String key) => progressCopy(widget.language, key);
+  String copy(String key) =>
+      progressCopy(widget.uiLanguage ?? widget.language, key);
   @override
   Widget build(BuildContext context) {
     final view = ProgressView(widget.repository.data), rows = view.timeline;
@@ -579,7 +583,7 @@ class _ProgressPageState extends State<ProgressPage> {
                             languageNames[rows[i]['language']] ??
                                 rows[i]['language'],
                             progressModeLabel(
-                              widget.language,
+                              widget.uiLanguage ?? widget.language,
                               rows[i]['mode'] as String,
                             ),
                           ].join(' · ')
@@ -962,6 +966,8 @@ Future<ArtifactExportOutcome> exportHistory(
 }
 
 String progressCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'progressCopy.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = {
     'migrationOpen': [
@@ -1367,6 +1373,8 @@ String progressCopy(String language, String key) {
 
 /// Unknown future modes remain visible rather than being mislabeled.
 String progressModeLabel(String language, String mode) {
+  final translated = uiPreviewCopy(language, 'progressModeLabel.$mode');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const labels = <String, List<String>>{
     'practice': [

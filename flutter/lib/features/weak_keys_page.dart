@@ -12,10 +12,12 @@ class WeakKeysPage extends StatelessWidget {
     required this.statistics,
     required this.sessions,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.tr,
     required this.onGenerate,
   });
+  final String? uiLanguage;
   final KeyboardModel keyboard;
   final Map<String, dynamic> statistics;
   final List<Map<String, dynamic>> sessions;
@@ -116,14 +118,16 @@ class WeakKeysPage extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Text(
-                          '${adaptiveCopy(language, 'recovery')}: ${recover.join(' · ')}',
+                          '${adaptiveCopy(uiLanguage ?? language, 'recovery')}: ${recover.join(' · ')}',
                         ),
                       ),
                     const SizedBox(height: 12),
                     FilledButton.icon(
                       onPressed: onGenerate,
                       icon: const Icon(Icons.keyboard_outlined),
-                      label: Text(adaptiveCopy(language, 'generate')),
+                      label: Text(
+                        adaptiveCopy(uiLanguage ?? language, 'generate'),
+                      ),
                     ),
                   ],
                 ),
@@ -145,7 +149,7 @@ class WeakKeysPage extends StatelessWidget {
                           children: [
                             Text(
                               adaptiveCopy(
-                                language,
+                                uiLanguage ?? language,
                                 plain ? 'plain' : 'original',
                               ),
                             ),
@@ -164,7 +168,7 @@ class WeakKeysPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              adaptiveCopy(language, 'scope'),
+              adaptiveCopy(uiLanguage ?? language, 'scope'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

@@ -3,6 +3,7 @@ import 'package:synapse_pet/synapse_pet.dart';
 
 import '../design_system/templates.dart';
 import 'common_copy.dart';
+import '../data/ui_locale_preview.dart';
 
 /// Exercise result (M3): the real saved numbers, «Новый личный рекорд» only
 /// when the source rule confirmed it (positive WPM above the bank's saved
@@ -271,6 +272,8 @@ class ResultCard extends StatelessWidget {
 }
 
 String resultCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'resultCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'clean': [

@@ -25,6 +25,7 @@ class ExamPage extends StatefulWidget {
     required this.keyStatistics,
     required this.catalog,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.keyboard,
     required this.tr,
@@ -37,6 +38,7 @@ class ExamPage extends StatefulWidget {
     this.socialEnabled = false,
     this.initialMinutes = 10,
   });
+  final String? uiLanguage;
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
   final Map<String, dynamic> catalog;
@@ -165,13 +167,20 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
         target < 5 ||
         target > 120 ||
         ![1, 5, 10].contains(duration)) {
-      setState(() => error = examCopy(widget.language, 'settingsError'));
+      setState(
+        () => error = examCopy(
+          widget.uiLanguage ?? widget.language,
+          'settingsError',
+        ),
+      );
       return;
     }
     final pool = examClassics(widget.catalog, widget.language)
       ..shuffle(Random());
     if (pool.isEmpty) {
-      setState(() => error = examCopy(widget.language, 'noTexts'));
+      setState(
+        () => error = examCopy(widget.uiLanguage ?? widget.language, 'noTexts'),
+      );
       return;
     }
     setState(() {
@@ -182,7 +191,7 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
     if (name.length > 512) {
       setState(() {
         saving = false;
-        error = examCopy(widget.language, 'nameTooLong');
+        error = examCopy(widget.uiLanguage ?? widget.language, 'nameTooLong');
       });
       return;
     }
@@ -217,7 +226,7 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
       if (mounted) {
         setState(() {
           saving = false;
-          error = examCopy(widget.language, 'saveError');
+          error = examCopy(widget.uiLanguage ?? widget.language, 'saveError');
         });
       }
     }
@@ -374,7 +383,7 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
       }
       return true;
     } catch (_) {
-      error = examCopy(widget.language, 'saveError');
+      error = examCopy(widget.uiLanguage ?? widget.language, 'saveError');
       return false;
     } finally {
       saving = false;
@@ -396,7 +405,7 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
         durationMinutes: run.durationMinutes,
         finishedAt: run.finishedAt!,
         name: examName,
-        language: widget.language,
+        language: widget.uiLanguage ?? widget.language,
         tr: widget.tr,
       );
       final outcome = await (widget.exporter ?? saveArtifact)(
@@ -405,13 +414,16 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
         'image/png',
       );
       exportStatus = examCopy(
-        widget.language,
+        widget.uiLanguage ?? widget.language,
         outcome == ArtifactExportOutcome.cancelled
             ? 'cancelled'
             : 'fileRequested',
       );
     } catch (_) {
-      exportStatus = examCopy(widget.language, 'exportError');
+      exportStatus = examCopy(
+        widget.uiLanguage ?? widget.language,
+        'exportError',
+      );
     } finally {
       exporting = false;
       if (mounted) setState(() {});
@@ -571,7 +583,7 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                 Row(
                   children: [
                     cell(
-                      examCopy(widget.language, 'left'),
+                      examCopy(widget.uiLanguage ?? widget.language, 'left'),
                       Semantics(
                         excludeSemantics: true,
                         label: examTime(run.remainingMs),
@@ -653,7 +665,10 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                 inputFormatters: [PracticeCommitFormatter()],
                 onEditingComplete: () {},
                 decoration: InputDecoration(
-                  labelText: examCopy(widget.language, 'input'),
+                  labelText: examCopy(
+                    widget.uiLanguage ?? widget.language,
+                    'input',
+                  ),
                   border: const OutlineInputBorder(),
                 ),
               ),
@@ -704,13 +719,14 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                 ),
               ),
               const SizedBox(height: 8),
-              if (!run.fullDuration) Text(examCopy(widget.language, 'early')),
+              if (!run.fullDuration)
+                Text(examCopy(widget.uiLanguage ?? widget.language, 'early')),
               Semantics(
                 key: ValueKey('exam-result-$id'),
                 container: true,
                 excludeSemantics: true,
                 label:
-                    '${widget.tr('ex.net')}: ${result.net}, ${widget.tr('ex.gross')}: ${result.gross}, ${widget.tr('st.accuracy')}: ${result.accuracy}%, ${examCopy(widget.language, 'actual')}: ${examElapsedTime(result.elapsedMs)}, ${result.typed + result.errors} ${widget.tr('ex.keystrokes')}, ${widget.tr('ex.duration')}: ${run.durationMinutes} ${widget.tr('ex.min')}',
+                    '${widget.tr('ex.net')}: ${result.net}, ${widget.tr('ex.gross')}: ${result.gross}, ${widget.tr('st.accuracy')}: ${result.accuracy}%, ${examCopy(widget.uiLanguage ?? widget.language, 'actual')}: ${examElapsedTime(result.elapsedMs)}, ${result.typed + result.errors} ${widget.tr('ex.keystrokes')}, ${widget.tr('ex.duration')}: ${run.durationMinutes} ${widget.tr('ex.min')}',
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -763,7 +779,10 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                             ),
                             (
                               Icons.schedule,
-                              examCopy(widget.language, 'actual'),
+                              examCopy(
+                                widget.uiLanguage ?? widget.language,
+                                'actual',
+                              ),
                               examElapsedTime(result.elapsedMs),
                             ),
                             (
@@ -803,7 +822,8 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
                 ),
               ),
               if (saving) const LinearProgressIndicator(),
-              if (saved) Text(examCopy(widget.language, 'saved')),
+              if (saved)
+                Text(examCopy(widget.uiLanguage ?? widget.language, 'saved')),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 12,
@@ -888,7 +908,7 @@ class ExamPageState extends State<ExamPage> with WidgetsBindingObserver {
               if (exportStatus != null) Text(exportStatus!),
               const SizedBox(height: 12),
               if (!widget.socialEnabled || widget.online == null)
-                Text(examCopy(widget.language, 'local')),
+                Text(examCopy(widget.uiLanguage ?? widget.language, 'local')),
             ],
             if (error != null)
               Text(

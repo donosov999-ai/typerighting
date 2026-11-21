@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../design_system/templates.dart';
+import '../data/ui_locale_preview.dart';
 
 /// «Профиль и язык» (A6): profile style, interface language and theme.
 /// Profiles and their captions are the source ones (src/profiles.ts,
@@ -23,6 +24,8 @@ const languageNames = {
 };
 
 String profileCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'profileCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'title': [
@@ -126,6 +129,7 @@ class ProfileLanguagePage extends StatelessWidget {
   const ProfileLanguagePage({
     super.key,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.tr,
     required this.appearance,
@@ -133,6 +137,7 @@ class ProfileLanguagePage extends StatelessWidget {
     required this.onLanguage,
     this.busy = false,
   });
+  final String? uiLanguage;
   final String language, profile;
   final String Function(String) tr;
   final AppearanceController appearance;
@@ -143,7 +148,7 @@ class ProfileLanguagePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String c(String k) => profileCopy(language, k);
+    String c(String k) => profileCopy(uiLanguage ?? language, k);
     final sel = appearance.selection;
     return Center(
       child: ConstrainedBox(

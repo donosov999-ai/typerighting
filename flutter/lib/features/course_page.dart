@@ -13,6 +13,7 @@ import 'keyboard_guide.dart';
 import 'trainer_parts.dart' show StatTiles;
 import 'practice_widgets.dart';
 import 'common_copy.dart';
+import '../data/ui_locale_preview.dart';
 
 class CoursePage extends StatefulWidget {
   const CoursePage({
@@ -20,6 +21,7 @@ class CoursePage extends StatefulWidget {
     required this.data,
     required this.repository,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.keyboard,
     required this.tr,
@@ -28,6 +30,7 @@ class CoursePage extends StatefulWidget {
     this.initialLessonId,
     required this.keyStatistics,
   });
+  final String? uiLanguage;
   final Map<String, dynamic> data;
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
@@ -232,9 +235,7 @@ class CoursePageState extends State<CoursePage> {
       if (fresh) await widget.onSaved(point, before);
     } catch (_) {
       if (mounted) {
-        setState(
-          () => error = commonCopy(widget.language, 'resultNotSaved'),
-        );
+        setState(() => error = commonCopy(widget.language, 'resultNotSaved'));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -275,7 +276,10 @@ class CoursePageState extends State<CoursePage> {
                     orElse: () => lessons.last,
                   ),
               last: i == lessons.length - 1,
-              continueLabel: _courseCopy(widget.language, 'continue'),
+              continueLabel: _courseCopy(
+                widget.uiLanguage ?? widget.language,
+                'continue',
+              ),
               onTap: () => start(l),
             ),
         ],
@@ -290,7 +294,9 @@ class CoursePageState extends State<CoursePage> {
               onPressed: saving
                   ? null
                   : () {
-                      if (!a.finished) widget.keyStatistics.recorder.discardSession();
+                      if (!a.finished) {
+                        widget.keyStatistics.recorder.discardSession();
+                      }
                       setState(() {
                         attempt = null;
                         lesson = null;
@@ -332,7 +338,7 @@ class CoursePageState extends State<CoursePage> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(
-              '${a.session.stats.wpm} WPM · ${a.session.stats.accuracy}% · ${_courseCopy(widget.language, 'lessonErrors')}: ${a.errors}',
+              '${a.session.stats.wpm} WPM · ${a.session.stats.accuracy}% · ${_courseCopy(widget.uiLanguage ?? widget.language, 'lessonErrors')}: ${a.errors}',
             ),
           ),
         ],
@@ -402,7 +408,7 @@ class CoursePageState extends State<CoursePage> {
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(
-              _courseCopy(widget.language, 'lastLine'),
+              _courseCopy(widget.uiLanguage ?? widget.language, 'lastLine'),
               style: TextStyle(
                 fontSize: 11.5,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -451,6 +457,8 @@ class CoursePageState extends State<CoursePage> {
 }
 
 String _courseCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, '_courseCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'lessonErrors': [

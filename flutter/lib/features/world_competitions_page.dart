@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/world_competitions.dart';
+import '../data/ui_locale_preview.dart';
 
 const typeracerUrl = 'https://play.typeracer.com/';
 const _languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
@@ -199,6 +200,8 @@ const _copy = <String, List<String>>{
 };
 
 String worldCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'worldCopy.$key');
+  if (translated != null) return translated;
   final index = _languages.indexOf(language);
   return _copy[key]?[index < 0 ? 1 : index] ?? key;
 }

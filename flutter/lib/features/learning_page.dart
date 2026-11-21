@@ -12,6 +12,7 @@ import '../domain/learning.dart';
 import '../domain/key_statistics.dart';
 import 'keyboard_guide.dart';
 import 'practice_widgets.dart';
+import '../data/ui_locale_preview.dart';
 
 class LearningPage extends StatefulWidget {
   const LearningPage({
@@ -21,6 +22,7 @@ class LearningPage extends StatefulWidget {
     required this.corpus,
     required this.normalization,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.keyboard,
     required this.adaptation,
@@ -31,6 +33,7 @@ class LearningPage extends StatefulWidget {
     this.hardKeys = false,
     this.onTyping,
   });
+  final String? uiLanguage;
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
   final String corpus, language, profile;
@@ -241,7 +244,7 @@ class LearningPageState extends State<LearningPage> {
       }
       return true;
     } catch (_) {
-      error = learningCopy(widget.language, 'saveError');
+      error = learningCopy(widget.uiLanguage ?? widget.language, 'saveError');
       return false;
     } finally {
       saving = false;
@@ -356,7 +359,10 @@ class LearningPageState extends State<LearningPage> {
                   'assets/learning/kids-cat-${engine.mood}.webp',
                   width: 72,
                   height: 72,
-                  semanticLabel: learningCopy(widget.language, 'cat'),
+                  semanticLabel: learningCopy(
+                    widget.uiLanguage ?? widget.language,
+                    'cat',
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -442,7 +448,10 @@ class LearningPageState extends State<LearningPage> {
             },
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
-              labelText: learningCopy(widget.language, 'input'),
+              labelText: learningCopy(
+                widget.uiLanguage ?? widget.language,
+                'input',
+              ),
             ),
           ),
         const SizedBox(height: 12),
@@ -462,7 +471,7 @@ class LearningPageState extends State<LearningPage> {
     final status = <Widget>[
       if (levelSaveFailed)
         Text(
-          learningCopy(widget.language, 'levelError'),
+          learningCopy(widget.uiLanguage ?? widget.language, 'levelError'),
           style: TextStyle(color: scheme.error),
         ),
       if (error != null) Text(error!, style: TextStyle(color: scheme.error)),
@@ -479,7 +488,7 @@ class LearningPageState extends State<LearningPage> {
                 },
           child: Text(
             saving
-                ? learningCopy(widget.language, 'saving')
+                ? learningCopy(widget.uiLanguage ?? widget.language, 'saving')
                 : widget.tr('ex.finish'),
           ),
         ),
@@ -500,7 +509,7 @@ class LearningPageState extends State<LearningPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            learningCopy(widget.language, 'focus'),
+            learningCopy(widget.uiLanguage ?? widget.language, 'focus'),
             style: TextStyle(fontSize: 12, color: muted),
           ),
           Text(
@@ -598,6 +607,8 @@ class LearningPageState extends State<LearningPage> {
 }
 
 String learningCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'learningCopy.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const values = {
     'input': [

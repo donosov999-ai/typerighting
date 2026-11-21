@@ -3,6 +3,7 @@ import 'package:synapse_pet/synapse_pet.dart';
 
 import '../design_system/synapse_header.dart';
 import '../design_system/templates.dart';
+import '../data/ui_locale_preview.dart';
 
 /// «Синапс» panel (M2, DESIGN_TEMPLATE_REF §7): own progress, the last saved
 /// session as a fact, the suitable action «Слабые клавиши», and the shared
@@ -32,6 +33,8 @@ class SynapsePanel extends StatefulWidget {
 }
 
 String synapseCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'synapseCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'tagline': [

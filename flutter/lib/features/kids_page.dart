@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../audio/typefree_sound.dart';
 import '../data/local_repository.dart';
+import '../data/ui_locale_preview.dart';
 import '../design_system/templates.dart';
 import '../domain/kids.dart';
 import 'competition_page.dart' show competitionCopy;
@@ -22,6 +23,7 @@ class KidsPage extends StatefulWidget {
     required this.keyboard,
     required this.tr,
     required this.language,
+    this.uiLanguage,
     required this.onAI,
     this.onTyping,
   });
@@ -31,6 +33,7 @@ class KidsPage extends StatefulWidget {
   final KeyboardModel keyboard;
   final String Function(String) tr;
   final String language;
+  final String? uiLanguage;
   final VoidCallback onAI;
   final VoidCallback? onTyping;
   @override
@@ -39,6 +42,7 @@ class KidsPage extends StatefulWidget {
 
 class KidsPageState extends State<KidsPage> with WidgetsBindingObserver {
   late KidsSession engine;
+  String get _uiLanguage => widget.uiLanguage ?? widget.language;
   final entry = TextEditingController(),
       inputFocus = FocusNode(),
       resultFocus = FocusNode(),
@@ -153,13 +157,13 @@ class KidsPageState extends State<KidsPage> with WidgetsBindingObserver {
       final word = engine.wordIndex;
       final outcome = engine.press(text[i]);
       if (outcome.wrong) {
-        say = kidsPick(kidsOops, widget.language, rng);
+        say = kidsPick(kidsOops, _uiLanguage, rng);
         appSound.effect('catSad');
       } else {
         // Source kids.ts: speak(ch) after a correct letter (RU/EN samples).
         appSound.speak(text[i], widget.language);
         if (engine.wordIndex != word) {
-          say = kidsPick(kidsPraise, widget.language, rng);
+          say = kidsPick(kidsPraise, _uiLanguage, rng);
           if (engine.phase != KidsPhase.done) appSound.effect('catHappy');
         }
       }
@@ -213,7 +217,7 @@ class KidsPageState extends State<KidsPage> with WidgetsBindingObserver {
       saved = true;
       return true;
     } catch (_) {
-      error = competitionCopy(widget.language, 'saveError');
+      error = competitionCopy(_uiLanguage, 'saveError');
       return false;
     } finally {
       saving = false;
@@ -576,7 +580,7 @@ class KidsPageState extends State<KidsPage> with WidgetsBindingObserver {
                 child: Text(tr('k.rest')),
               ),
             if (saving) const LinearProgressIndicator(),
-            if (saved) Text(competitionCopy(widget.language, 'saved')),
+            if (saved) Text(competitionCopy(_uiLanguage, 'saved')),
             if (error != null) ...[
               Text(
                 error!,
@@ -584,7 +588,7 @@ class KidsPageState extends State<KidsPage> with WidgetsBindingObserver {
               ),
               TextButton(
                 onPressed: saving ? null : () => save(),
-                child: Text(kidsRetry(widget.language)),
+                child: Text(kidsRetry(_uiLanguage)),
               ),
             ],
             if (engine.hasNext)
@@ -682,6 +686,7 @@ class KidsPageState extends State<KidsPage> with WidgetsBindingObserver {
 }
 
 String kidsRetry(String language) =>
+    uiPreviewCopy(language, 'kidsRetry') ??
     const {
       'ru': 'Повторить сохранение',
       'en': 'Retry saving',
@@ -721,5 +726,7 @@ const kidsOops = {
 
 String kidsPick(Map<String, List<String>> lines, String language, Random rng) {
   final list = lines[language] ?? lines['en']!;
-  return list[rng.nextInt(list.length)];
+  final index = rng.nextInt(list.length);
+  final key = identical(lines, kidsPraise) ? 'kidsPraise' : 'kidsOops';
+  return uiPreviewCopy(language, '$key.$index') ?? list[index];
 }

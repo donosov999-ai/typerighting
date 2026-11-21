@@ -15,6 +15,7 @@ import '../domain/key_statistics.dart';
 import 'keyboard_guide.dart';
 import 'practice_widgets.dart';
 import 'world_competitions_page.dart';
+import '../data/ui_locale_preview.dart';
 
 class CompetitionPage extends StatefulWidget {
   const CompetitionPage({
@@ -22,6 +23,7 @@ class CompetitionPage extends StatefulWidget {
     required this.repository,
     required this.keyStatistics,
     required this.language,
+    this.uiLanguage,
     required this.profile,
     required this.keyboard,
     required this.tr,
@@ -34,6 +36,7 @@ class CompetitionPage extends StatefulWidget {
   });
   final LocalRepository repository;
   final KeyStatisticsStore keyStatistics;
+  final String? uiLanguage;
   final String language, profile;
   final KeyboardModel keyboard;
   final String Function(String) tr;
@@ -271,7 +274,12 @@ class CompetitionPageState extends State<CompetitionPage> {
         return true;
       } catch (_) {
         if (mounted) {
-          setState(() => error = competitionCopy(widget.language, 'saveError'));
+          setState(
+            () => error = competitionCopy(
+              widget.uiLanguage ?? widget.language,
+              'saveError',
+            ),
+          );
         }
         return false;
       }
@@ -354,7 +362,10 @@ class CompetitionPageState extends State<CompetitionPage> {
       }
       return true;
     } catch (_) {
-      error = competitionCopy(widget.language, 'saveError');
+      error = competitionCopy(
+        widget.uiLanguage ?? widget.language,
+        'saveError',
+      );
       return false;
     } finally {
       saving = false;
@@ -430,7 +441,10 @@ class CompetitionPageState extends State<CompetitionPage> {
     if (!mounted) return;
     setState(() {
       onlineRows = rows;
-      onlineTitle = competitionCopy(widget.language, 'leaderboardTitle');
+      onlineTitle = competitionCopy(
+        widget.uiLanguage ?? widget.language,
+        'leaderboardTitle',
+      );
       onlineLeague = false;
       onlineBusy = false;
     });
@@ -454,7 +468,10 @@ class CompetitionPageState extends State<CompetitionPage> {
     if (!mounted) return;
     setState(() {
       onlineRows = rows;
-      onlineTitle = competitionCopy(widget.language, 'leagueTitle');
+      onlineTitle = competitionCopy(
+        widget.uiLanguage ?? widget.language,
+        'leagueTitle',
+      );
       onlineLeague = true;
       onlineBusy = false;
     });
@@ -577,11 +594,14 @@ class CompetitionPageState extends State<CompetitionPage> {
                 child: OutlinedButton.icon(
                   key: const ValueKey('world-competitions-open'),
                   icon: const Icon(Icons.public),
-                  label: Text(worldCopy(widget.language, 'title')),
+                  label: Text(
+                    worldCopy(widget.uiLanguage ?? widget.language, 'title'),
+                  ),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) =>
-                          WorldCompetitionsPage(language: widget.language),
+                      builder: (_) => WorldCompetitionsPage(
+                        language: widget.uiLanguage ?? widget.language,
+                      ),
                     ),
                   ),
                 ),
@@ -607,7 +627,12 @@ class CompetitionPageState extends State<CompetitionPage> {
               if (widget.language != 'en' && widget.language != 'ru')
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(competitionCopy(widget.language, 'english')),
+                  child: Text(
+                    competitionCopy(
+                      widget.uiLanguage ?? widget.language,
+                      'english',
+                    ),
+                  ),
                 ),
               const SizedBox(height: 8),
               // E1: a tile per discipline, a preview of what is typed and
@@ -639,7 +664,10 @@ class CompetitionPageState extends State<CompetitionPage> {
                       ? null
                       : IconButton(
                           key: ValueKey('stored-replay-$d'),
-                          tooltip: competitionCopy(widget.language, 'ghost'),
+                          tooltip: competitionCopy(
+                            widget.uiLanguage ?? widget.language,
+                            'ghost',
+                          ),
                           icon: const Icon(Icons.replay),
                           onPressed: () => start(d, replay: storedReplay(d)),
                         ),
@@ -714,7 +742,10 @@ class CompetitionPageState extends State<CompetitionPage> {
                       child: Row(
                         children: [
                           cell(
-                            competitionCopy(widget.language, 'time'),
+                            competitionCopy(
+                              widget.uiLanguage ?? widget.language,
+                              'time',
+                            ),
                             '${(stats.elapsedMs / 1000).toStringAsFixed(1)} s',
                           ),
                           cell(widget.tr('st.wpm'), '${stats.wpm}'),
@@ -727,7 +758,12 @@ class CompetitionPageState extends State<CompetitionPage> {
                 ),
                 const SizedBox(height: 8),
                 if (ghost.isNotEmpty) ...[
-                  Text(competitionCopy(widget.language, 'ghost')),
+                  Text(
+                    competitionCopy(
+                      widget.uiLanguage ?? widget.language,
+                      'ghost',
+                    ),
+                  ),
                   LinearProgressIndicator(
                     value: (ghostPosition / race.typing.pattern.length).clamp(
                       0.0,
@@ -764,7 +800,10 @@ class CompetitionPageState extends State<CompetitionPage> {
                   },
                   decoration: InputDecoration(
                     border: const OutlineInputBorder(),
-                    labelText: competitionCopy(widget.language, 'input'),
+                    labelText: competitionCopy(
+                      widget.uiLanguage ?? widget.language,
+                      'input',
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -837,12 +876,18 @@ class CompetitionPageState extends State<CompetitionPage> {
                               for (final (icon, label, value) in [
                                 (
                                   Icons.schedule,
-                                  competitionCopy(widget.language, 'time'),
+                                  competitionCopy(
+                                    widget.uiLanguage ?? widget.language,
+                                    'time',
+                                  ),
                                   '${(result.elapsedMs / 1000).toStringAsFixed(1)} s',
                                 ),
                                 (
                                   Icons.keyboard_outlined,
-                                  competitionCopy(widget.language, 'chars'),
+                                  competitionCopy(
+                                    widget.uiLanguage ?? widget.language,
+                                    'chars',
+                                  ),
                                   '${result.characters}',
                                 ),
                                 (
@@ -852,9 +897,12 @@ class CompetitionPageState extends State<CompetitionPage> {
                                 ),
                                 (
                                   Icons.military_tech_outlined,
-                                  competitionCopy(widget.language, 'medal'),
                                   competitionCopy(
-                                    widget.language,
+                                    widget.uiLanguage ?? widget.language,
+                                    'medal',
+                                  ),
+                                  competitionCopy(
+                                    widget.uiLanguage ?? widget.language,
                                     result.medal,
                                   ),
                                 ),
@@ -910,7 +958,13 @@ class CompetitionPageState extends State<CompetitionPage> {
                   },
                 ),
                 if (saving) const LinearProgressIndicator(),
-                if (saved) Text(competitionCopy(widget.language, 'saved')),
+                if (saved)
+                  Text(
+                    competitionCopy(
+                      widget.uiLanguage ?? widget.language,
+                      'saved',
+                    ),
+                  ),
                 if (saved && challengeTarget != null)
                   Text(
                     '${widget.tr(result.wpm > challengeTarget! ? 'comp.beat' : 'comp.short').replaceAll('{nick}', challengeFrom)} · $challengeTarget WPM',
@@ -946,7 +1000,12 @@ class CompetitionPageState extends State<CompetitionPage> {
                       OutlinedButton(
                         key: const ValueKey('competition-ghost'),
                         onPressed: () => start(race.discipline, replay: point),
-                        child: Text(competitionCopy(widget.language, 'ghost')),
+                        child: Text(
+                          competitionCopy(
+                            widget.uiLanguage ?? widget.language,
+                            'ghost',
+                          ),
+                        ),
                       ),
                     if (saved &&
                         widget.socialEnabled &&
@@ -1060,7 +1119,7 @@ class CompetitionPageState extends State<CompetitionPage> {
                         const SizedBox(height: 4),
                         Text(
                           competitionCopy(
-                            widget.language,
+                            widget.uiLanguage ?? widget.language,
                             onlineLeague
                                 ? 'leagueSubtitle'
                                 : 'leaderboardSubtitle',
@@ -1112,7 +1171,9 @@ class CompetitionPageState extends State<CompetitionPage> {
               ),
             const SizedBox(height: 20),
             if (!widget.socialEnabled || widget.online == null)
-              Text(competitionCopy(widget.language, 'local')),
+              Text(
+                competitionCopy(widget.uiLanguage ?? widget.language, 'local'),
+              ),
           ],
         ),
       ),
@@ -1121,6 +1182,8 @@ class CompetitionPageState extends State<CompetitionPage> {
 }
 
 String competitionCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'competitionCopy.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const values = {
     'time': ['время', 'time', 'tiempo', 'Zeit', 'temps', 'tempo', 'tempo'],

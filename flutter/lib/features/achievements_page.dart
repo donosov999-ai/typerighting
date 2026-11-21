@@ -5,6 +5,7 @@ import '../data/local_repository.dart';
 import '../data/progress_view.dart';
 import '../domain/progress_metrics.dart';
 import '../design_system/templates.dart';
+import '../data/ui_locale_preview.dart';
 
 /// «Достижения» (F2): the eleven source badges with real progress toward the
 /// locked ones. The source keeps only badge ids (tr_ach), no unlock dates, so
@@ -26,6 +27,8 @@ class AchievementsPage extends StatefulWidget {
 }
 
 String achievementsCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'achievementsCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'all': ['Все', 'All', 'Todos', 'Alle', 'Tous', 'Tutti', 'Todos'],

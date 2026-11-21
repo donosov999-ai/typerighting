@@ -18,6 +18,8 @@ defines=(--dart-define=TYPEFREE_VERSION=$name --dart-define=TYPEFREE_SAME_ID=tru
 # Teacher cabinet (coach/2) — on in store builds since 11.11 (Denis's «да»);
 # TYPEFREE_COACH=false tool/store_build.sh … builds without it.
 defines+=(--dart-define=TYPEFREE_COACH=${TYPEFREE_COACH:-true})
+# Internal QA can opt into the four new interface languages.
+defines+=(--dart-define=TYPEFREE_ENABLE_EXTRA_UI_LOCALES=${TYPEFREE_ENABLE_EXTRA_UI_LOCALES:-false})
 defines+=(--dart-define=TYPEFREE_WORLD_API=${TYPEFREE_WORLD_API:-https://iuvvheeocobhiothfgei.supabase.co/functions/v1/typefree-world})
 tools="$HOME/Downloads/Code claude/typerighting"
 

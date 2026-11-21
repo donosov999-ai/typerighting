@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../data/ui_locale_preview.dart';
+
 /// Physical letter keys and their characters, stable keyboard order breaks
 /// ties. [activeLayout]: the characters of the selected layout (QWERTZ z/y,
 /// AZERTY a/q, ä ö ü é …) — for weak-key analysis and drills. Without it the
@@ -250,6 +252,8 @@ String adaptiveNoData(String language) =>
     'Not enough data yet.';
 
 String adaptiveCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'adaptiveCopy.$key');
+  if (translated != null) return translated;
   const copy = {
     'generate': [
       'Сгенерировать упражнение',

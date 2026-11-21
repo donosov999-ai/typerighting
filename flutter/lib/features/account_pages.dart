@@ -6,6 +6,7 @@ import '../data/legacy_account_api.dart';
 import '../data/local_repository.dart';
 import '../design_system/templates.dart';
 import 'legacy_account_page.dart';
+import '../data/ui_locale_preview.dart';
 import 'profile_page.dart' show profileCopy;
 import 'progress_page.dart' show exportHistory, progressCopy;
 import 'transfer_page.dart' show transferCopy;
@@ -14,6 +15,8 @@ import 'transfer_page.dart' show transferCopy;
 /// nickname/PIN service and the separate shared coach account have distinct
 /// credentials and deletion paths. Export and legacy-file restore work locally.
 String accountCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'accountCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'account': [

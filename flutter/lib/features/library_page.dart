@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../design_system/templates.dart';
+import '../data/ui_locale_preview.dart';
 
 /// C1 «Библиотека упражнений»: the practice banks of the interface language
 /// with their real exercise counts and how many are done (tr_progress_*).
@@ -36,6 +37,8 @@ const _bankIcon = {
 };
 
 String libraryCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'libraryCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     // Short: it is the app bar title next to the language, gear and face.

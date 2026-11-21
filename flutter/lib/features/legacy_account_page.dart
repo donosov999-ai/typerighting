@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import '../data/legacy_account_api.dart';
 import '../data/legacy_account_repository.dart';
 import '../data/local_repository.dart';
+import '../data/ui_locale_preview.dart';
 
 String legacyAccountCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'legacyAccountCopy.$key');
+  if (translated != null) return translated;
   const languages = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const copy = <String, List<String>>{
     'title': [

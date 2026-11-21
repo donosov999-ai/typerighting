@@ -1263,14 +1263,18 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   }
 
   List<(IconData, IconData, String)> get navItems => [
-    (Icons.home_outlined, Icons.home, shellText(language, 'today')),
+    (Icons.home_outlined, Icons.home, shellText(uiLanguage, 'today')),
     (
       Icons.grid_view_outlined,
       Icons.grid_view_rounded,
-      shellText(language, 'practice'),
+      shellText(uiLanguage, 'practice'),
     ),
-    (Icons.insights_outlined, Icons.insights, shellText(language, 'progress')),
-    (Icons.more_horiz, Icons.more_horiz, shellText(language, 'more')),
+    (
+      Icons.insights_outlined,
+      Icons.insights,
+      shellText(uiLanguage, 'progress'),
+    ),
+    (Icons.more_horiz, Icons.more_horiz, shellText(uiLanguage, 'more')),
   ];
 
   /// B1: on wide screens the sections sit in a side rail, not a bottom bar.
@@ -1376,14 +1380,14 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                     ),
                     item(
                       Icons.home_outlined,
-                      shellText(language, 'today'),
+                      shellText(uiLanguage, 'today'),
                       section == AppSection.today,
                       () => go(AppSection.today),
                       key: const ValueKey('side-today'),
                     ),
                     item(
                       Icons.keyboard_outlined,
-                      shellText(language, 'practice'),
+                      shellText(uiLanguage, 'practice'),
                       section == AppSection.practiceMenu ||
                           section == AppSection.practice,
                       () => go(AppSection.practiceMenu),
@@ -1419,7 +1423,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                     ),
                     item(
                       Icons.insights_outlined,
-                      shellText(language, 'progress'),
+                      shellText(uiLanguage, 'progress'),
                       section == AppSection.progress ||
                           section == AppSection.weakKeys,
                       () => go(AppSection.progress),
@@ -1435,7 +1439,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                     ),
                     item(
                       Icons.more_horiz,
-                      shellText(language, 'more'),
+                      shellText(uiLanguage, 'more'),
                       section == AppSection.more,
                       () => go(AppSection.more),
                       key: const ValueKey('side-more'),
@@ -2111,7 +2115,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    shellText(language, 'today'),
+                    shellText(uiLanguage, 'today'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -2121,7 +2125,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                   ),
                   const SizedBox(height: 1),
                   Text(
-                    shellText(language, 'intro'),
+                    shellText(uiLanguage, 'intro'),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 10),
@@ -2130,15 +2134,15 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
               )
             : Text(
                 section == AppSection.today
-                    ? shellText(language, 'today')
+                    ? shellText(uiLanguage, 'today')
                     : section == AppSection.practiceMenu
-                    ? shellText(language, 'practice')
+                    ? shellText(uiLanguage, 'practice')
                     : section == AppSection.weakKeys
                     ? tr('weak.title')
                     : historyPage
-                    ? shellText(language, 'progress')
+                    ? shellText(uiLanguage, 'progress')
                     : section == AppSection.more
-                    ? shellText(language, 'more')
+                    ? shellText(uiLanguage, 'more')
                     : section == AppSection.settings
                     ? tr('hub.settings')
                     : section == AppSection.settingsInput
@@ -2179,7 +2183,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         actions: [
           if (section == AppSection.today)
             IconButton(
-              tooltip: shellText(language, 'progress'),
+              tooltip: shellText(uiLanguage, 'progress'),
               onPressed: () => showSection(AppSection.progress),
               icon: const Icon(Icons.calendar_today_outlined, size: 20),
             ),
@@ -2994,7 +2998,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     if (speedLayout) {
       return SpeedHome(
         migrationNotice: homeNotices(),
-        language: language,
+        language: uiLanguage,
         summary: summary,
         lessonTitle: title,
         customTitle: tr('custom.title'),
@@ -3032,7 +3036,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     return TodayPage(
       migrationNotice: homeNotices(),
       summary: summary,
-      language: language,
+      language: uiLanguage,
       lessonTitle: title,
       onPractice: () => showSection(AppSection.practice),
       onCourse: () {
@@ -3267,7 +3271,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   }
 
   Widget practiceMenu(BuildContext c) =>
-      menuPage(c, shellText(language, 'choose'), [
+      menuPage(c, shellText(uiLanguage, 'choose'), [
         for (final m in modeEntries)
           modeTile(m.icon, m.accent, m.title, m.subtitle, m.onTap),
       ]);

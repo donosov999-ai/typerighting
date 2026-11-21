@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../data/ui_locale_preview.dart';
+
 import '../design_system/templates.dart';
 import '../domain/today.dart';
 import 'today_page.dart' show shellText;
@@ -24,6 +26,8 @@ const _onAccent = Color(0xFF111B24);
 const _progress = Color(0xFF19C9C1);
 
 String speedCopy(String language, String key) {
+  final translated = uiPreviewCopy(language, 'speedCopy.$key');
+  if (translated != null) return translated;
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'title1': [

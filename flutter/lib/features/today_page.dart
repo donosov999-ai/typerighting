@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../data/ui_locale_preview.dart';
+
 import '../design_system/templates.dart';
 import '../domain/today.dart';
 
 String shellText(String language, String key) {
+  final translated = uiPreviewCopy(language, 'shellText.$key');
+  if (translated != null) return translated;
   const copy = <String, List<String>>{
     'today': [
       'Сегодня',

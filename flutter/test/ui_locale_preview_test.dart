@@ -42,6 +42,10 @@ void main() {
       );
       await tester.pump();
       expect(key.currentState!.uiLanguage, locale);
+      expect(
+        key.currentState!.navItems.first.$3,
+        uiPreviewCopy(locale, 'shellText.today'),
+      );
       expect(key.currentState!.language, 'en');
       expect((repo.data['prefs'] as Map)['lang'], 'en');
       expect(find.text(title), findsOneWidget);

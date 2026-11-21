@@ -412,49 +412,35 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         (widget.enableExtraUiLocales ? _interfaceLocale : null),
   );
 
-  ({String title, String value, VoidCallback onTap})? interfaceLanguageOption(
-    BuildContext context,
-  ) {
-    if (!widget.enableExtraUiLocales) return null;
-    final (title, followPractice) = interfaceLanguageLabels(uiLanguage);
-    return (
-      title: title,
-      value: interfaceLocaleNames[_interfaceLocale] ?? followPractice,
-      onTap: () => unawaited(chooseInterfaceLanguage(context)),
-    );
-  }
+  Future<void> showLanguages(BuildContext context) =>
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        showDragHandle: true,
+        builder: (sheetContext) => StatefulBuilder(
+          builder: (context, updateSheet) => LanguagesSheet(
+            uiLanguage: uiLanguage,
+            practiceLanguage: language,
+            interfaceLocale: widget.enableExtraUiLocales
+                ? _interfaceLocale ?? ''
+                : null,
+            onInterfaceChanged: (code) async {
+              await changeInterfaceLanguage(code, sheetContext);
+              if (context.mounted) updateSheet(() {});
+            },
+            onPracticeChanged: (code) async {
+              await changeLanguage(code);
+              if (context.mounted) updateSheet(() {});
+            },
+          ),
+        ),
+      );
 
-  Future<void> chooseInterfaceLanguage(BuildContext context) async {
-    final (title, followPractice) = interfaceLanguageLabels(uiLanguage);
-    final selection = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => SimpleDialog(
-        title: Text(title),
-        children: [
-          for (final (code, label) in [
-            ('', followPractice),
-            ...interfaceLocaleNames.entries.map(
-              (entry) => (entry.key, entry.value),
-            ),
-          ])
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(dialogContext).pop(code),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 32,
-                    child: (_interfaceLocale ?? '') == code
-                        ? const Icon(Icons.check, size: 18)
-                        : null,
-                  ),
-                  Flexible(child: Text(label)),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-    if (selection == null || !mounted) return;
+  Future<void> changeInterfaceLanguage(
+    String selection,
+    BuildContext context,
+  ) async {
     final locale = selection.isEmpty ? null : selection;
     try {
       await widget.repository.transaction((doc) {
@@ -1518,13 +1504,6 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                       () => go(AppSection.more),
                       key: const ValueKey('side-more'),
                     ),
-                    item(
-                      Icons.language,
-                      language.toUpperCase(),
-                      section == AppSection.profileLanguage,
-                      () => go(AppSection.profileLanguage),
-                      key: const ValueKey('side-language'),
-                    ),
                     const SizedBox(height: 12),
                   ],
                 ),
@@ -2268,7 +2247,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
               icon: const Icon(Icons.calendar_today_outlined, size: 20),
             ),
           // Sheets A–M draw no language picker or gear in the header: the
-          // language lives in «Ещё → Профиль и язык», settings in «Ещё».
+          // language and other settings live under «Ещё».
           // The gear stays where settings are needed mid-task: the trainer
           // and the companion (its F4 switch).
           if (section == AppSection.practice || section == AppSection.companion)
@@ -2523,8 +2502,6 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           language: uiLanguage,
                           values: settingsValues,
                           themeMode: widget.appearance.selection.brightness,
-                          languageLabel: languageNames[language] ?? language,
-                          interfaceLanguage: interfaceLanguageOption(c),
                           onProfile: () => showSection(AppSection.account),
                           onInput: () => showSection(AppSection.settingsInput),
                           onSound: () => showSection(AppSection.settingsSound),
@@ -2532,8 +2509,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                               showSection(AppSection.settingsSound),
                           onTextSize: () =>
                               showSection(AppSection.settingsSound),
-                          onLanguage: () =>
-                              showSection(AppSection.profileLanguage),
+                          onLanguage: () => unawaited(showLanguages(c)),
                           onData: () => showSection(AppSection.dataPermissions),
                           onHelp: () => showHelp(c),
                           helpTitle: helpCopy(uiLanguage, 'title'),
@@ -2622,15 +2598,12 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                         return ListenableBuilder(
                           listenable: widget.appearance,
                           builder: (c, _) => ProfileLanguagePage(
-                            language: language,
-                            uiLanguage: uiLanguage,
-                            interfaceLanguage: interfaceLanguageOption(c),
+                            language: uiLanguage,
                             profile: profile,
                             tr: tr,
                             appearance: widget.appearance,
                             busy: saving,
                             onProfile: (p) => unawaited(changeProfile(p)),
-                            onLanguage: (l) => unawaited(changeLanguage(l)),
                           ),
                         );
                       }

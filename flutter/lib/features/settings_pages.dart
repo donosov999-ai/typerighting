@@ -313,13 +313,13 @@ String settingsCopy(String language, String key) {
       'Perfil e conta',
     ],
     'profileAccount.d': [
-      'Стиль, язык и вход',
-      'Style, language and sign-in',
-      'Estilo, idioma y acceso',
-      'Stil, Sprache und Anmeldung',
-      'Style, langue et connexion',
-      'Stile, lingua e accesso',
-      'Estilo, idioma e entrada',
+      'Стиль и вход',
+      'Style and sign-in',
+      'Estilo e inicio de sesión',
+      'Stil und Anmeldung',
+      'Style et connexion',
+      'Stile e accesso',
+      'Estilo e login',
     ],
     'trainingGroup': [
       'Тренировка',
@@ -349,13 +349,13 @@ String settingsCopy(String language, String key) {
       'Dados e suporte',
     ],
     'language': [
-      'Язык',
-      'Language',
-      'Idioma',
-      'Sprache',
-      'Langue',
-      'Lingua',
-      'Idioma',
+      'Языки',
+      'Languages',
+      'Idiomas',
+      'Sprachen',
+      'Langues',
+      'Lingue',
+      'Idiomas',
     ],
     'sizeSmall': [
       'Мелкий',
@@ -398,13 +398,158 @@ String settingsCopy(String language, String key) {
   return words[key]?[i < 0 ? 1 : i] ?? key;
 }
 
+class LanguagesSheet extends StatelessWidget {
+  const LanguagesSheet({
+    super.key,
+    required this.uiLanguage,
+    required this.practiceLanguage,
+    required this.interfaceLocale,
+    required this.onInterfaceChanged,
+    required this.onPracticeChanged,
+  });
+
+  final String uiLanguage, practiceLanguage;
+  final String? interfaceLocale;
+  final ValueChanged<String> onInterfaceChanged, onPracticeChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final (interfaceTitle, followPractice) = interfaceLanguageLabels(
+      uiLanguage,
+    );
+    final dark = theme.brightness == Brightness.dark;
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    settingsCopy(uiLanguage, 'language'),
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+            if (interfaceLocale case final selection?) ...[
+              const SizedBox(height: 8),
+              _LanguageDropdown(
+                title: interfaceTitle,
+                buttonKey: const ValueKey('interface-language-dropdown'),
+                value: selection,
+                options: {'': followPractice, ...interfaceLocaleNames},
+                accent: dark
+                    ? const Color(0xFF44DAED)
+                    : const Color(0xFF087486),
+                onChanged: onInterfaceChanged,
+              ),
+              const SizedBox(height: 18),
+            ],
+            _LanguageDropdown(
+              title: practiceLanguageLabel(uiLanguage),
+              buttonKey: const ValueKey('practice-language-dropdown'),
+              value: practiceLanguage,
+              options: languageNames,
+              accent: dark ? const Color(0xFFFFB34D) : const Color(0xFF97510A),
+              onChanged: onPracticeChanged,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageDropdown extends StatelessWidget {
+  const _LanguageDropdown({
+    required this.title,
+    required this.buttonKey,
+    required this.value,
+    required this.options,
+    required this.accent,
+    required this.onChanged,
+  });
+
+  final String title, value;
+  final Key buttonKey;
+  final Map<String, String> options;
+  final Color accent;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(title, style: Theme.of(context).textTheme.bodyMedium),
+      const SizedBox(height: 6),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          color: accent.withValues(alpha: .08),
+          border: Border.all(color: accent.withValues(alpha: .65)),
+          borderRadius: BorderRadius.circular(32),
+        ),
+        child: Semantics(
+          label: title,
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              key: buttonKey,
+              value: value,
+              isExpanded: true,
+              menuMaxHeight: 460,
+              itemHeight: null,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              borderRadius: BorderRadius.circular(16),
+              icon: Icon(Icons.keyboard_arrow_down_rounded, color: accent),
+              selectedItemBuilder: (context) => [
+                for (final label in options.values)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(label),
+                  ),
+              ],
+              items: [
+                for (final entry in options.entries)
+                  DropdownMenuItem(
+                    value: entry.key,
+                    child: Row(
+                      children: [
+                        Expanded(child: Text(entry.value)),
+                        if (entry.key == value)
+                          Icon(Icons.check, color: accent),
+                      ],
+                    ),
+                  ),
+              ],
+              onChanged: (selection) {
+                if (selection != null && selection != value) {
+                  onChanged(selection);
+                }
+              },
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
 class SettingsHub extends StatelessWidget {
   const SettingsHub({
     super.key,
     required this.language,
     required this.values,
     required this.themeMode,
-    required this.languageLabel,
     required this.onProfile,
     required this.onInput,
     required this.onSound,
@@ -417,12 +562,10 @@ class SettingsHub extends StatelessWidget {
     required this.helpHint,
     required this.dataTitle,
     required this.dataHint,
-    this.interfaceLanguage,
   });
   final String language;
   final SettingsValues values;
   final ThemeMode themeMode;
-  final String languageLabel;
   final VoidCallback onProfile,
       onInput,
       onSound,
@@ -432,7 +575,6 @@ class SettingsHub extends StatelessWidget {
       onData,
       onHelp;
   final String helpTitle, helpHint, dataTitle, dataHint;
-  final ({String title, String value, VoidCallback onTap})? interfaceLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -493,19 +635,10 @@ class SettingsHub extends StatelessWidget {
             ),
             _SettingsLink(
               icon: Icons.language,
-              accent: const Color(0xFF14A3A3),
-              title: practiceLanguageLabel(language),
-              value: languageLabel,
+              accent: const Color(0xFFD97706),
+              title: c('language'),
               onTap: onLanguage,
             ),
-            if (interfaceLanguage case final option?)
-              _SettingsLink(
-                icon: Icons.translate,
-                accent: const Color(0xFF14A3A3),
-                title: option.title,
-                value: option.value,
-                onTap: option.onTap,
-              ),
           ],
         ),
         _SettingsGroup(

@@ -83,27 +83,46 @@ void main() {
 
     await tester.pumpWidget(app(repo));
     await tester.pump();
-    await tester.ensureVisible(find.text('Practice language'));
-    await tester.tap(find.text('Practice language'));
-    await tester.pumpAndSettle();
-    expect(find.text('Profile and language'), findsOneWidget);
-    expect(find.text('Practice language'), findsOneWidget);
-    await tester.ensureVisible(find.text('Interface language'));
-    await tester.tap(find.text('Interface language'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Español').last);
-    await tester.tap(find.text('Español').last);
-    await tester.pumpAndSettle();
+    final interface = find.byKey(const ValueKey('interface-language-dropdown'));
+    final practice = find.byKey(const ValueKey('practice-language-dropdown'));
+
+    Future<void> openLanguages(String title) async {
+      final row = find.text(title);
+      expect(row, findsOneWidget);
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> select(
+      Finder dropdown,
+      String label, {
+      double scroll = 100,
+    }) async {
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      final option = find.text(label).hitTestable();
+      await tester.scrollUntilVisible(
+        option,
+        scroll,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Interface language'), findsNothing);
+    expect(find.text('Practice language'), findsNothing);
+    await openLanguages('Languages');
+    expect(
+      tester.widget<DropdownButton<String>>(interface).items,
+      hasLength(12),
+    );
+    expect(tester.widget<DropdownButton<String>>(practice).items, hasLength(7));
+    await select(interface, 'Español');
     expect(key.currentState!.uiLanguage, 'es');
     expect(key.currentState!.language, 'en');
-    await tester.tap(find.text('Idioma de la interfaz'));
-    await tester.pumpAndSettle();
-    for (final text in ['Türkçe', '日本語', 'Bahasa Indonesia', '한국어']) {
-      expect(find.text(text), findsOneWidget);
-    }
-    await tester.ensureVisible(find.text('日本語'));
-    await tester.tap(find.text('日本語'));
-    await tester.pumpAndSettle();
+    await select(interface, '日本語');
     expect(key.currentState!.uiLanguage, 'ja');
     expect(key.currentState!.language, 'en');
 
@@ -116,13 +135,13 @@ void main() {
     expect(key.currentState!.uiLanguage, 'ja');
     expect(key.currentState!.language, 'en');
 
-    await tester.ensureVisible(find.text('表示言語'));
-    await tester.tap(find.text('表示言語'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('練習と同じ言語'));
-    await tester.pumpAndSettle();
-    expect(key.currentState!.uiLanguage, 'en');
+    await openLanguages('言語');
+    await select(practice, 'Français');
+    expect(key.currentState!.language, 'fr');
+    expect(key.currentState!.uiLanguage, 'ja');
+    await select(interface, '練習と同じ言語', scroll: -100);
+    expect(key.currentState!.uiLanguage, 'fr');
     expect((reopened.data['prefs'] as Map).containsKey('uiLocale'), isFalse);
-    expect((reopened.data['prefs'] as Map)['lang'], 'en');
+    expect((reopened.data['prefs'] as Map)['lang'], 'fr');
   });
 }

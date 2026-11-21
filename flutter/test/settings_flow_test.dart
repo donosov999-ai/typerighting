@@ -234,7 +234,7 @@ void main() {
     await tester.binding.setSurfaceSize(null);
   });
 
-  testWidgets('A6 profile, language and theme change from «Профиль и язык»', (
+  testWidgets('A6 profile and theme, and language through the settings sheet', (
     tester,
   ) async {
     final resources = (await tester.runAsync(Resources.load))!;
@@ -267,7 +267,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Профиль и аккаунт'));
     await tester.pump();
-    await tester.tap(find.text('Профиль и язык'));
+    await tester.tap(find.text('Профиль и оформление'));
     await tester.pump();
     expect(app.section, AppSection.profileLanguage);
 
@@ -276,16 +276,22 @@ void main() {
     expect(app.profile, 'f');
     expect((repo.data['prefs'] as Map)['profile'], 'f');
 
-    await tester.tap(find.text('English'));
-    await tester.pumpAndSettle(const Duration(milliseconds: 300));
-    expect(app.language, 'en');
-    expect((repo.data['prefs'] as Map)['lang'], 'en');
-    expect(find.text('Profile and language'), findsWidgets);
-
-    await tester.tap(find.text('Light'));
+    await tester.tap(find.text('Светлая'));
     await tester.pumpAndSettle(const Duration(milliseconds: 300));
     expect(appearance.selection.brightness, ThemeMode.light);
     expect(store.saved.single['brightness'], 'light');
+
+    await app.showSection(AppSection.settings);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Языки'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('practice-language-dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English').hitTestable());
+    await tester.pumpAndSettle();
+    expect(app.language, 'en');
+    expect((repo.data['prefs'] as Map)['lang'], 'en');
+    expect(find.text('Practice language'), findsOneWidget);
 
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

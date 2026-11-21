@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../design_system/templates.dart';
 import '../data/ui_locale_preview.dart';
 
-/// «Профиль и язык» (A6): profile style, practice and interface languages, and theme.
+/// Profile style and theme settings.
 /// Profiles and their captions are the source ones (src/profiles.ts,
 /// `profile.<id>` keys); the sketch's «Мужской/Женский» are generated captions.
 const profileIds = ['m', 'f', 'kids'];
@@ -20,22 +20,22 @@ String profileCopy(String language, String key) {
   const langs = ['ru', 'en', 'es', 'de', 'fr', 'it', 'pt'];
   const words = <String, List<String>>{
     'title': [
-      'Профиль и язык',
-      'Profile and language',
-      'Perfil e idioma',
-      'Profil und Sprache',
-      'Profil et langue',
-      'Profilo e lingua',
-      'Perfil e idioma',
+      'Профиль и оформление',
+      'Profile and appearance',
+      'Perfil y apariencia',
+      'Profil und Darstellung',
+      'Profil et apparence',
+      'Profilo e aspetto',
+      'Perfil e aparência',
     ],
     'title.d': [
-      'Стиль профиля, язык, тема',
-      'Profile style, language, theme',
-      'Estilo de perfil, idioma, tema',
-      'Profilstil, Sprache, Thema',
-      'Style du profil, langue, thème',
-      'Stile del profilo, lingua, tema',
-      'Estilo do perfil, idioma, tema',
+      'Стиль профиля и тема',
+      'Profile style and theme',
+      'Estilo de perfil y tema',
+      'Profilstil und Design',
+      'Style du profil et thème',
+      'Stile del profilo e tema',
+      'Estilo do perfil e tema',
     ],
     'style': [
       'Стиль профиля',
@@ -85,13 +85,13 @@ String profileCopy(String language, String key) {
       'Continuar',
     ],
     'ob.note': [
-      'Профиль и язык можно сменить в любой момент: «Ещё → Профиль и язык».',
-      'Change profile and language any time: More → Profile and language.',
-      'Cambia perfil e idioma cuando quieras: Más → Perfil e idioma.',
-      'Profil und Sprache jederzeit ändern: Mehr → Profil und Sprache.',
-      'Changez profil et langue à tout moment : Plus → Profil et langue.',
-      'Cambia profilo e lingua quando vuoi: Altro → Profilo e lingua.',
-      'Mude perfil e idioma a qualquer momento: Mais → Perfil e idioma.',
+      'Профиль и язык можно изменить в разделе «Ещё → Настройки».',
+      'Change your profile and language in More → Settings.',
+      'Cambia tu perfil e idioma en Más → Ajustes.',
+      'Profil und Sprache findest du unter Mehr → Einstellungen.',
+      'Changez votre profil et votre langue dans Plus → Paramètres.',
+      'Cambia il profilo e la lingua in Altro → Impostazioni.',
+      'Altere seu perfil e idioma em Mais → Configurações.',
     ],
     'ach.d': [
       'Награды за вехи и прогресс к ним',
@@ -111,28 +111,23 @@ class ProfileLanguagePage extends StatelessWidget {
   const ProfileLanguagePage({
     super.key,
     required this.language,
-    this.uiLanguage,
-    this.interfaceLanguage,
     required this.profile,
     required this.tr,
     required this.appearance,
     required this.onProfile,
-    required this.onLanguage,
     this.busy = false,
   });
-  final String? uiLanguage;
-  final ({String title, String value, VoidCallback onTap})? interfaceLanguage;
   final String language, profile;
   final String Function(String) tr;
   final AppearanceController appearance;
-  final ValueChanged<String> onProfile, onLanguage;
+  final ValueChanged<String> onProfile;
 
   /// A result is being saved: language/profile changes wait (source rule).
   final bool busy;
 
   @override
   Widget build(BuildContext context) {
-    String c(String k) => profileCopy(uiLanguage ?? language, k);
+    String c(String k) => profileCopy(language, k);
     final sel = appearance.selection;
     return Center(
       child: ConstrainedBox(
@@ -145,48 +140,6 @@ class ProfileLanguagePage extends StatelessWidget {
               tr: tr,
               selected: profile,
               onPick: busy ? null : onProfile,
-            ),
-            if (interfaceLanguage case final option?)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.translate),
-                title: Text(option.title),
-                subtitle: Text(option.value),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: busy ? null : option.onTap,
-              ),
-            _Title(practiceLanguageLabel(uiLanguage ?? language)),
-            _Grid(
-              min: 84,
-              children: [
-                for (final entry in languageNames.entries)
-                  _Option(
-                    selected: language == entry.key,
-                    label: entry.value,
-                    onTap: busy ? null : () => onLanguage(entry.key),
-                    child: Column(
-                      children: [
-                        Text(
-                          entry.key.toUpperCase(),
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        Text(
-                          entry.value,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
             ),
             _Title(c('theme')),
             _Grid(

@@ -246,7 +246,6 @@ void main() {
       ('side-progress', AppSection.progress),
       ('side-settings', AppSection.settings),
       ('side-more', AppSection.more),
-      ('side-language', AppSection.profileLanguage),
       ('side-today', AppSection.today),
     ]) {
       await tester.tap(find.byKey(ValueKey(id)));

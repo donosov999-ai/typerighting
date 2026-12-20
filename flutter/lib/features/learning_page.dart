@@ -454,18 +454,20 @@ class LearningPageState extends State<LearningPage> {
               ),
             ),
           ),
-        const SizedBox(height: 12),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: KeyboardGuide(
-              language: widget.language,
-              model: widget.keyboard,
-              expected: paused ? null : engine.typing.expected,
-              ru: widget.language == 'ru',
+        if (KeyboardGuideVisibility.of(context)) ...[
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: KeyboardGuide(
+                language: widget.language,
+                model: widget.keyboard,
+                expected: paused ? null : engine.typing.expected,
+                ru: widget.language == 'ru',
+              ),
             ),
           ),
-        ),
+        ],
       ],
     );
     final status = <Widget>[

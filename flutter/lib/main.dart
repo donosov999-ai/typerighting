@@ -518,6 +518,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
   final entry = TextEditingController(), inputFocus = FocusNode();
   Timer? timer;
   String previousInput = '', sessionId = '', textBank = 'ruWords';
+  final _acceptedInput = <bool>[];
   bool plain = false,
       block = true,
       bridge = true,
@@ -1043,6 +1044,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     saving = false;
     error = null;
     previousInput = '';
+    _acceptedInput.clear();
     ignoreInput = true;
     entry.clear();
     ignoreInput = false;
@@ -1062,14 +1064,15 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         text[common] == previousInput[common]) {
       common++;
     }
-    for (var n = common; n < previousInput.length; n++) {
-      session.backspace();
+    // Blocked errors stay in the field without advancing the exercise.
+    while (_acceptedInput.length > common) {
+      if (_acceptedInput.removeLast()) session.backspace();
     }
     for (var n = common; n < text.length; n++) {
       final ch = bridge
           ? keyboard.bridge(text[n], session.expected ?? '')
           : text[n];
-      recordPress(ch);
+      _acceptedInput.add(recordPress(ch));
       if (session.finished) break;
     }
     previousInput = text;
@@ -1090,8 +1093,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
     if (session.finished) unawaited(saveResult());
   }
 
-  void recordPress(String ch) {
-    if (session.finished) return;
+  bool recordPress(String ch) {
+    if (session.finished) return false;
     final expected = session.expected ?? '';
     final result = session.press(ch, blockOnError: block);
     if (result.wrong) appSound.effect('error');
@@ -1108,6 +1111,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         );
       }
     }
+    return result.accepted;
   }
 
   Future<void> savePrefs() async {
@@ -2110,7 +2114,8 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         ),
       );
     }
-    return Scaffold(
+    final systemKeyboard = MediaQuery.viewInsetsOf(c).bottom > 0;
+    final scaffold = Scaffold(
       appBar: AppBar(
         toolbarHeight: section == AppSection.today
             ? 52 * MediaQuery.textScalerOf(c).scale(14) / 14
@@ -2267,7 +2272,9 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
           ),
         ],
       ),
-      bottomNavigationBar: section == AppSection.companion || railShown(c)
+      bottomNavigationBar: systemKeyboard ||
+              section == AppSection.companion ||
+              railShown(c)
           ? null
           : NavigationBar(
               height: 56,
@@ -2410,9 +2417,12 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                                   : PatternView(session: session),
                             ),
                           ),
-                          // B3: a short landscape screen keeps one thin line of
-                          // numbers so the keyboard moves up.
-                          if (!wide && MediaQuery.sizeOf(c).height < 500)
+                          // Keep the exercise and input together in the space
+                          // above the system keyboard and on short screens.
+                          if (!wide &&
+                              (systemKeyboard ||
+                                  bounds.maxWidth < 600 ||
+                                  MediaQuery.sizeOf(c).height < 500))
                             Padding(
                               padding: const EdgeInsets.only(top: 6),
                               child: Text(
@@ -2462,11 +2472,19 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
                           if (wide && session.finished) ...[
                             const SizedBox(height: 8),
                             completionCard(wide: true),
-                          ] else if (showKeyboard) ...[
+                          ] else if (showKeyboard && !systemKeyboard) ...[
                             const SizedBox(height: 8),
                             Card(
+                              margin: bounds.maxWidth < 600
+                                  ? EdgeInsets.zero
+                                  : null,
                               child: Padding(
-                                padding: const EdgeInsets.all(8),
+                                padding: bounds.maxWidth < 600
+                                    ? const EdgeInsets.symmetric(
+                                        horizontal: 4,
+                                        vertical: 8,
+                                      )
+                                    : const EdgeInsets.all(8),
                                 child: KeyboardGuide(
                                   language: language,
                                   model: keyboard,
@@ -2999,6 +3017,7 @@ class TypeFreeAppState extends State<TypeFreeApp> with WidgetsBindingObserver {
         ),
       ),
     );
+    return KeyboardGuideVisibility(visible: !systemKeyboard, child: scaffold);
   }
 
   /// The template asks for the speed home (midnight-speed-v1).

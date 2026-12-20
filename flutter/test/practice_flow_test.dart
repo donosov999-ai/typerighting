@@ -1,11 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:typefree_flutter_foundation/main.dart';
 import 'package:typefree_flutter_foundation/data/local_repository.dart';
 import 'package:typefree_flutter_foundation/design_system/templates.dart';
 import 'package:typefree_flutter_foundation/features/keyboard_guide.dart';
+import 'package:typefree_flutter_foundation/features/practice_widgets.dart';
 
 import 'storage_transfer_test.dart' show MemoryStore;
 
@@ -17,6 +19,219 @@ class AppearanceMemory implements AppearanceStore {
 }
 
 void main() {
+  for (final block in [true, false]) {
+    testWidgets('Backspace keeps the practice cursor in sync (block: $block)', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(1280, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final resources = (await tester.runAsync(Resources.load))!;
+      final repo = LocalRepository(MemoryStore());
+      await repo.transaction((doc) {
+        (doc['prefs'] as Map).addAll(<String, dynamic>{
+          'lang': 'en',
+          'block': block,
+          'pet': false,
+          'motion': false,
+          'sound': false,
+        });
+      });
+      final appearance = AppearanceController(
+        resources.registry,
+        AppearanceMemory(),
+        existingInstall: false,
+      );
+      final key = GlobalKey<TypeFreeAppState>();
+      await tester.pumpWidget(
+        TypeFreeApp(
+          key: key,
+          initialSection: AppSection.practice,
+          resources: resources,
+          repository: repo,
+          appearance: appearance,
+        ),
+      );
+      final state = key.currentState!;
+      state.custom = 'abcdefg';
+      state.reset();
+      await tester.pump();
+
+      final input = find.byKey(const ValueKey('practice-input'));
+      await tester.tap(input);
+      await tester.pump();
+      Future<void> type(String ch) async {
+        final text = state.entry.text + ch;
+        tester.testTextInput.updateEditingValue(
+          TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          ),
+        );
+        await tester.pump();
+      }
+
+      Future<void> backspace() async {
+        await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+        await tester.pump();
+      }
+
+      void expectExpected(String expected) {
+        expect(state.session.expected, expected);
+        expect(
+          tester.widget<KeyboardGuide>(find.byType(KeyboardGuide)).expected,
+          expected,
+        );
+      }
+
+      await type('a');
+      await type('x');
+      expectExpected(block ? 'b' : 'c');
+      await backspace();
+      expect(state.entry.text, 'a');
+      expectExpected('b');
+      expect(state.session.marks.take(2), [1, 0]);
+
+      await type('b');
+      await type('x');
+      await type('z');
+      expectExpected(block ? 'c' : 'e');
+      await backspace();
+      expectExpected(block ? 'c' : 'd');
+      await backspace();
+      expect(state.entry.text, 'ab');
+      expectExpected('c');
+      expect(state.session.marks.take(4), [1, 1, 0, 0]);
+
+      await type('c');
+      expectExpected('d');
+      await backspace();
+      expectExpected('c');
+      for (final ch in 'cdefg'.split('')) {
+        await type(ch);
+      }
+      expect(state.session.finished, isTrue);
+      expect(state.session.errors, 3);
+      await tester.pumpWidget(const SizedBox());
+      appearance.dispose();
+    });
+  }
+
+  testWidgets('phone practice keeps the text and input above the system keyboard', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.padding = const FakeViewPadding(top: 44, bottom: 34);
+    addTearDown(tester.view.reset);
+    final resources = (await tester.runAsync(Resources.load))!;
+    final repo = LocalRepository(MemoryStore());
+    await repo.transaction((doc) {
+      (doc['prefs'] as Map).addAll(<String, dynamic>{
+        'lang': 'ru',
+        'textSize': 1.15,
+        'pet': false,
+        'motion': false,
+      });
+    });
+    final appearance = AppearanceController(
+      resources.registry,
+      AppearanceMemory(),
+      existingInstall: false,
+    );
+    final key = GlobalKey<TypeFreeAppState>();
+    await tester.pumpWidget(
+      TypeFreeApp(
+        key: key,
+        phone: true,
+        initialSection: AppSection.practice,
+        resources: resources,
+        repository: repo,
+        appearance: appearance,
+      ),
+    );
+    await tester.pump();
+    final state = key.currentState!;
+    final session = state.session;
+    final guide = find.byType(KeyboardGuide);
+    final input = find.byKey(const ValueKey('practice-input'));
+    expect(guide, findsOneWidget);
+    final compact = find.byKey(const ValueKey('compact-keyboard-guide'));
+    expect(tester.getSize(compact).width, greaterThan(350));
+    expect(
+      find.descendant(of: guide, matching: find.byType(SingleChildScrollView)),
+      findsNothing,
+    );
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 330);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(guide, findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(tester.getTopLeft(find.byType(PatternView)).dy, greaterThan(100));
+    expect(tester.getBottomLeft(input).dy, lessThanOrEqualTo(844 - 330));
+    await tester.enterText(input, session.expected!);
+    await tester.pump();
+    expect(session.pos, 1);
+
+    tester.view.resetViewInsets();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(guide, findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(state.session, same(session));
+    expect(tester.widget<KeyboardGuide>(guide).expected, session.expected);
+
+    await state.showSection(AppSection.course);
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Продолжить'));
+    await tester.pump();
+    expect(tester.getSize(guide).height, greaterThan(0));
+    tester.view.viewInsets = const FakeViewPadding(bottom: 330);
+    await tester.pump();
+    expect(tester.getSize(guide).height, 0);
+    expect(find.byKey(const ValueKey('course-input')), findsOneWidget);
+    tester.view.resetViewInsets();
+    await tester.pump();
+
+    await state.showSection(AppSection.learn);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(guide, findsOneWidget);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 330);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(guide, findsNothing);
+    expect(find.byKey(const ValueKey('learning-input')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    appearance.dispose();
+  });
+
+  test('finger paths leave the home key on the correct side', () {
+    const home = Rect.fromLTWH(60, 0, 30, 40);
+    const target = Rect.fromLTWH(90, 46, 30, 40);
+    final curve = keyboardFingerPath(home, target, left: true, straight: false)
+        .computeMetrics()
+        .single;
+    final start = curve.getTangentForOffset(0)!.position;
+    final end = curve.getTangentForOffset(curve.length)!.position;
+    final middle = curve.getTangentForOffset(curve.length / 2)!.position;
+    expect(start, home.bottomCenter);
+    expect(middle.dx, lessThan((start.dx + end.dx) / 2));
+    final direct = keyboardFingerPath(home, target, left: true, straight: true)
+        .computeMetrics()
+        .single;
+    expect(direct.getTangentForOffset(0)!.vector.dx,
+        closeTo(direct.getTangentForOffset(direct.length)!.vector.dx, .001));
+    const rightHome = Rect.fromLTWH(110, 0, 30, 40);
+    const rightTarget = Rect.fromLTWH(80, 46, 30, 40);
+    final mirror = keyboardFingerPath(rightHome, rightTarget, left: false, straight: false)
+        .computeMetrics()
+        .single;
+    expect(mirror.getTangentForOffset(mirror.length / 2)!.position.dx,
+        closeTo(200 - middle.dx, .01));
+  });
+
   testWidgets('changing a practice exercise does not mix unfinished session counters', (tester) async {
     final resources = (await tester.runAsync(Resources.load))!;
     final repo = LocalRepository(MemoryStore());

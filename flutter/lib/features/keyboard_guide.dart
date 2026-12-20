@@ -5,6 +5,28 @@ import 'package:flutter/material.dart';
 import '../design_system/templates.dart';
 import 'common_copy.dart';
 
+/// The enclosing Scaffold consumes the keyboard inset when sizing its body.
+/// Publish the guide visibility from above that Scaffold for all typing modes.
+class KeyboardGuideVisibility extends InheritedWidget {
+  const KeyboardGuideVisibility({
+    super.key,
+    required this.visible,
+    required super.child,
+  });
+
+  final bool visible;
+
+  static bool of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<KeyboardGuideVisibility>()
+          ?.visible ??
+      true;
+
+  @override
+  bool updateShouldNotify(KeyboardGuideVisibility oldWidget) =>
+      visible != oldWidget.visible;
+}
+
 class KeyboardModel {
   KeyboardModel(this.snapshot);
   final Map<String, dynamic> snapshot;
@@ -49,9 +71,8 @@ class KeyboardModel {
   }
 }
 
-/// Five-row guide at its real proportions (DESIGN_TEMPLATE_REF §6): narrower
-/// than 740 it scrolls sideways with an explicit hint and keeps the expected
-/// key in view, instead of shrinking legends.
+/// Full-width guide on phones. Medium-width desktop windows can still scroll
+/// the full-size physical layout.
 class KeyboardGuide extends StatefulWidget {
   const KeyboardGuide({
     super.key,
@@ -118,9 +139,55 @@ class _KeyboardGuideState extends State<KeyboardGuide> {
 
   @override
   Widget build(BuildContext context) {
+    if (!KeyboardGuideVisibility.of(context)) return const SizedBox.shrink();
     final tokens = Theme.of(context).extension<TypeFreeTokens>()!;
     return LayoutBuilder(
       builder: (context, c) {
+        final platform = Theme.of(context).platform;
+        final mobile =
+            platform == TargetPlatform.iOS ||
+            platform == TargetPlatform.android;
+        final compact = c.maxWidth < (mobile ? 740 : 600);
+        final label = widget.expected == null
+            ? commonCopy(widget.language, 'keyboard')
+            : '${commonCopy(widget.language, 'nextChar')}: ${widget.expected}';
+        if (compact) {
+          return Semantics(
+            label: label,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (widget.expected?.trim().isNotEmpty ?? false)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
+                    child: ExcludeSemantics(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          color: tokens['expectedKey'],
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                SizedBox(
+                  height: 232,
+                  child: CustomPaint(
+                    key: const ValueKey('compact-keyboard-guide'),
+                    painter: _GuidePainter(
+                      widget.model,
+                      widget.expected,
+                      widget.ru,
+                      tokens,
+                      widget.heat,
+                      compact: true,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
         // B1/B2: the model's full 920 on tall screens; on 720-high laptops
         // 820 keeps the guide above the fold.
         final cap = MediaQuery.sizeOf(context).height >= 860 ? 920.0 : 820.0;
@@ -130,9 +197,7 @@ class _KeyboardGuideState extends State<KeyboardGuide> {
           if (mounted) follow();
         });
         final guide = Semantics(
-          label: widget.expected == null
-              ? commonCopy(widget.language, 'keyboard')
-              : '${commonCopy(widget.language, 'nextChar')}: ${widget.expected}',
+          label: label,
           child: SingleChildScrollView(
             controller: scroll,
             scrollDirection: Axis.horizontal,
@@ -186,28 +251,100 @@ class _KeyboardGuideState extends State<KeyboardGuide> {
 }
 
 class _GuidePainter extends CustomPainter {
-  _GuidePainter(this.model, this.expected, this.ru, this.tokens, this.heat);
+  _GuidePainter(
+    this.model,
+    this.expected,
+    this.ru,
+    this.tokens,
+    this.heat, {
+    this.compact = false,
+  });
   final KeyboardModel model;
   final String? expected;
   final bool ru;
   final TypeFreeTokens tokens;
   final Map<String, double> heat;
+  final bool compact;
+
+  Map<Object?, Rect> _compactRects(List<Map> keys, Size size) {
+    final rows = List.generate(5, (_) => <Map>[]);
+    for (final key in keys) {
+      final id = key['id'];
+      if (const {
+        'tab',
+        'caps',
+        'rept',
+        'lctrl',
+        'rctrl',
+        'lalt',
+        'ralt',
+        'blank1',
+        'blank2',
+      }.contains(id)) {
+        continue;
+      }
+      final row = switch (id) {
+        'enter' || 'space' => 4,
+        'backspace' => 3,
+        _ => ((key['y'] as num) / 70).floor().clamp(0, 4),
+      };
+      if (id == 'backspace') continue;
+      rows[row].add(key);
+    }
+    final backspace = keys.where((key) => key['id'] == 'backspace').firstOrNull;
+    if (backspace != null) rows[3].add(backspace);
+    final rects = <Object?, Rect>{};
+    const gap = 4.0;
+    final height = (size.height - gap * 4) / 5;
+    for (var row = 0; row < rows.length; row++) {
+      double weight(Map key) => switch (key['id']) {
+        'space' => 5,
+        'enter' => 1.35,
+        'lshift' || 'rshift' || 'backspace' => 1.12,
+        _ => 1,
+      };
+      final line = rows[row];
+      final available = size.width - gap * (line.length - 1);
+      final unit =
+          available / line.fold<double>(0, (sum, key) => sum + weight(key));
+      var x = 0.0;
+      for (final key in line) {
+        final width = unit * weight(key);
+        rects[key['id']] = Rect.fromLTWH(
+          x,
+          row * (height + gap),
+          width,
+          height,
+        );
+        x += width + gap;
+      }
+    }
+    return rects;
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 920, size.height / 380);
+    if (!compact) canvas.scale(size.width / 920, size.height / 380);
     final hit = expected == null ? null : model.hit(expected!, ru: ru);
     final id = hit?['id'],
         left = (model.snapshot['leftHand'] as List).contains(id);
     final shift = hit?['shift'] == true ? (left ? 'rshift' : 'lshift') : null;
-    final keys = model.snapshot['keys'] as List;
-    for (final raw in keys) {
-      final g = raw as Map;
-      final rect = Rect.fromLTWH(
-        (g['x'] as num).toDouble(),
-        (g['y'] as num).toDouble(),
-        (g['w'] as num).toDouble(),
-        (g['h'] as num).toDouble(),
-      );
+    final keys = (model.snapshot['keys'] as List).cast<Map>();
+    final rects = compact
+        ? _compactRects(keys, size)
+        : {
+            for (final g in keys)
+              g['id']: Rect.fromLTWH(
+                (g['x'] as num).toDouble(),
+                (g['y'] as num).toDouble(),
+                (g['w'] as num).toDouble(),
+                (g['h'] as num).toDouble(),
+              ),
+          };
+    final homeId = (model.snapshot['homeOf'] as Map)[id];
+    for (final g in keys) {
+      final rect = rects[g['id']];
+      if (rect == null) continue;
       final active = g['id'] == id, shifting = g['id'] == shift;
       final rate = heat[g['id']];
       final face = rate == null
@@ -229,7 +366,9 @@ class _GuidePainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(rect, const Radius.circular(8)),
         Paint()
-          ..color = tokens['keyboardBase']
+          ..color = g['id'] == homeId && !active
+              ? tokens['expectedKey']
+              : tokens['keyboardBase']
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5,
       );
@@ -259,6 +398,39 @@ class _GuidePainter extends CustomPainter {
         tp.paint(canvas, at);
       }
 
+      if (compact) {
+        final icon = switch (g['id']) {
+          'space' => Icons.space_bar,
+          'enter' => Icons.keyboard_return,
+          'lshift' || 'rshift' => Icons.arrow_upward,
+          'backspace' => Icons.backspace_outlined,
+          _ => null,
+        };
+        final legend = icon != null
+            ? String.fromCharCode(icon.codePoint)
+            : active && expected != null
+            ? expected!.toUpperCase()
+            : (ru ? g['ru'] ?? main : main).toString();
+        final painter = TextPainter(
+          text: TextSpan(
+            text: legend,
+            style: TextStyle(
+              fontSize: (rect.width - 3).clamp(7.0, 17.0),
+              fontFamily: icon?.fontFamily ?? 'PT Mono',
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+          maxLines: 1,
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: rect.width);
+        painter.paint(
+          canvas,
+          rect.center - Offset(painter.width / 2, painter.height / 2),
+        );
+        painter.dispose();
+        continue;
+      }
       text(
         first,
         Offset(rect.left + 7, rect.top + (g['label'] != null ? 20 : 22)),
@@ -282,47 +454,88 @@ class _GuidePainter extends CustomPainter {
         );
       }
     }
-    final homeId = (model.snapshot['homeOf'] as Map)[id];
-    final homes = keys.where((g) => g['id'] == homeId).toList(),
-        targets = keys.where((g) => g['id'] == id).toList();
-    if (homes.isNotEmpty && targets.isNotEmpty && homeId != id) {
-      Offset center(Map g) => Offset(
-        (g['x'] as num).toDouble() + (g['w'] as num) / 2,
-        (g['y'] as num).toDouble() + (g['h'] as num) / 2,
+    final home = rects[homeId], target = rects[id];
+    if (home != null && target != null && homeId != id) {
+      final path = keyboardFingerPath(
+        home,
+        target,
+        left: left,
+        straight: homeId == 'f' || homeId == 'j',
       );
-      final a = center(homes.first as Map), b = center(targets.first as Map);
-      final bend = math.max(28.0, (b - a).distance * .55);
-      final c = (a + b) / 2 + Offset(left ? -bend : bend, -22);
-      final path = Path()
-        ..moveTo(a.dx, a.dy)
-        ..quadraticBezierTo(c.dx, c.dy, b.dx, b.dy);
+      final metric = path.computeMetrics().first;
+      final tangent = metric.getTangentForOffset(metric.length)!;
+      final b = tangent.position;
+      final tip = compact ? 7.0 : 13.0;
       canvas.drawPath(
         path,
         Paint()
-          ..color = tokens['focusRing']
-          ..strokeWidth = 3
+          ..color = tokens['expectedKey']
+          ..strokeWidth = compact ? 2 : 3
           ..style = PaintingStyle.stroke,
       );
-      final angle = math.atan2(b.dy - c.dy, b.dx - c.dx);
+      final angle = math.atan2(tangent.vector.dy, tangent.vector.dx);
       canvas.drawPath(
         Path()
           ..moveTo(b.dx, b.dy)
           ..lineTo(
-            b.dx - 13 * math.cos(angle - .4),
-            b.dy - 13 * math.sin(angle - .4),
+            b.dx - tip * math.cos(angle - .4),
+            b.dy - tip * math.sin(angle - .4),
           )
           ..lineTo(
-            b.dx - 13 * math.cos(angle + .4),
-            b.dy - 13 * math.sin(angle + .4),
+            b.dx - tip * math.cos(angle + .4),
+            b.dy - tip * math.sin(angle + .4),
           )
           ..close(),
-        Paint()..color = tokens['focusRing'],
+        Paint()..color = tokens['expectedKey'],
       );
     }
   }
 
   @override
   bool shouldRepaint(covariant _GuidePainter old) => true;
+}
+
+Path keyboardFingerPath(
+  Rect home,
+  Rect target, {
+  required bool left,
+  required bool straight,
+}) {
+  final delta = target.center - home.center;
+  Offset edge(Rect rect, Offset direction) =>
+      rect.center +
+      direction *
+          math.min(
+            rect.width / 2 / direction.dx.abs(),
+            rect.height / 2 / direction.dy.abs(),
+          ) *
+          .94;
+  if (straight || delta.dy.abs() < 1) {
+    final end = edge(target, -delta);
+    final start = edge(home, delta);
+    final path = Path()..moveTo(start.dx, start.dy);
+    if (straight) return path..lineTo(end.dx, end.dy);
+    return path..arcToPoint(
+      end,
+      radius: Radius.circular((end - start).distance * .8),
+      clockwise: left,
+    );
+  }
+  final down = delta.dy > 0;
+  final start = Offset(home.center.dx, down ? home.bottom : home.top);
+  final end = Offset(
+    left ? target.left + 2 : target.right - 2,
+    down
+        ? target.top + target.height * .23
+        : target.bottom - target.height * .23,
+  );
+  return Path()
+    ..moveTo(start.dx, start.dy)
+    ..arcToPoint(
+      end,
+      radius: Radius.circular((end - start).distance / math.sqrt2),
+      clockwise: left != down,
+    );
 }
 
 /// «Which finger» for the next key, derived from the source keyboard data:

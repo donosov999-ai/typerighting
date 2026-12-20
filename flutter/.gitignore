@@ -5,3 +5,4 @@ coverage/
 *.iml
 pubspec_overrides.yaml
 .idea/
+typefree-flutter-integration-*.bundle

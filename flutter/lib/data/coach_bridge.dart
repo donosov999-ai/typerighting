@@ -23,6 +23,7 @@ import 'package:ecosystem_account/ecosystem_account.dart';
 import 'package:ecosystem_coach/ecosystem_coach.dart' hide coachScopes;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -35,6 +36,7 @@ import 'ui_locale_preview.dart';
 import '../design_system/templates.dart' show TypeFreeTokens;
 
 const coachScheme = 'pro.typefree.app';
+const _accountBrowser = MethodChannel('pro.typefree.app/account_browser');
 
 /// Consent the student gave TypeFree, merged over all their teachers: the
 /// union of scopes (the server still filters per teacher) from the earliest
@@ -117,9 +119,20 @@ class TypeFreeCoach {
       vault: const _Vault(),
     );
     late final TypeFreeCoach coach;
-    final auth = AccountCoachAuth(
+    late final AccountCoachAuth auth;
+    auth = AccountCoachAuth(
       account,
-      openUrl: (u) => launchUrl(u, mode: LaunchMode.externalApplication),
+      openUrl: (url) async {
+        if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) {
+          return launchUrl(url, mode: LaunchMode.externalApplication);
+        }
+        final callback = await _accountBrowser.invokeMethod<String>(
+          'authenticate',
+          url.toString(),
+        );
+        // Cancellation ends the attempt without showing a sign-in error.
+        return callback == null || await auth.complete(Uri.parse(callback));
+      },
       googleAvailable: true,
       // Apple: iPhone/iPad (profile with Sign in with Apple). The macOS
       // build for the site is ad-hoc signed, no entitlement — Google/e-mail.

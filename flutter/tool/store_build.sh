@@ -79,10 +79,11 @@ elif [[ $platform == macos ]]; then
   # com.odv999.typerighting, no sandbox, ad-hoc signature — exactly what the
   # released Tauri dmg has, so the same WKWebView store (and progress) is
   # read on first launch. Patched for this build only, restored on exit.
-  cfg=macos/Runner/Configs/AppInfo.xcconfig ent=macos/Runner/Release.entitlements
-  git diff --quiet -- $cfg $ent || { echo "uncommitted $cfg/$ent"; exit 1; }
-  trap 'git checkout -- $cfg $ent' EXIT
+  cfg=macos/Runner/Configs/AppInfo.xcconfig ent=macos/Runner/Release.entitlements pbx=macos/Runner.xcodeproj/project.pbxproj
+  git diff --quiet -- $cfg $ent $pbx || { echo "uncommitted $cfg/$ent/$pbx"; exit 1; }
+  trap 'git checkout -- $cfg $ent $pbx' EXIT
   sed -i '' 's/^PRODUCT_NAME = .*/PRODUCT_NAME = TypeFree/; s/^PRODUCT_BUNDLE_IDENTIFIER = .*/PRODUCT_BUNDLE_IDENTIFIER = com.odv999.typerighting/' $cfg
+  sed -i '' 's/CODE_SIGN_IDENTITY = [^;]*;/CODE_SIGN_IDENTITY = "-";/' $pbx
   /usr/libexec/PlistBuddy -c 'Set :com.apple.security.app-sandbox false' $ent
   nice flutter build macos --release --build-name=$name --build-number=$number $defines
   app=build/macos/Build/Products/Release/TypeFree.app

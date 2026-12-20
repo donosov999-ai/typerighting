@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:typefree_flutter_foundation/design_system/templates.dart';
+import 'package:typefree_flutter_foundation/features/common_copy.dart';
 import 'package:typefree_flutter_foundation/features/keyboard_guide.dart';
 import 'package:typefree_flutter_foundation/features/weak_keys_page.dart';
 import 'package:typefree_flutter_foundation/main.dart';
@@ -115,19 +117,27 @@ void main() {
       _Memory(),
       existingInstall: true,
     ).theme(Brightness.dark);
-    Future<ScrollPosition> show(String? expected, double width) async {
+    Future<void> show(
+      String? expected,
+      double width, {
+      TargetPlatform platform = TargetPlatform.android,
+    }) async {
+      debugDefaultTargetPlatformOverride = platform;
       await tester.pumpWidget(
-        MaterialApp(
-          theme: theme,
-          home: Scaffold(
-            body: Center(
-              child: SizedBox(
-                width: width,
-                child: KeyboardGuide(
-                  model: model,
-                  expected: expected,
-                  ru: false,
-                  language: 'en',
+        Theme(
+          data: theme.copyWith(platform: platform),
+          child: MaterialApp(
+            theme: theme.copyWith(platform: platform),
+            home: Scaffold(
+              body: Center(
+                child: SizedBox(
+                  width: width,
+                  child: KeyboardGuide(
+                    model: model,
+                    expected: expected,
+                    ru: false,
+                    language: 'en',
+                  ),
                 ),
               ),
             ),
@@ -135,32 +145,55 @@ void main() {
         ),
       );
       await tester.pump();
-      return tester.state<ScrollableState>(find.byType(Scrollable)).position;
+      await tester.pump();
+      debugDefaultTargetPlatformOverride = null;
     }
 
-    var pos = await show('p', 390);
-    expect(find.text(keyboardScrollHint('en')), findsOneWidget);
+    ScrollPosition position() => tester.state<ScrollableState>(find.byType(Scrollable)).position;
+
+    await show('p', 390);
+    expect(find.byKey(const ValueKey('compact-keyboard-guide')), findsOneWidget);
+    expect(find.text('${commonCopy('en', 'nextChar')}: p'), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const ValueKey('compact-keyboard-guide'))).width,
+      390,
+      reason: 'compact guide fills the narrow column',
+    );
+    expect(find.byType(Scrollable), findsNothing, reason: 'compact does not scroll');
+
+    // Desktop window between 600 and 740: wide guide that needs sideways scroll.
+    await show('p', 700, platform: TargetPlatform.macOS);
+    expect(
+      find.text(keyboardScrollHint('en')),
+      findsOneWidget,
+      reason: 'narrow desktop: scroll hint',
+    );
+    expect(
+      find.byKey(const ValueKey('compact-keyboard-guide')),
+      findsNothing,
+      reason: 'narrow desktop uses full guide',
+    );
     expect(
       tester.getSize(find.byType(CustomPaint).last).width,
       740,
       reason: 'no shrinking',
     );
+    var pos = position();
     expect(
       pos.pixels,
       greaterThan(0),
       reason: '«p» is on the right: scrolled to it',
     );
-    pos = await show('q', 390);
+    await show('q', 700, platform: TargetPlatform.macOS);
+    pos = position();
     expect(pos.pixels, 0, reason: '«q» is on the left');
-    pos = await show(null, 390);
+    await show(null, 700, platform: TargetPlatform.macOS);
+    pos = position();
     expect(pos.pixels, 0);
 
-    await show('p', 900);
-    expect(
-      find.text(keyboardScrollHint('en')),
-      findsNothing,
-      reason: 'wide: no hint',
-    );
+    // Wide desktop: guide fits, no scroll hint.
+    await show('p', 900, platform: TargetPlatform.macOS);
+    expect(find.text(keyboardScrollHint('en')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

@@ -132,7 +132,7 @@ class _KeyboardGuideState extends State<KeyboardGuide> {
         0.0,
         scroll.position.maxScrollExtent,
       );
-      if ((scroll.offset - target).abs() > viewport / 4) scroll.jumpTo(target);
+      if ((scroll.offset - target).abs() > 1.0) scroll.jumpTo(target);
       return;
     }
   }
